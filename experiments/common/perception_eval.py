@@ -935,11 +935,12 @@ def load_scenario_sections(cache_dir, split, scenario_name, shape, section_dir=N
 
 def run_sections_condition(env, scenario, sections, meta, cells_dir=None,
                            lighting='normal', mist=None, mist_amplitude=1.0,
-                           mist_t_on=0.0, lidar_false_return_gain=1.0):
+                           mist_t_on=0.0, lidar_false_return_gain=1.0, reset=True):
     """一个条件：六类断面逐个恢复几何并观测（s0 用 reset 状态）。
 
     观测条件（光照、动态水雾阶段、双回波折减）通过环境属性透传给快照；
-    默认值与改动前一致。
+    默认值与改动前一致。reset=False 时复用当前会话基线（同一"等级×光照×
+    噪声档"下不同动态阶段共享喷射前基线，动态阶段只改变当前观测）。
     """
     env.lighting_ = lighting
     env.mist_ = mist
@@ -947,7 +948,8 @@ def run_sections_condition(env, scenario, sections, meta, cells_dir=None,
     env.mist_t_on_ = float(mist_t_on)
     env.lidar_false_return_gain_ = float(lidar_false_return_gain)
     meta = {**meta, 'lighting': lighting, 'mist_amplitude': float(mist_amplitude)}
-    reset_scenario(env, meta['seed'], scenario.name)
+    if reset:
+        reset_scenario(env, meta['seed'], scenario.name)
     records = []
     stage_of = {'s0': 0., 's50': .5, 's100': 1.}
     tag = f"{meta['variant']}_{meta['level']}_{meta['noise_gear']:g}_{scenario.name}"
@@ -1078,10 +1080,17 @@ def _matrix_scenario(name):
     for level_name, level in state['levels'].items():
         for lighting in state['lighting']:
             for gear in state['gears']:
+                # 同一"等级×光照×噪声档"只重建一次基线（喷射前、无雾），
+                # 动态阶段仅改变当前观测，不从雾中重建基线。
+                env.noise_scale_ = level.noise_scale*gear
+                env.visibility_ = level.visibility_m
+                env.lighting_ = lighting
+                env.mist_ = None
+                env.mist_amplitude_ = 0.
+                env.mist_t_on_ = 0.
+                reset_scenario(env, episode_seed(state['split'], name, 0), name)
                 for phase, t_on, t_off in state['phases']:
                     amplitude = 0. if t_on is None else mist.amplitude(t_on, t_off)
-                    env.noise_scale_ = level.noise_scale*gear
-                    env.visibility_ = level.visibility_m
                     meta = {'level': level_name, 'noise_gear': gear,
                             'variant': 'full', 'wall': wall, 'fog_phase': phase,
                             'seed': episode_seed(state['split'], name, 0)}
@@ -1090,7 +1099,7 @@ def _matrix_scenario(name):
                         lighting=lighting,
                         mist=None if t_on is None else mist,
                         mist_amplitude=amplitude,
-                        mist_t_on=0. if t_on is None else t_on))
+                        mist_t_on=0. if t_on is None else t_on, reset=False))
     return name, records, {'missing': missing}
 
 
