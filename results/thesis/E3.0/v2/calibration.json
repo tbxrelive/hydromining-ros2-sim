@@ -1,0 +1,270 @@
+{
+  "experiment": "E3.0-v2",
+  "k": 1.96,
+  "target": 0.96,
+  "fit_split": "val",
+  "accept_split": "test",
+  "coverage_scales": [
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.45,
+    0.5,
+    0.55,
+    0.6,
+    0.65,
+    0.7,
+    0.75,
+    0.8,
+    0.85,
+    0.9,
+    0.95,
+    1.0,
+    1.05,
+    1.1,
+    1.15,
+    1.2,
+    1.25,
+    1.3,
+    1.35,
+    1.4,
+    1.45,
+    1.5,
+    1.55,
+    1.6,
+    1.65,
+    1.7,
+    1.75,
+    1.8,
+    1.85,
+    1.9,
+    1.95,
+    2.0,
+    2.05,
+    2.1,
+    2.15,
+    2.2,
+    2.25,
+    2.3,
+    2.35,
+    2.4,
+    2.45,
+    2.5,
+    2.55,
+    2.6,
+    2.65,
+    2.7,
+    2.75,
+    2.8,
+    2.85,
+    2.9,
+    2.95,
+    3.0,
+    3.05,
+    3.1,
+    3.15,
+    3.2,
+    3.25,
+    3.3,
+    3.35,
+    3.4,
+    3.45,
+    3.5,
+    3.55,
+    3.6,
+    3.65,
+    3.7,
+    3.75,
+    3.8,
+    3.85,
+    3.9,
+    3.95,
+    4.0
+  ],
+  "scales": {
+    "high|dim|1|static": 0.4837,
+    "high|dim|2|static": 0.9542,
+    "high|normal|1|static": 0.3435,
+    "high|normal|2|static": 0.4064,
+    "low|dim|1|static": 0.1958,
+    "low|dim|2|static": 0.2719,
+    "low|normal|1|static": 0.1202,
+    "low|normal|2|static": 0.1437,
+    "medium|dim|1|static": 0.2242,
+    "medium|dim|2|static": 0.2897,
+    "medium|normal|1|spray": 0.1476,
+    "medium|normal|1|static": 0.1393,
+    "medium|normal|1|stop_0": 0.1484,
+    "medium|normal|1|stop_10": 0.1425,
+    "medium|normal|1|stop_2": 0.1469,
+    "medium|normal|1|stop_20": 0.1413,
+    "medium|normal|1|stop_5": 0.145,
+    "medium|normal|2|static": 0.1733,
+    "none|dim|1|static": 0.1906,
+    "none|dim|2|static": 0.2622,
+    "none|normal|1|static": 0.1121,
+    "none|normal|2|static": 0.1396
+  },
+  "fit": {
+    "high|dim|1|static": {
+      "sigma_scale": 0.4837,
+      "coverage_before": 0.9981,
+      "coverage_after": 0.96,
+      "status": "ok",
+      "cells": 56629
+    },
+    "high|dim|2|static": {
+      "sigma_scale": 0.9542,
+      "coverage_before": 0.964,
+      "coverage_after": 0.96,
+      "status": "ok",
+      "cells": 1833
+    },
+    "high|normal|1|static": {
+      "sigma_scale": 0.3435,
+      "coverage_before": 0.9998,
+      "coverage_after": 0.96,
+      "status": "ok",
+      "cells": 172472
+    },
+    "high|normal|2|static": {
+      "sigma_scale": 0.4064,
+      "coverage_before": 0.9993,
+      "coverage_after": 0.96,
+      "status": "ok",
+      "cells": 125809
+    },
+    "low|dim|1|static": {
+      "sigma_scale": 0.1958,
+      "coverage_before": 1.0,
+      "coverage_after": 0.96,
+      "status": "ok",
+      "cells": 152717
+    },
+    "low|dim|2|static": {
+      "sigma_scale": 0.2719,
+      "coverage_before": 1.0,
+      "coverage_after": 0.96,
+      "status": "ok",
+      "cells": 5669
+    },
+    "low|normal|1|static": {
+      "sigma_scale": 0.1202,
+      "coverage_before": 1.0,
+      "coverage_after": 0.96,
+      "status": "ok",
+      "cells": 224143
+    },
+    "low|normal|2|static": {
+      "sigma_scale": 0.1437,
+      "coverage_before": 1.0,
+      "coverage_after": 0.96,
+      "status": "ok",
+      "cells": 157905
+    },
+    "medium|dim|1|static": {
+      "sigma_scale": 0.2242,
+      "coverage_before": 1.0,
+      "coverage_after": 0.96,
+      "status": "ok",
+      "cells": 110730
+    },
+    "medium|dim|2|static": {
+      "sigma_scale": 0.2897,
+      "coverage_before": 1.0,
+      "coverage_after": 0.96,
+      "status": "ok",
+      "cells": 2988
+    },
+    "medium|normal|1|spray": {
+      "sigma_scale": 0.1476,
+      "coverage_before": 1.0,
+      "coverage_after": 0.96,
+      "status": "ok",
+      "cells": 217558
+    },
+    "medium|normal|1|static": {
+      "sigma_scale": 0.1393,
+      "coverage_before": 1.0,
+      "coverage_after": 0.96,
+      "status": "ok",
+      "cells": 218461
+    },
+    "medium|normal|1|stop_0": {
+      "sigma_scale": 0.1484,
+      "coverage_before": 1.0,
+      "coverage_after": 0.96,
+      "status": "ok",
+      "cells": 217269
+    },
+    "medium|normal|1|stop_10": {
+      "sigma_scale": 0.1425,
+      "coverage_before": 1.0,
+      "coverage_after": 0.96,
+      "status": "ok",
+      "cells": 218113
+    },
+    "medium|normal|1|stop_2": {
+      "sigma_scale": 0.1469,
+      "coverage_before": 1.0,
+      "coverage_after": 0.96,
+      "status": "ok",
+      "cells": 217521
+    },
+    "medium|normal|1|stop_20": {
+      "sigma_scale": 0.1413,
+      "coverage_before": 1.0,
+      "coverage_after": 0.96,
+      "status": "ok",
+      "cells": 218301
+    },
+    "medium|normal|1|stop_5": {
+      "sigma_scale": 0.145,
+      "coverage_before": 1.0,
+      "coverage_after": 0.96,
+      "status": "ok",
+      "cells": 217828
+    },
+    "medium|normal|2|static": {
+      "sigma_scale": 0.1733,
+      "coverage_before": 1.0,
+      "coverage_after": 0.96,
+      "status": "ok",
+      "cells": 149880
+    },
+    "none|dim|1|static": {
+      "sigma_scale": 0.1906,
+      "coverage_before": 1.0,
+      "coverage_after": 0.96,
+      "status": "ok",
+      "cells": 168378
+    },
+    "none|dim|2|static": {
+      "sigma_scale": 0.2622,
+      "coverage_before": 1.0,
+      "coverage_after": 0.96,
+      "status": "ok",
+      "cells": 6967
+    },
+    "none|normal|1|static": {
+      "sigma_scale": 0.1121,
+      "coverage_before": 1.0,
+      "coverage_after": 0.96,
+      "status": "ok",
+      "cells": 224838
+    },
+    "none|normal|2|static": {
+      "sigma_scale": 0.1396,
+      "coverage_before": 1.0,
+      "coverage_after": 0.96,
+      "status": "ok",
+      "cells": 161887
+    }
+  },
+  "note": "按 背景等级×光照×噪声档×动态阶段 查表；未启用连续退化模型时，将「假设干扰等级已知」写入局限。"
+}

@@ -1,0 +1,330 @@
+{
+  "experiment": "E3.3-v2",
+  "conformal": {
+    "margin_c": -0.041158266984347214,
+    "k": 30,
+    "n": 30,
+    "alpha": 0.05,
+    "feasible": true
+  },
+  "false_achieve": {
+    "rate": 0.0,
+    "hits": 0,
+    "n": 3960,
+    "n_clusters": 30,
+    "cluster_hits": 0,
+    "cluster_wilson_ci": [
+      0.0,
+      0.11351339317396876
+    ],
+    "cluster_bootstrap_ci": [
+      0.0,
+      0.0
+    ]
+  },
+  "confirmation": {
+    "rate": 0.19375873311597577,
+    "hits": 416,
+    "denominator": 2147
+  },
+  "groups": {
+    "level": {
+      "high": {
+        "rows": 720,
+        "false_achieve": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 720,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "confirmation_rate": 0.0,
+        "achieved_truth_rows": 364,
+        "insufficient_rows": 674,
+        "insufficient_fraction": 0.9361111111111111
+      },
+      "low": {
+        "rows": 720,
+        "false_achieve": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 720,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "confirmation_rate": 0.13150684931506848,
+        "achieved_truth_rows": 365,
+        "insufficient_rows": 659,
+        "insufficient_fraction": 0.9152777777777777
+      },
+      "medium": {
+        "rows": 1800,
+        "false_achieve": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 1800,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "confirmation_rate": 0.29886148007590135,
+        "achieved_truth_rows": 1054,
+        "insufficient_rows": 1704,
+        "insufficient_fraction": 0.9466666666666667
+      },
+      "none": {
+        "rows": 720,
+        "false_achieve": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 720,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "confirmation_rate": 0.14560439560439561,
+        "achieved_truth_rows": 364,
+        "insufficient_rows": 655,
+        "insufficient_fraction": 0.9097222222222222
+      }
+    },
+    "lighting": {
+      "dim": {
+        "rows": 1440,
+        "false_achieve": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 1440,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "confirmation_rate": 0.0,
+        "achieved_truth_rows": 734,
+        "insufficient_rows": 1440,
+        "insufficient_fraction": 1.0
+      },
+      "normal": {
+        "rows": 2520,
+        "false_achieve": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 2520,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "confirmation_rate": 0.29440905874026896,
+        "achieved_truth_rows": 1413,
+        "insufficient_rows": 2252,
+        "insufficient_fraction": 0.8936507936507937
+      }
+    },
+    "fog_phase": {
+      "spray": {
+        "rows": 180,
+        "false_achieve": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 180,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "confirmation_rate": 0.4,
+        "achieved_truth_rows": 90,
+        "insufficient_rows": 148,
+        "insufficient_fraction": 0.8222222222222222
+      },
+      "static": {
+        "rows": 2880,
+        "false_achieve": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 2880,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "confirmation_rate": 0.09814687714481812,
+        "achieved_truth_rows": 1457,
+        "insufficient_rows": 2660,
+        "insufficient_fraction": 0.9236111111111112
+      },
+      "stop_0": {
+        "rows": 180,
+        "false_achieve": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 180,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "confirmation_rate": 0.3416666666666667,
+        "achieved_truth_rows": 120,
+        "insufficient_rows": 177,
+        "insufficient_fraction": 0.9833333333333333
+      },
+      "stop_10": {
+        "rows": 180,
+        "false_achieve": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 180,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "confirmation_rate": 0.4166666666666667,
+        "achieved_truth_rows": 120,
+        "insufficient_rows": 176,
+        "insufficient_fraction": 0.9777777777777777
+      },
+      "stop_2": {
+        "rows": 180,
+        "false_achieve": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 180,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "confirmation_rate": 0.35833333333333334,
+        "achieved_truth_rows": 120,
+        "insufficient_rows": 177,
+        "insufficient_fraction": 0.9833333333333333
+      },
+      "stop_20": {
+        "rows": 180,
+        "false_achieve": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 180,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "confirmation_rate": 0.45,
+        "achieved_truth_rows": 120,
+        "insufficient_rows": 177,
+        "insufficient_fraction": 0.9833333333333333
+      },
+      "stop_5": {
+        "rows": 180,
+        "false_achieve": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 180,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "confirmation_rate": 0.4083333333333333,
+        "achieved_truth_rows": 120,
+        "insufficient_rows": 177,
+        "insufficient_fraction": 0.9833333333333333
+      }
+    }
+  },
+  "judgement": {
+    "false_achieve_all_groups_le_5pct": true,
+    "high_insufficient_dominant": true,
+    "conformal_feasible": true
+  },
+  "note": "面积级校准在验证集以工况为单位；测试集检验。"
+}

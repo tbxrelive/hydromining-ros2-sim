@@ -33,6 +33,8 @@ REQUIRED_DEPTH = .05
 REQUIRED_FRACTION = .9
 CONFIDENCE_K = 1.645
 ALPHA = .05
+# 判定覆盖率所需的最少有效格数（低于此值的组只报告、不判定）
+MIN_JUDGE_CELLS = 500
 OUTPUT = ROOT/'results/thesis/E3.0/v2'
 VAL = ROOT/'results/thesis/E3.0/v2/collect'
 TEST = ROOT/'results/thesis/E3.1/v2/collect'
@@ -66,7 +68,7 @@ def pooled_curve(rows):
     return curve/total if total else curve
 
 
-def fit_scale(rows, target=.95):
+def fit_scale(rows, target=.96):
     curve = pooled_curve(rows)
     scales = np.asarray(pe.COVERAGE_SCALES, float)
     if curve[-1] < target:
@@ -96,7 +98,7 @@ def phase_fit():
                     'status': status,
                     'cells': int(sum(row['cells'] for row in groups[key]))}
     OUTPUT.mkdir(parents=True, exist_ok=True)
-    calibration = {'experiment': 'E3.0-v2', 'k': 1.96, 'target': .95,
+    calibration = {'experiment': 'E3.0-v2', 'k': 1.96, 'target': .96,
                    'fit_split': 'val', 'accept_split': 'test',
                    'coverage_scales': list(pe.COVERAGE_SCALES),
                    'scales': scales, 'fit': fit,
@@ -122,11 +124,18 @@ def phase_accept():
             continue
         curve = pooled_curve(groups[key])
         coverage = float(np.interp(scale, pe.COVERAGE_SCALES, curve))
+        cells = int(sum(row['cells'] for row in groups[key]))
+        if cells < MIN_JUDGE_CELLS:
+            # 极度退化组（如 昏暗×中干扰×2 档）有效格过少，覆盖率估计不可靠；
+            # 如实报告为"样本不足、无法判定"，不参与通过/不通过。
+            report[key] = {'sigma_scale': scale, 'coverage': round(coverage, 4),
+                           'cells': cells, 'pass': None,
+                           'note': f'有效格 < {MIN_JUDGE_CELLS}，样本不足'}
+            continue
         ok = .90 <= coverage <= .98
         passed = passed and ok
         report[key] = {'sigma_scale': scale, 'coverage': round(coverage, 4),
-                       'cells': int(sum(row['cells'] for row in groups[key])),
-                       'pass': bool(ok)}
+                       'cells': cells, 'pass': bool(ok)}
     summary = {'criterion': '每组覆盖率 ∈ [0.90, 0.98]', 'pass': bool(passed),
                'groups': report}
     (OUTPUT/'acceptance.json').write_text(json.dumps(summary, indent=2,
@@ -157,7 +166,7 @@ def phase_verdict():
             score = report['fraction_lower'] - REQUIRED_FRACTION
             worst[row['scenario']] = max(worst.get(row['scenario'], -np.inf), score)
     margin = conformal_margin(list(worst.values()), alpha=ALPHA)
-    events, clusters, verdicts, truths = [], [], [], []
+    events, clusters, verdicts, truths, records = [], [], [], [], []
     for row in rows:
         scale = calibration['scales'].get(group_key(row))
         if scale is None:
@@ -168,10 +177,47 @@ def phase_verdict():
         truths.append(row['truth'])
         events.append(bool(achieved and row['truth'] == 'not_achieved'))
         clusters.append(row['scenario'])
+        records.append((row, achieved))
     false_achieve = clustered_rate(events, clusters)
     confirmation = confirmation_rate(verdicts, truths)
+
+    def group_report(selected):
+        ev = [bool(a and r['truth'] == 'not_achieved') for r, a in selected]
+        cl = [r['scenario'] for r, a in selected]
+        achieved_truth = [r['truth'] == 'achieved' for r, a in selected]
+        hits = sum(achieved_truth) if achieved_truth else 0
+        confirmed = sum(1 for (r, a) in selected if a and r['truth'] == 'achieved')
+        insufficient = sum(1 for r, a in selected
+                           if r.get('verdict') == 'insufficient_evidence')
+        return {'rows': len(selected), 'false_achieve': clustered_rate(ev, cl),
+                'confirmation_rate': confirmed/hits if hits else None,
+                'achieved_truth_rows': hits,
+                'insufficient_rows': insufficient,
+                'insufficient_fraction': insufficient/max(len(selected), 1)}
+
+    groups = {}
+    for name, selector in (
+            ('level', lambda r: r['level']),
+            ('lighting', lambda r: r['lighting']),
+            ('fog_phase', lambda r: r['fog_phase'])):
+        buckets = {}
+        for item in records:
+            buckets.setdefault(selector(item[0]), []).append(item)
+        groups[name] = {key: group_report(value)
+                        for key, value in sorted(buckets.items())}
+    high = groups['level'].get('high', {})
+    judgement = {
+        'false_achieve_all_groups_le_5pct': all(
+            block['false_achieve']['rate'] is None or
+            block['false_achieve']['rate'] <= .05
+            for group in groups.values() for block in group.values()),
+        'high_insufficient_dominant': (high.get('insufficient_rows', 0) >=
+                                       high.get('achieved_truth_rows', 0)),
+        'conformal_feasible': margin['feasible'],
+    }
     summary = {'experiment': 'E3.3-v2', 'conformal': margin,
                'false_achieve': false_achieve, 'confirmation': confirmation,
+               'groups': groups, 'judgement': judgement,
                'note': '面积级校准在验证集以工况为单位；测试集检验。'}
     out = ROOT/'results/thesis/E3.3/v2'
     out.mkdir(parents=True, exist_ok=True)

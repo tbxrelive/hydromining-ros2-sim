@@ -978,14 +978,18 @@ def run_variants_condition(env, scenario, sections, variants, meta, cells_dir=No
     基线快照与断面快照流。观测条件与单变体路径一致。
     """
     env.lighting_ = lighting
-    env.mist_ = mist
-    env.mist_amplitude_ = float(mist_amplitude)
-    env.mist_t_on_ = float(mist_t_on)
+    # 基线为喷射前、无雾；动态水雾只作用于断面的当前观测（与单变体路径一致）。
+    env.mist_ = None
+    env.mist_amplitude_ = 0.
+    env.mist_t_on_ = 0.
     env.lidar_false_return_gain_ = float(lidar_false_return_gain)
     meta = {**meta, 'lighting': lighting, 'mist_amplitude': float(mist_amplitude)}
     reset_scenario(env, meta['seed'], scenario.name)
     phi0 = env.world_.snapshot_phi()
     baseline = env._observe_snapshots(OBSERVE_SET, stamp=0)
+    env.mist_ = mist
+    env.mist_amplitude_ = float(mist_amplitude)
+    env.mist_t_on_ = float(mist_t_on)
     frames = {}
     for order, (label, phi, _) in enumerate(sections):
         if label != 's0':
