@@ -933,8 +933,20 @@ def load_scenario_sections(cache_dir, split, scenario_name, shape, section_dir=N
     return ordered, missing
 
 
-def run_sections_condition(env, scenario, sections, meta, cells_dir=None):
-    """一个条件：六类断面逐个恢复几何并观测（s0 用 reset 状态）。"""
+def run_sections_condition(env, scenario, sections, meta, cells_dir=None,
+                           lighting='normal', mist=None, mist_amplitude=1.0,
+                           mist_t_on=0.0, lidar_false_return_gain=1.0):
+    """一个条件：六类断面逐个恢复几何并观测（s0 用 reset 状态）。
+
+    观测条件（光照、动态水雾阶段、双回波折减）通过环境属性透传给快照；
+    默认值与改动前一致。
+    """
+    env.lighting_ = lighting
+    env.mist_ = mist
+    env.mist_amplitude_ = float(mist_amplitude)
+    env.mist_t_on_ = float(mist_t_on)
+    env.lidar_false_return_gain_ = float(lidar_false_return_gain)
+    meta = {**meta, 'lighting': lighting, 'mist_amplitude': float(mist_amplitude)}
     reset_scenario(env, meta['seed'], scenario.name)
     records = []
     stage_of = {'s0': 0., 's50': .5, 's100': 1.}
@@ -954,12 +966,20 @@ def run_sections_condition(env, scenario, sections, meta, cells_dir=None):
     return records
 
 
-def run_variants_condition(env, scenario, sections, variants, meta, cells_dir=None):
+def run_variants_condition(env, scenario, sections, variants, meta, cells_dir=None,
+                           lighting='normal', mist=None, mist_amplitude=1.0,
+                           mist_t_on=0.0, lidar_false_return_gain=1.0):
     """同一批渲染快照喂给多个变体（第 5 节第 6 条：后处理变体不重新渲染）。
 
     每个断面只渲染一次；每个变体建独立的 PerceptionSession，共用同一份
-    基线快照与断面快照流。
+    基线快照与断面快照流。观测条件与单变体路径一致。
     """
+    env.lighting_ = lighting
+    env.mist_ = mist
+    env.mist_amplitude_ = float(mist_amplitude)
+    env.mist_t_on_ = float(mist_t_on)
+    env.lidar_false_return_gain_ = float(lidar_false_return_gain)
+    meta = {**meta, 'lighting': lighting, 'mist_amplitude': float(mist_amplitude)}
     reset_scenario(env, meta['seed'], scenario.name)
     phi0 = env.world_.snapshot_phi()
     baseline = env._observe_snapshots(OBSERVE_SET, stamp=0)
@@ -989,3 +1009,142 @@ def run_variants_condition(env, scenario, sections, variants, meta, cells_dir=No
                 f"{scenario.name}_{label}"))
     return records
 
+
+
+# ---- E3-v2：断面观测矩阵（P4） ----
+# 条件 = 背景等级 × 光照 × 噪声档 × 动态水雾阶段；每个条件观测六类断面。
+FOG_PHASES = (('static', None, None), ('spray', 10., None), ('stop_0', 10., 0.),
+              ('stop_2', 10., 2.), ('stop_5', 10., 5.), ('stop_10', 10., 10.),
+              ('stop_20', 10., 20.))
+_SECTION_MATRIX = {}
+
+
+def _matrix_bootstrap(assets, split, level_names, lighting_names, gears, phases,
+                      cache_dir, section_dir, output):
+    from experiments.common.interference import load_levels
+    levels_all = load_levels()
+    scenario_list = split_scenarios(split)
+    _SECTION_MATRIX.clear()
+    _SECTION_MATRIX.update({
+        'assets': assets, 'split': split,
+        'walls': tuple(split_seeds(split)),
+        'library': scenario_dict(scenario_list),
+        'scenarios': {scenario.name: scenario for scenario in scenario_list},
+        'names': [scenario.name for scenario in scenario_list],
+        'levels': {name: levels_all[name] for name in level_names},
+        'lighting': tuple(lighting_names), 'gears': tuple(gears),
+        'phases': tuple(phases), 'cache_dir': Path(cache_dir),
+        'section_dir': Path(section_dir), 'cells_dir': Path(output)/'cells',
+        'envs': {}})
+    Path(output, 'cells').mkdir(parents=True, exist_ok=True)
+    return _SECTION_MATRIX['names']
+
+
+def _matrix_env(wall):
+    envs = _SECTION_MATRIX['envs']
+    env = envs.get(wall)
+    if env is None:
+        if len(envs) >= 2:
+            envs.pop(next(iter(envs)))
+        env = make_reference_env(_SECTION_MATRIX['assets'], 0, 'L2', wall_seed=wall,
+                                 scenarios=_SECTION_MATRIX['library'],
+                                 local_patch_extent=LOCAL_PATCH_EXTENT)
+        envs[wall] = env
+    return env
+
+
+def _matrix_scenario(name):
+    """一个工况的全部条件：六类断面 × 等级 × 光照 × 噪声档 × 动态阶段。"""
+    state = _SECTION_MATRIX
+    scenario = state['scenarios'][name]
+    index = scenario_index(name)
+    wall = state['walls'][index % len(state['walls'])]
+    env = _matrix_env(wall)
+    env.perception_ = _config_for(env, {})
+    # 先 reset 一次建立会话参考系（frame_），再读缓存与锚定雾团；
+    # 每个条件内部还会 reset 一次以重建该条件下的基线。
+    env.noise_scale_ = 0.
+    env.visibility_ = np.inf
+    reset_scenario(env, episode_seed(state['split'], name, 0), name)
+    shape = env.world_.simulation_.grid.phi.shape
+    sections, missing = load_scenario_sections(
+        state['cache_dir'], state['split'], name, shape, state['section_dir'])
+    if not sections:
+        return name, [], {'missing': missing, 'reason': 'no sections'}
+    from algorithms.perception.sensor_model import WaterMist
+    mist = WaterMist(impact=env.frame_.origin, normal=env.normal_,
+                     jet_dir=-env.normal_, seed=20261103)
+    records = []
+    for level_name, level in state['levels'].items():
+        for lighting in state['lighting']:
+            for gear in state['gears']:
+                for phase, t_on, t_off in state['phases']:
+                    amplitude = 0. if t_on is None else mist.amplitude(t_on, t_off)
+                    env.noise_scale_ = level.noise_scale*gear
+                    env.visibility_ = level.visibility_m
+                    meta = {'level': level_name, 'noise_gear': gear,
+                            'variant': 'full', 'wall': wall, 'fog_phase': phase,
+                            'seed': episode_seed(state['split'], name, 0)}
+                    records.extend(run_sections_condition(
+                        env, scenario, sections, meta, state['cells_dir'],
+                        lighting=lighting,
+                        mist=None if t_on is None else mist,
+                        mist_amplitude=amplitude,
+                        mist_t_on=0. if t_on is None else t_on))
+    return name, records, {'missing': missing}
+
+
+def run_sections_matrix(assets, split, levels, lighting, gears, output, cache_dir,
+                        section_dir=None, phases=FOG_PHASES, workers=1, limit=None,
+                        progress=print):
+    """断面观测矩阵；返回 (records, summary)。长跑由用户启动。"""
+    output = Path(output)
+    section_dir = Path(section_dir) if section_dir is not None else Path(cache_dir)
+    init_args = (str(assets), split, list(levels), list(lighting),
+                 [float(gear) for gear in gears], tuple(phases), str(cache_dir),
+                 str(section_dir), str(output))
+    names = [scenario.name for scenario in split_scenarios(split)]
+    if limit is not None:
+        names = names[:limit]
+    started = time.monotonic()
+    records, missing = [], {}
+    if workers > 1:
+        import multiprocessing as mp
+        context = mp.get_context('fork')
+        with context.Pool(workers, initializer=_matrix_bootstrap,
+                          initargs=init_args) as pool:
+            for index, (name, rows, info) in enumerate(
+                    pool.imap_unordered(_matrix_scenario, names), 1):
+                records.extend(rows)
+                if info.get('missing'):
+                    missing[name] = info['missing']
+                if progress is not None:
+                    progress(f'[{name}] 完成（{index}/{len(names)}），累计 '
+                             f'{time.monotonic()-started:.0f} s')
+    else:
+        serial = _matrix_bootstrap(*init_args)
+        if limit is not None:
+            serial = serial[:limit]
+        for index, name in enumerate(serial, 1):
+            name, rows, info = _matrix_scenario(name)
+            records.extend(rows)
+            if info.get('missing'):
+                missing[name] = info['missing']
+            if progress is not None:
+                progress(f'[{name}] 完成（{index}/{len(serial)}），累计 '
+                         f'{time.monotonic()-started:.0f} s')
+    records.sort(key=lambda row: (row['scenario'], row['level'], row['lighting'],
+                                  row['noise_gear'], row['fog_phase'], row['section']))
+    summary = {'experiment': 'E3-v2 断面观测', 'split': split,
+               'levels': list(levels), 'lighting': list(lighting), 'gears': list(gears),
+               'phases': [phase for phase, _, _ in phases],
+               'scenarios': len({row['scenario'] for row in records}),
+               'records': len(records), 'missing_sections': missing,
+               'by_level_lighting': summarize_records(
+                   records, keys=('level', 'lighting', 'fog_phase')),
+               'wall_time_s': time.monotonic()-started}
+    output.mkdir(parents=True, exist_ok=True)
+    (output/'rows.jsonl').write_text(
+        '\n'.join(json.dumps(row, ensure_ascii=False) for row in records) + '\n')
+    (output/'summary.json').write_text(json.dumps(summary, indent=2, ensure_ascii=False))
+    return records, summary

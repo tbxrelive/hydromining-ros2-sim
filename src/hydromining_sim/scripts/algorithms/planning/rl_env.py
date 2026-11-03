@@ -113,7 +113,13 @@ class HydrominingSurrogateEnv(gym.Env if gym else object):
                                       self.specs_[n]['tf_lidar'], self.specs_[n]['K'],
                                       self.specs_[n]['image_shape'], stamp + 10 * i + f,
                                       self.rng_, noise_scale=self.noise_scale_,
-                                      visibility=self.visibility_)
+                                      visibility=self.visibility_,
+                                      lighting=getattr(self, 'lighting_', 'normal'),
+                                      mist=getattr(self, 'mist_', None),
+                                      mist_amplitude=getattr(self, 'mist_amplitude_', 1.0),
+                                      mist_t_on=getattr(self, 'mist_t_on_', 0.0),
+                                      lidar_false_return_gain=getattr(
+                                          self, 'lidar_false_return_gain_', 1.0))
                  for f in range(frames)] for i, n in enumerate(names)]
 
     def _state_tensor(self, evaluated):
