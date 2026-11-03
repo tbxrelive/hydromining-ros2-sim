@@ -1,16 +1,21 @@
 # E3.0 σ 校准（⛔ 关卡）：拟合在验证集、验收在测试集（严格分离）
+# E3-v2 修订（2026-11-03）：第一版样本过于容易，传感器模型没有体现不同的退化机制。
+# 本版用在线退化特征拟合连续 σ 模型，不再按背景等级查表。
 experiment: E3.0
+revision: E3-v2
 fit:
-  split: val            # 墙面种子 30–32（15 工况）
-  levels: [none, low, medium, high]
-  noise_gears: [1.0, 2.0]
-  stages: [0.0, 0.5, 1.0]   # 真值缺口贪心喷射的 0 / 50% / 100% 断面
+  split: val            # 墙面 30–32；E3-v2 扩充到 ≥30 个工况
+  groups: [背景等级, 光照, 噪声档, 动态阶段]
+  stages: [s0, s50, s100, below, above, hard]
+  degradation_model:
+    features: [丢点率, 近距离假回波率, 相机亮度, 相机对比度, 喷射状态, 停喷后时间]
+    form: σ_有效 = σ_基础 × g(特征)，g 单调
+    max_params_per_sensor: 4
 target_coverage: 0.95
 coverage_k: 1.96        # 双侧 95% 区间覆盖率；判决仍用单侧 1.645
 accept:
-  split: test           # 墙面种子 20–25，直接复用 E3.1 的断面记录
+  split: test           # 墙面 20–25，复用 E3.1 的断面记录
   range: [0.90, 0.98]
-calibration_output: results/thesis/E3.0/calibration.json
+fallback: 不达标时退回按等级查表，并把"假设干扰等级已知"写为局限；关卡仍须通过
+calibration_output: results/thesis/E3.0/v2/calibration.json
 # 校准系数冻结后 E3.1/E3.2/E3.3 一律使用 sigma_scale·σ
-perception:
-  maximum_sigma: 0.04    # 与 E3.1 一致；可靠格阈值针对原始保守 σ

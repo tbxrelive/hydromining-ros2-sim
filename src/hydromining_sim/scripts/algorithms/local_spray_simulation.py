@@ -43,7 +43,7 @@ class LocalSpraySimulation(SpraySimulation):
 
     def __init__(self, source_mesh, source_pose, center, normal, output_dir, *,
                  dt=.2, wall_budget_s=120., spacing=.005, patch_extent, wall_thickness,
-                 kernel=None):
+                 kernel=None, sub_block=True, reinitialize_narrow=.06, reinitialize_interval_s=1.0):
         self.frame_ = WallFrame.from_normal(center, normal)
         self.wall_thickness_ = wall_thickness
         mesh = trimesh.load(source_mesh, force='mesh', process=True)
@@ -76,7 +76,9 @@ class LocalSpraySimulation(SpraySimulation):
         extents = patch_mesh.extents
         resolution = tuple((np.ceil(extents/spacing).astype(int)+6).tolist())
         super().__init__(str(path), resolution, dt, wall_budget_s=wall_budget_s,
-                         max_voxels=3_000_000, reinitialize_interval_s=.5, kernel=kernel)
+                         max_voxels=3_000_000, reinitialize_interval_s=reinitialize_interval_s,
+                         sub_block=sub_block, reinitialize_narrow=reinitialize_narrow,
+                         kernel=kernel)
         self.patch_u_indices_ = np.searchsorted(self.u_, self.patch_)
         self.patch_v_indices_ = np.searchsorted(self.v_, self.patch_)
         self.initial_patch_ = surface_rays(self.model.surface_scene(

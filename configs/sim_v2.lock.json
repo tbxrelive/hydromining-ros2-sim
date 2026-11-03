@@ -1,0 +1,22 @@
+{
+  "version": "sim-v2",
+  "frozen_at": "2026-11-03",
+  "supersedes": "sim-v1b",
+  "note": "传感器模型 v2 + 动态水雾 + Level Set 提速（数值等价）+ 验证集 ≥30 工况；破煤核物理不变",
+  "files": {
+    "src/hydromining_sim/scripts/algorithms/erosion_model.py": "e8526231eeb3cf3cc4a04159a191db0d82076f595e39bc30382744f500bb02aa",
+    "src/hydromining_sim/scripts/algorithms/heightfield_erosion.py": "fb90251d3e4fd53151529ff1da2f9750d5d7d5c139ba6146521e070d44569539",
+    "src/hydromining_sim/scripts/algorithms/level_set_evolver.py": "edb122c4bd2a2e8b861918fc22b17cf2126ffeaf7f193e5d3af451d8a37614a8",
+    "src/hydromining_sim/scripts/algorithms/spray_simulation.py": "d484410c6e0600a44b4271635d7929912b7a259938f810616275dac7b13bdb98",
+    "src/hydromining_sim/scripts/algorithms/local_spray_simulation.py": "35c140862853c1e1c824f62dece53d4ee82c9d71a2ca90896dc411f6e3da0371",
+    "src/hydromining_sim/scripts/algorithms/voxel_grid.py": "f4a1e06f9427cc42afe531c4f01086c62fd70b4d77bac308e8d66ed0c63d8e3a",
+    "src/hydromining_sim/scripts/algorithms/perception/visibility.py": "e0b09574c0ff0eec45110d37b6d53c507aba90d99a8bfa16f6c81cadaf6711e9",
+    "src/hydromining_sim/scripts/algorithms/perception/sensor_model.py": "1ad1e7c8db76f502df8f39023619a4e6622d7e317ef42eac0d8c24cdbc4a9244",
+    "src/hydromining_sim/scripts/algorithms/perception/environment.py": "6b7f3bab1fbb01a25355c8e3088a1b6994ea77a03a1de8f0ae0e5c5c1655557c",
+    "src/hydromining_sim/scripts/algorithms/planning/fast_heightfield.py": "177a62582c1bc81cd6e4adf3a3b3ef3db984ec40a2397e89c140da3aa82a0ee0",
+    "src/hydromining_sim/scripts/algorithms/planning/surrogate.py": "3870d82df5a00bb46f1dbc63d384e62042e2e35df90af1593bf93da6eafc721e",
+    "src/hydromining_robot/config/phase7_large_task.yaml": "cc42e064bcf59f88bae6cc785d8677c9b9af89d1840123c9b791e4e7b2206158",
+    "configs/interference_levels.yaml": "9a41e4108dcbbe1a67d336440ab0c1f614c90fc96af97cb164226b558250e9b3",
+    "results/thesis/E2.5/library.json": "d1b53fffef18e436100af69a5605b7d1c04cf52a562ae66f5faecaf2aa20cd4e"
+  }
+}

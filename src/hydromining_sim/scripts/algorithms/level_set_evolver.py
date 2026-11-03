@@ -42,11 +42,30 @@ class LevelSetEvolver:
         """Conservative 3D CFL bound for the explicit update."""
         return v_e_max <= 0 or self.dt*v_e_max/spacing <= 0.3
 
-    def evolve_step(self, phi, v_e, spacing=1.0, dt=None):
-        """One monotone step; caller may shorten the final step to end exactly."""
+    def evolve_step(self, phi, v_e, spacing=1.0, dt=None, active=None):
+        """One monotone step; caller may shorten the final step to end exactly.
+
+        active 为活动子块（三元 slice 元组）。只更新子块；子块外 v_e 必须为 0，
+        因此与全网格更新等价。子块外扩 1 格计算迎风范数，保证核心格使用的
+        邻域与全网格完全一致（数值逐位一致）。
+        """
         step = self.dt if dt is None else float(dt)
         if step <= 0 or spacing <= 0 or not np.all(np.isfinite(v_e)) or np.any(v_e < 0):
             raise ValueError('Invalid dt, spacing or erosion velocity')
         if step*float(np.max(v_e))/spacing > 0.3+1e-10:
             raise ValueError('CFL bound exceeded')
-        return (phi+step*v_e*self.upwind_norm(phi, spacing)).astype(np.float32)
+        if active is None:
+            return (phi+step*v_e*self.upwind_norm(phi, spacing)).astype(np.float32)
+        expanded = []
+        for axis, part in enumerate(active):
+            expanded.append(slice(max(0, part.start-1),
+                                  min(phi.shape[axis], part.stop+1)))
+        sub = phi[tuple(expanded)]
+        norm = self.upwind_norm(sub, spacing)
+        core = tuple(slice(part.start - expanded[axis].start,
+                           part.stop - expanded[axis].start)
+                     for axis, part in enumerate(active))
+        updated = phi.copy()
+        updated[tuple(active)] = (sub[core] + step*v_e[tuple(expanded)][core] *
+                                  norm[core])
+        return updated.astype(np.float32)

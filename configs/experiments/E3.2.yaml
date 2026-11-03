@@ -1,16 +1,30 @@
-# E3.2 消融与基线对比：干扰下的重建误差与误达率
+# E3.2 消融与基线（E3-v2）
+# 修订原因：第一版样本过于容易，传感器模型没有体现不同的退化机制。
 experiment: E3.2
+revision: E3-v2
 split: test
-levels: [medium, high]
-noise_gears: [1.0]
+factors:
+  background_levels: [medium, high]
+  lighting: [normal, dark]
+  noise_gears: [1.0]
 variants:
-  full: {}                                    # 双传感器 + 时序滤波 + σ 置信判决
-  no_filter: {filter_mode: none}              # 去时序滤波
-  camera_only: {sensors: camera}              # 只用 RGB-D 相机
-  lidar_only: {sensors: lidar}                # 只用 LiDAR
-  no_sigma: {assessment_mode: fixed}          # 去 σ（固定阈值判决）
-  single_frame: {filter_mode: single_frame}   # 单帧统计滤波基线
-calibration: results/thesis/E3.0/calibration.json
+  full: {}                                    # 退化感知融合 + 时序滤波 + σ 置信判决
+  camera_only: {sensors: camera}              # 单相机
+  lidar_only: {sensors: lidar}                # 单 LiDAR
+  fixed_weight: {fusion: fixed_weight}        # 固定权重融合（退化感知对比）
+  no_sigma: {assessment_mode: fixed}          # 去 σ（只改阈值比较，未知格口径与 sigma 模式一致）
+  no_filter: {filter_mode: none}              # 去时序滤波（记录，不作关卡）
+  single_frame: {filter_mode: single_frame}   # 单帧滤波（记录，不作关卡）
+  cellwise: {assessment_scope: cellwise}      # 逐格判决（无面积级校准）
+# 注：fixed_weight（固定权重融合）与 cellwise 的实现由 P2 主代理补入（管线/后处理），
+# 本文件先固定目标口径与完成标准。
+calibration: results/thesis/E3.0/v2/calibration.json
+statistics:
+  common_cells: RMSE/P95 只在所有变体都有效的公共格集上比较
+  clustered_ci: 置信区间按工况聚类（bootstrap 或按工况数 Wilson）
+  paired_test: 按工况配对（McNemar 或聚类置换），p<0.05
+  postprocess_reuse: 去 σ、固定权重、面积级校准复用同一批原始观测，不重新渲染
 criteria:
-  false_achieve: ≤5%（断面级，真值 not_achieved 为分母），另报终局断面与 Wilson 区间
-  comparison: 同一工况终局断面的误达指示做 McNemar 精确检验；P95 误差做配对 Wilcoxon
+  main: 完整方法的误达率显著低于各消融（原文不变）
+  fusion: 在"昏暗 × 中/高干扰"和"动态喷射中"条件下，完整方法的确认率与有效覆盖都显著高于单相机和单 LiDAR，且误达率不更高
+  timing: 动态条件下完整方法对比去时序滤波/单帧滤波（记录，不作关卡）

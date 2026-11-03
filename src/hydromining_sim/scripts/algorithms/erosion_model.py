@@ -207,8 +207,16 @@ class ErosionModel:
     occluders in the same coordinate frame. No angular attenuation is invented.
     """
 
-    def __init__(self, erosion_kernel):
+    def __init__(self, erosion_kernel, strength_field=None):
+        """strength_field 为可选的空间强度乘子（E3-v2 3.3 节，默认关闭）。
+
+        可调用对象，输入与模拟网格同坐标系的点 (..., 3)，返回逐点乘子；
+        None 时 R_c 不变，与当前结果逐位一致。
+        """
+        if strength_field is not None and not callable(strength_field):
+            raise ValueError('strength_field must be callable or None')
         self.kernel = erosion_kernel
+        self.strength_field = strength_field
         self.last_hit_distance = None
 
     @staticmethod
@@ -240,15 +248,31 @@ class ErosionModel:
         return hit if np.isfinite(hit) and hit > 1e-6 else None
 
     def compute_erosion_velocity(self, points, spray_action, phi, origin, spacing,
-                                 normals=None, occluder_meshes=()):
-        """Evaluate (7)--(9); geometry is current, duration is handled by integration."""
+                                 normals=None, occluder_meshes=(), bounds=None):
+        """Evaluate (7)--(9); geometry is current, duration is handled by integration.
+
+        bounds 为活动子块（三元 slice，E3-v2 3.4 节提速）。给定后只在子块内
+        建局部表面并计算速度，子块外速度恒为 0；子块必须包含喷嘴到冲击点的
+        连线与射流足迹（由调用方保证）。
+        """
         import open3d as o3d
         action = spray_action
         velocity = np.zeros_like(phi, dtype=np.float32)
         self.last_hit_distance = None
         if action.g == 0 or action.pressure == 0:
             return velocity
-        scene = self.surface_scene(phi, origin, spacing)
+        if bounds is None:
+            sub_phi, sub_points = phi, points
+            sub_origin = np.asarray(origin, float)
+            target = velocity
+        else:
+            sub_phi = phi[bounds]
+            sub_points = points[bounds]
+            sub_origin = (np.asarray(origin, float) +
+                          np.array([part.start for part in bounds], float) *
+                          spacing)
+            target = np.zeros(sub_phi.shape, dtype=np.float32)
+        scene = self.surface_scene(sub_phi, sub_origin, spacing)
         ray = np.r_[action.position, action.direction].astype(np.float32)[None, :]
         hit = float(scene.cast_rays(o3d.core.Tensor(ray), nthreads=1)['t_hit'].numpy()[0])
         if not np.isfinite(hit) or hit <= 1e-6:
@@ -258,9 +282,10 @@ class ErosionModel:
         radius = float(self.kernel.b(action.pressure, hit))
         if not np.isfinite(rc+radius) or rc < 0 or radius <= 0:
             raise ValueError('R_c must be nonnegative and b positive, both finite')
-        radial = self.compute_radial_distance(points, action.position, action.direction)
-        mask = (np.abs(phi) <= 3*spacing) & (radial < radius+3*spacing)
-        selected = points[mask].astype(np.float32)
+        radial = self.compute_radial_distance(sub_points, action.position,
+                                              action.direction)
+        mask = (np.abs(sub_phi) <= 3*spacing) & (radial < radius+3*spacing)
+        selected = sub_points[mask].astype(np.float32)
         if not len(selected):
             return velocity
         closest = scene.compute_closest_points(o3d.core.Tensor(selected), nthreads=1)
@@ -278,5 +303,11 @@ class ErosionModel:
         exposed = (np.abs(first-distances) < 0.05*spacing) & (np.sum(outward*directions, axis=1) < -1e-4)
         forward = delta@action.direction > 0
         r = self.compute_radial_distance(surface, action.position, action.direction)
-        velocity[mask] = exposed*forward*rc*self.kernel.kernel_F(r/radius)
+        response = exposed*forward*rc*self.kernel.kernel_F(r/radius)
+        if self.strength_field is not None:
+            # 非均质强度场：R_c 逐点乘以乘子（默认关闭，开启时影响下游结果）。
+            response = response*self.strength_field(selected)
+        target[mask] = response
+        if bounds is not None:
+            velocity[bounds] = target
         return velocity

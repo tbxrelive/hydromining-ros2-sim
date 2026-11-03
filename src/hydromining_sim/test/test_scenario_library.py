@@ -31,7 +31,9 @@ def test_library_is_deterministic():
     first = scenario_lib.build_library()
     second = scenario_lib.build_library()
     assert scenario_lib.library_dict(first) == scenario_lib.library_dict(second)
-    assert len(first['train']) == 50 and len(first['val']) == 15 and len(first['test']) == 30
+    assert len(first['train']) == 50 and len(first['val']) == 30 and len(first['test']) == 30
+    # E3-v2：验证集 ≥30 个工况，满足面积级保形校准的有限样本条件
+    assert len(first['val']) >= 19
 
 
 def test_episode_seed_is_stable_and_order_independent():

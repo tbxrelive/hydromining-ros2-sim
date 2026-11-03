@@ -43,7 +43,7 @@ class FastHeightfieldEnv(gym.Env):
     def __init__(self, initial_heights, frame, camera_poses, intrinsics, image_shape, *,
                  pressure, standoff, kernel=None, noise_scale=0., seed=0, max_steps=128,
                  scenario_names=None, scenarios, patch_extent=.72, diameter=.4,
-                 required_depth=.05, required_fraction=.9, wall_thickness=.4):
+                 required_depth=.05, required_fraction=.9, wall_thickness=.4, strength_field=None):
         # pressure/standoff 必填，由 TaskSpec 提供；kernel 省略时用默认冲蚀核。
         # 其余默认值属于任务形状，调用方应显式传入（1.3 统一为必填）。
         self.frame_ = frame
@@ -68,6 +68,8 @@ class FastHeightfieldEnv(gym.Env):
         self.map_grid_ = frame.grid(self.map_extent_, self.map_spacing_)
         self.area_ = circle_fractions(self.map_grid_, self.map_spacing_, self.diameter_/2) * self.map_spacing_**2
         self.kernel_ = kernel if kernel is not None else DefaultErosionKernel()
+        # E3-v2 3.3：可选空间强度场；None 时与当前结果逐位一致。
+        self.strength_field_ = strength_field
         self.action_space = spaces.Box(-1., 1., shape=(3,), dtype=np.float32)
         self.observation_space = spaces.Box(-np.inf, np.inf, shape=(3756,), dtype=np.float32)
         self.reset(seed=seed)
@@ -97,7 +99,8 @@ class FastHeightfieldEnv(gym.Env):
         """Integrate the shared radial kernel on the local surface."""
         return heightfield_erosion.spray_heightfield(
             self.heights_, self.surface_grid_, u, v, duration, self.pressure_,
-            self.standoff_, self.kernel_, self.spacing_, self.extent_)
+            self.standoff_, self.kernel_, self.spacing_, self.extent_,
+            strength_field=self.strength_field_)
 
     def _observe(self):
         """Generate noisy depth measurements, preserving unknown cells."""

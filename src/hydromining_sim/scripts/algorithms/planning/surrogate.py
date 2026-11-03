@@ -12,7 +12,8 @@ import open3d as o3d
 from scipy.spatial.transform import Rotation
 
 from ..perception.frames import transform_points
-from ..perception.sensor_model import degrade_ranges, depth_sigma, lidar_sigma
+from ..perception.sensor_model import (
+    degrade_ranges, depth_sigma, lidar_sigma, resolve_lighting)
 from ..spray_simulation import SpraySimulation
 from ..erosion_model import SprayAction
 from .spray_pose import tcp_target_world
@@ -135,68 +136,129 @@ class SurrogateWorld:
         return self.cast(origin, world_dirs), world_dirs
 
     def render_depth(self, pose, K, image_shape, rng=None, noise_scale=1.0,
-                     dropout=0.0, visibility=np.inf):
+                     dropout=0.0, visibility=np.inf, *, lighting='normal',
+                     mist=None, mist_amplitude=1.0, mist_t_on=0.0,
+                     return_labels=False):
         """轴向深度图（Gazebo 相机约定 +X 前）；未命中/丢点为 NaN。
 
         `visibility` 有限时按 `sensor_model.degrade_ranges` 施加环境退化
         （丢点、近距假回波、按透过率放大的噪声）；为无穷大时走原来的
         高斯噪声路径，数值与加入干扰模型之前逐位一致。
+
+        v2 关键词参数（默认值下与旧版本逐位一致）：`lighting` 光照档只影响
+        相机（噪声放大 + 少量丢点）；`mist` 为 world 系 WaterMist（射线原点
+        为传感器位置），雾光学厚度并入 `degrade_ranges`；`return_labels`
+        为 True 时额外返回退化标签（未走退化路径时为 None）。
         """
         K = np.asarray(K, float)
         height, width = image_shape
         rows, cols = np.indices((height, width))
         directions = np.stack((np.ones_like(cols), -(cols - K[0, 2]) / K[0, 0],
                                -(rows - K[1, 2]) / K[1, 1]), axis=-1).reshape(-1, 3)
-        hits, _ = self._cast_from(pose_to_matrix(pose), directions)
+        hits, world_dirs = self._cast_from(pose_to_matrix(pose), directions)
         norm = np.linalg.norm(directions, axis=1)
         depth = (hits / norm).reshape(height, width)
         depth[~np.isfinite(depth)] = np.nan
-        if rng is not None and np.isfinite(visibility):
+        labels = None
+        lighting = resolve_lighting(lighting)
+        if rng is not None and (np.isfinite(visibility) or mist is not None):
             # 退化按斜距进行：sigma 与透过率都定义在斜距上，最后再换回轴向深度。
             axial = np.where(np.isfinite(depth), depth, 0.)
+            slant = axial * norm.reshape(depth.shape)
             sigma = depth_sigma(axial, noise_scale) * norm.reshape(depth.shape)
-            ranges, _ = degrade_ranges(axial * norm.reshape(depth.shape), sigma,
-                                       visibility, rng)
+            if lighting.noise_gain != 1.0:
+                sigma = sigma * lighting.noise_gain
+            mist_od = None
+            if mist is not None:
+                origin = np.broadcast_to(pose_to_matrix(pose)[:3, 3],
+                                         world_dirs.shape)
+                mist_od = mist.optical_depth(origin, world_dirs, hits,
+                                             amplitude=mist_amplitude,
+                                             t_on=mist_t_on).reshape(depth.shape)
+            ranges, labels = degrade_ranges(slant, sigma, visibility, rng,
+                                            mist_od=mist_od,
+                                            drop_extra=lighting.drop_extra)
             depth = ranges / norm.reshape(depth.shape)
         elif rng is not None and noise_scale > 0:
             sigma = depth_sigma(np.where(np.isfinite(depth), depth, 0.), noise_scale)
+            if lighting.noise_gain != 1.0:
+                sigma = sigma * lighting.noise_gain
             depth = depth + rng.normal(0, sigma)
             if dropout > 0:
                 depth[rng.random(depth.shape) < dropout] = np.nan
+            if lighting.drop_extra > 0:
+                depth[rng.random(depth.shape) < lighting.drop_extra] = np.nan
+        if return_labels:
+            return depth.astype(np.float32), labels
         return depth.astype(np.float32)
 
     def render_lidar(self, pose, rng=None, noise_scale=1.0, dropout=0.0,
                      elevations=LIDAR_ELEVATIONS, azimuths=LIDAR_AZIMUTHS,
-                     visibility=np.inf):
-        """VLP-16 类角栅点云；点保留在传感器系内，未命中为 NaN。
+                     visibility=np.inf, *, directions=None,
+                     false_return_gain=1.0, mist=None, mist_amplitude=1.0,
+                     mist_t_on=0.0, return_labels=False):
+        """角栅点云（旧默认 VLP-16 类）或 `directions` 指定的扫描点迹。
 
-        `visibility` 有限时按 `degrade_ranges` 施加环境退化，否则保持原来的
-        高斯噪声路径（逐位一致）。
+        点保留在传感器系内，未命中为 NaN。`visibility` 有限时按
+        `degrade_ranges` 施加环境退化，否则保持原来的高斯噪声路径（逐位一致）。
+
+        v2 关键词参数（默认值下与旧版本逐位一致）：`directions` 传入 (N, 3)
+        传感器系单位方向（如 `sensor_model.mid70_directions` 的非重复扫描）
+        时替代角栅；`false_return_gain` 为双回波假回波折减（Mid-70 配置传
+        0.3）；`mist` 为 world 系 WaterMist；光照不影响 LiDAR。
         """
-        el, az = np.meshgrid(elevations, azimuths, indexing='ij')
-        local = np.stack((np.cos(el) * np.cos(az), np.cos(el) * np.sin(az),
-                          np.sin(el)), axis=-1).reshape(-1, 3)
-        hits, _ = self._cast_from(pose_to_matrix(pose), local)
+        if directions is not None:
+            local = np.asarray(directions, dtype=float).reshape(-1, 3)
+            if not np.isfinite(local).all() \
+                    or np.any(np.linalg.norm(local, axis=1) == 0):
+                raise ValueError('directions must be finite and nonzero')
+        else:
+            el, az = np.meshgrid(elevations, azimuths, indexing='ij')
+            local = np.stack((np.cos(el) * np.cos(az), np.cos(el) * np.sin(az),
+                              np.sin(el)), axis=-1).reshape(-1, 3)
+        hits, world_dirs = self._cast_from(pose_to_matrix(pose), local)
         ranges = hits.copy()
-        if rng is not None and np.isfinite(visibility):
+        labels = None
+        if rng is not None and (np.isfinite(visibility) or mist is not None):
             sigma = lidar_sigma(np.where(np.isfinite(ranges), ranges, 0.), noise_scale)
-            ranges, _ = degrade_ranges(ranges, sigma, visibility, rng)
+            mist_od = None
+            if mist is not None:
+                origin = np.broadcast_to(pose_to_matrix(pose)[:3, 3],
+                                         world_dirs.shape)
+                mist_od = mist.optical_depth(origin, world_dirs, ranges,
+                                             amplitude=mist_amplitude,
+                                             t_on=mist_t_on)
+            ranges, labels = degrade_ranges(ranges, sigma, visibility, rng,
+                                            mist_od=mist_od,
+                                            false_return_gain=false_return_gain)
         elif rng is not None and noise_scale > 0:
             sigma = lidar_sigma(np.where(np.isfinite(ranges), ranges, 0.), noise_scale)
             ranges = ranges + rng.normal(0, sigma)
             if dropout > 0:
                 ranges[rng.random(ranges.shape) < dropout] = np.nan
         points = local * np.where(np.isfinite(ranges), ranges, np.nan)[:, None]
+        if return_labels:
+            return points.astype(np.float32), labels
         return points.astype(np.float32)
 
     def snapshot(self, pose_depth, pose_lidar, K, image_shape, stamp_index,
-                 rng=None, noise_scale=1.0, dropout=0.0, visibility=np.inf):
-        """按管线格式输出一帧快照；时间戳为合成递增计数。"""
+                 rng=None, noise_scale=1.0, dropout=0.0, visibility=np.inf,
+                 *, lighting='normal', mist=None, mist_amplitude=1.0,
+                 mist_t_on=0.0, lidar_false_return_gain=1.0):
+        """按管线格式输出一帧快照；时间戳为合成递增计数。
+
+        v2 关键词参数透传给 render_depth / render_lidar（光照只进相机）。
+        """
         return {
             'depth': self.render_depth(pose_depth, K, image_shape, rng, noise_scale,
-                                       dropout, visibility),
+                                       dropout, visibility, lighting=lighting,
+                                       mist=mist, mist_amplitude=mist_amplitude,
+                                       mist_t_on=mist_t_on),
             'lidar_local': self.render_lidar(pose_lidar, rng, noise_scale, dropout,
-                                             visibility=visibility),
+                                             visibility=visibility, mist=mist,
+                                             mist_amplitude=mist_amplitude,
+                                             mist_t_on=mist_t_on,
+                                             false_return_gain=lidar_false_return_gain),
             'K': np.asarray(K, float),
             'tf_depth': np.asarray(pose_depth, float),
             'tf_lidar': np.asarray(pose_lidar, float),

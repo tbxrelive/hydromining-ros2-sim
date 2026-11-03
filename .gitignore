@@ -150,3 +150,6 @@ robotics-agent-skills/
 
 # GUI 演示的临时产物（世界、网格、感知快照），不进版本库
 results/gui_demo_*/
+
+# 阶段 6 无 GUI 验收的临时网格/日志（可由脚本重建）
+results/thesis/**/phase6_acceptance/

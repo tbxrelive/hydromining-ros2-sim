@@ -1,13 +1,15 @@
-# E3.1 重建精度：干扰等级 × 测试墙面 × 初始工况（L2 全管线）
+# E3.1 重建精度（E3-v2）：背景等级 × 光照 × 噪声档 × 六类断面 + 动态水雾阶段
+# 修订原因：第一版样本过于容易，传感器模型没有体现不同的退化机制。
 experiment: E3.1
-split: test             # 墙面种子 20–25；无重叠验证 30–32 / 训练 10–19
-levels: [none, low, medium, high]
-noise_gears: [1.0, 2.0]
-stages: [0.0, 0.5, 1.0]   # 真值缺口贪心喷射的 0 / 50% / 100% 断面（只构造状态，不进感知）
-metrics: [rmse_m, p95_m, coverage_raw, valid_fraction]
+revision: E3-v2
+split: test             # 墙面 20–25；验证 30–32（≥30 工况）、训练 10–19 互不重叠
+factors:
+  background_levels: [none, low, medium, high]   # 能见度 inf/120/30/8 m
+  lighting: [normal, dark]
+  noise_gears: [1.0, 2.0]
+  sections: [s0, s50, s100, below, above, hard]
+  fog_phases_s: [spraying, 0, 2, 5, 10, 20]      # 喷射中 + 停喷后 5 个时刻
+metrics: [rmse_m, p95_m, valid_fraction, coverage_raw, confirmation_rate]
 truth_alignment: 0.005 m 真值经 block_mean 2x2 降到 0.01 m 感知网格后逐格比较
+criterion: 每组（背景 × 光照 × 噪声档 × 动态阶段）≥30 个样本；RMSE、P95、有效覆盖、确认率的表格完整
 min_samples_per_group: 30
-perception:
-  maximum_sigma: 0.04    # 相对默认 0.01 放宽：合成噪声下高度图 σ 中位数约 14 mm
-  # 判决仍为 δ−1.645σ；σ 的尺度由 E3.0 校准
-# 真值三分类与感知判决使用同一 required_depth / required_fraction

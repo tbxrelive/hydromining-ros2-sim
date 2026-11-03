@@ -1,9 +1,14 @@
-# E3.3 三分类判决可靠性：混淆矩阵、误达率与漏判率
+# E3.3 判决可靠性（⛔，E3-v2）：三分类混淆矩阵 + 面积级校准检验
+# 修订原因：第一版样本过于容易，传感器模型没有体现不同的退化机制。
 experiment: E3.3
-rows: results/thesis/E3.1/collect        # 不重跑；复用 E3.1 的断面与逐格数组
-calibration: results/thesis/E3.0/calibration.json
-ablation: results/thesis/E3.2/collect    # 可选：消融记录对照
+revision: E3-v2
+rows: results/thesis/E3.1/v2         # 不重跑；复用 E3.1-v2 的断面与逐格数组
+calibration: results/thesis/E3.0/v2/calibration.json
+ablation: results/thesis/E3.2/v2     # 可选：消融记录对照
+confusion_groups: [背景等级, 光照, 噪声档, 动态阶段]
 criteria:
-  false_achieve_le: 0.05                 # 所有干扰等级
-  high_insufficient_dominant: true       # 高干扰下 insufficient_evidence 为主
+  false_achieve_le: 0.05             # 含难判负样本时，各条件误达率点估计 ≤5%
+  cluster_ci: 必须报告按工况聚类的置信区间
+  high_insufficient_dominant: true   # 高干扰时以"证据不足"为主，不虚报
+  conformal: 测试集上校准后的工况级误达率 ≤ alpha=0.05（验证集保形校准）
 consistency: σ 不缩放时复算判决必须等于 E3.1 记录（脚本内断言）

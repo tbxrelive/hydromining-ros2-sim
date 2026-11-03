@@ -1,0 +1,1279 @@
+{
+  "kind": "profile",
+  "reports": [
+    {
+      "case": "plate",
+      "grid": {
+        "kind": "plate",
+        "resolution": [
+          80,
+          80,
+          80
+        ],
+        "spacing_m": 0.005405405405405406,
+        "cells": 512000,
+        "init_s": 0.8109209730173461
+      },
+      "shot": {
+        "pressure_mpa": 30.0,
+        "standoff_m": 0.5,
+        "duration_s": 4.0
+      },
+      "shot_wall_s": 9.171211979992222,
+      "steps": 32,
+      "per_step_wall_s": 0.28660037437475694,
+      "timers": {
+        "closest_points": {
+          "seconds": 0.801178761117626,
+          "calls": 32
+        },
+        "compute_erosion_velocity": {
+          "seconds": 5.139176698081428,
+          "calls": 32
+        },
+        "evolve_step": {
+          "seconds": 0.5570959780015983,
+          "calls": 32
+        },
+        "from_mesh_simple": {
+          "seconds": 0.8105620179849211,
+          "calls": 1
+        },
+        "marching_cubes": {
+          "seconds": 0.6546273060375825,
+          "calls": 36
+        },
+        "ray_casts": {
+          "seconds": 0.8863440631539561,
+          "calls": 68
+        },
+        "skfmm_distance": {
+          "seconds": 3.0942123900167644,
+          "calls": 7
+        },
+        "surface_depth": {
+          "seconds": 0.3437572810216807,
+          "calls": 2
+        },
+        "surface_scene_total": {
+          "seconds": 2.204627493949374,
+          "calls": 36
+        },
+        "upwind_norm": {
+          "seconds": 0.5098559459438547,
+          "calls": 32
+        },
+        "voxel_to_mesh_total": {
+          "seconds": 2.178263640991645,
+          "calls": 36
+        }
+      },
+      "derived": {
+        "marching_cubes_s": 0.6546273060375825,
+        "mesh_post_s": 1.5236363349540625,
+        "scene_build_s": 0.02636385295772925
+      },
+      "cprofile_keywords": {
+        "marching_cubes": {
+          "tottime_s": 0.0,
+          "cumtime_s": 0.0,
+          "calls": 0
+        },
+        "voxel_to_mesh": {
+          "tottime_s": 0.017223594000000002,
+          "cumtime_s": 2.1707604280000004,
+          "calls": 36
+        },
+        "add_triangles": {
+          "tottime_s": 0.0,
+          "cumtime_s": 0.0,
+          "calls": 0
+        },
+        "compute_closest_points": {
+          "tottime_s": 0.00035468800000000003,
+          "cumtime_s": 0.80314118,
+          "calls": 32
+        },
+        "cast_rays": {
+          "tottime_s": 0.0006136430000000001,
+          "cumtime_s": 0.8895089490000001,
+          "calls": 68
+        },
+        "upwind_norm": {
+          "tottime_s": 0.42885941800000005,
+          "cumtime_s": 0.509390619,
+          "calls": 32
+        },
+        "evolve_step": {
+          "tottime_s": 0.036422002,
+          "cumtime_s": 0.556795732,
+          "calls": 32
+        },
+        "distance": {
+          "tottime_s": 0.659665367,
+          "cumtime_s": 4.391894974,
+          "calls": 71
+        },
+        "compute_signed_distance": {
+          "tottime_s": 0.0,
+          "cumtime_s": 0.0,
+          "calls": 0
+        },
+        "compute_erosion_velocity": {
+          "tottime_s": 0.0,
+          "cumtime_s": 0.0,
+          "calls": 0
+        },
+        "surface_depth": {
+          "tottime_s": 0.0,
+          "cumtime_s": 0.0,
+          "calls": 0
+        },
+        "points": {
+          "tottime_s": 0.006183888,
+          "cumtime_s": 0.008609683,
+          "calls": 1
+        },
+        "merge_vertices": {
+          "tottime_s": 0.039295853,
+          "cumtime_s": 1.33794165,
+          "calls": 72
+        }
+      },
+      "cprofile_top": {
+        "by_cumtime": [
+          {
+            "file": "/home/star/SCI/hydromining_ws/.venv_stage4/lib/python3.12/site-packages/skfmm/pfmm.py",
+            "line": 61,
+            "func": "distance",
+            "calls": 7,
+            "tottime_s": 8.824600000000001e-05,
+            "cumtime_s": 3.0941210540000004
+          },
+          {
+            "file": "~",
+            "line": 0,
+            "func": "<built-in method skfmm.cfmm.cFastMarcher>",
+            "calls": 7,
+            "tottime_s": 3.0863892600000002,
+            "cumtime_s": 3.0863892600000002
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/src/hydromining_sim/scripts/algorithms/erosion_model.py",
+            "line": 214,
+            "func": "surface_scene",
+            "calls": 36,
+            "tottime_s": 2.2040753850000003,
+            "cumtime_s": 2.204087587
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/src/hydromining_sim/scripts/algorithms/mesh_converter.py",
+            "line": 27,
+            "func": "voxel_to_mesh",
+            "calls": 36,
+            "tottime_s": 0.017223594000000002,
+            "cumtime_s": 2.1707604280000004
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/experiments/ch2_simulation/e2_6_levelset_speedup.py",
+            "line": 126,
+            "func": "timed_surface_scene",
+            "calls": 34,
+            "tottime_s": 0.0025546,
+            "cumtime_s": 2.024057667
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/src/hydromining_sim/scripts/algorithms/erosion_model.py",
+            "line": 227,
+            "func": "compute_radial_distance",
+            "calls": 64,
+            "tottime_s": 0.659577121,
+            "cumtime_s": 1.29777392
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/experiments/ch2_simulation/e2_6_levelset_speedup.py",
+            "line": 82,
+            "func": "cast_rays",
+            "calls": 68,
+            "tottime_s": 0.0006136430000000001,
+            "cumtime_s": 0.8895089490000001
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/experiments/ch2_simulation/e2_6_levelset_speedup.py",
+            "line": 79,
+            "func": "compute_closest_points",
+            "calls": 32,
+            "tottime_s": 0.00035468800000000003,
+            "cumtime_s": 0.80314118
+          },
+          {
+            "file": "~",
+            "line": 0,
+            "func": "<method 'reduce' of 'numpy.ufunc' objects>",
+            "calls": 864,
+            "tottime_s": 0.68085531,
+            "cumtime_s": 0.680964805
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/.venv_stage4/lib/python3.12/site-packages/trimesh/base.py",
+            "line": 1685,
+            "func": "nondegenerate_faces",
+            "calls": 36,
+            "tottime_s": 0.00045004200000000005,
+            "cumtime_s": 0.670576601
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/.venv_stage4/lib/python3.12/site-packages/trimesh/base.py",
+            "line": 1111,
+            "func": "merge_vertices",
+            "calls": 36,
+            "tottime_s": 0.000243662,
+            "cumtime_s": 0.669092656
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/.venv_stage4/lib/python3.12/site-packages/trimesh/grouping.py",
+            "line": 24,
+            "func": "merge_vertices",
+            "calls": 36,
+            "tottime_s": 0.039052191,
+            "cumtime_s": 0.6688489940000001
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/src/hydromining_sim/scripts/algorithms/level_set_evolver.py",
+            "line": 45,
+            "func": "evolve_step",
+            "calls": 32,
+            "tottime_s": 0.036422002,
+            "cumtime_s": 0.556795732
+          },
+          {
+            "file": "/usr/lib/python3/dist-packages/numpy/linalg/linalg.py",
+            "line": 2383,
+            "func": "norm",
+            "calls": 99,
+            "tottime_s": 0.170164002,
+            "cumtime_s": 0.523277149
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/src/hydromining_sim/scripts/algorithms/level_set_evolver.py",
+            "line": 24,
+            "func": "upwind_norm",
+            "calls": 32,
+            "tottime_s": 0.42885941800000005,
+            "cumtime_s": 0.509390619
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/.venv_stage4/lib/python3.12/site-packages/trimesh/caching.py",
+            "line": 121,
+            "func": "get_cached",
+            "calls": 144,
+            "tottime_s": 0.0018825250000000001,
+            "cumtime_s": 0.40104797400000003
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/.venv_stage4/lib/python3.12/site-packages/trimesh/grouping.py",
+            "line": 458,
+            "func": "unique_rows",
+            "calls": 72,
+            "tottime_s": 0.0007145010000000001,
+            "cumtime_s": 0.386047807
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/.venv_stage4/lib/python3.12/site-packages/trimesh/caching.py",
+            "line": 364,
+            "func": "verify",
+            "calls": 216,
+            "tottime_s": 0.00046220600000000005,
+            "cumtime_s": 0.32210113
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/.venv_stage4/lib/python3.12/site-packages/trimesh/caching.py",
+            "line": 679,
+            "func": "__hash__",
+            "calls": 216,
+            "tottime_s": 0.0016995780000000002,
+            "cumtime_s": 0.321617009
+          },
+          {
+            "file": "~",
+            "line": 0,
+            "func": "<built-in method builtins.hash>",
+            "calls": 432,
+            "tottime_s": 0.0009932650000000001,
+            "cumtime_s": 0.31654793800000003
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/.venv_stage4/lib/python3.12/site-packages/trimesh/caching.py",
+            "line": 207,
+            "func": "__hash__",
+            "calls": 432,
+            "tottime_s": 0.000921089,
+            "cumtime_s": 0.315554673
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/.venv_stage4/lib/python3.12/site-packages/trimesh/grouping.py",
+            "line": 277,
+            "func": "unique_ordered",
+            "calls": 36,
+            "tottime_s": 0.016453195,
+            "cumtime_s": 0.309574646
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/.venv_stage4/lib/python3.12/site-packages/trimesh/caching.py",
+            "line": 48,
+            "func": "hash_fallback",
+            "calls": 360,
+            "tottime_s": 0.291636693,
+            "cumtime_s": 0.292235574
+          },
+          {
+            "file": "~",
+            "line": 0,
+            "func": "<method 'argsort' of 'numpy.ndarray' objects>",
+            "calls": 144,
+            "tottime_s": 0.269406539,
+            "cumtime_s": 0.269406539
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/.venv_stage4/lib/python3.12/site-packages/trimesh/triangles.py",
+            "line": 387,
+            "func": "nondegenerate",
+            "calls": 36,
+            "tottime_s": 0.002065233,
+            "cumtime_s": 0.26907858500000004
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/.venv_stage4/lib/python3.12/site-packages/trimesh/caching.py",
+            "line": 425,
+            "func": "__getitem__",
+            "calls": 72,
+            "tottime_s": 0.000170828,
+            "cumtime_s": 0.268339214
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/.venv_stage4/lib/python3.12/site-packages/trimesh/base.py",
+            "line": 2665,
+            "func": "area_faces",
+            "calls": 36,
+            "tottime_s": 0.00022407200000000002,
+            "cumtime_s": 0.246890663
+          },
+          {
+            "file": "/usr/lib/python3/dist-packages/numpy/lib/arraysetops.py",
+            "line": 138,
+            "func": "unique",
+            "calls": 72,
+            "tottime_s": 0.000394426,
+            "cumtime_s": 0.24468679100000001
+          },
+          {
+            "file": "/usr/lib/python3/dist-packages/numpy/lib/arraysetops.py",
+            "line": 323,
+            "func": "_unique1d",
+            "calls": 72,
+            "tottime_s": 0.041688793,
+            "cumtime_s": 0.244162078
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/.venv_stage4/lib/python3.12/site-packages/trimesh/triangles.py",
+            "line": 423,
+            "func": "extents",
+            "calls": 36,
+            "tottime_s": 0.14515039700000001,
+            "cumtime_s": 0.23123464500000002
+          }
+        ],
+        "by_tottime": [
+          {
+            "file": "~",
+            "line": 0,
+            "func": "<built-in method skfmm.cfmm.cFastMarcher>",
+            "calls": 7,
+            "tottime_s": 3.0863892600000002,
+            "cumtime_s": 3.0863892600000002
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/experiments/ch2_simulation/e2_6_levelset_speedup.py",
+            "line": 51,
+            "func": "inner",
+            "calls": 243,
+            "tottime_s": 2.3512266580000003,
+            "cumtime_s": 0.0
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/src/hydromining_sim/scripts/algorithms/erosion_model.py",
+            "line": 214,
+            "func": "surface_scene",
+            "calls": 36,
+            "tottime_s": 2.2040753850000003,
+            "cumtime_s": 2.204087587
+          },
+          {
+            "file": "~",
+            "line": 0,
+            "func": "<method 'reduce' of 'numpy.ufunc' objects>",
+            "calls": 864,
+            "tottime_s": 0.68085531,
+            "cumtime_s": 0.680964805
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/src/hydromining_sim/scripts/algorithms/erosion_model.py",
+            "line": 227,
+            "func": "compute_radial_distance",
+            "calls": 64,
+            "tottime_s": 0.659577121,
+            "cumtime_s": 1.29777392
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/src/hydromining_sim/scripts/algorithms/level_set_evolver.py",
+            "line": 24,
+            "func": "upwind_norm",
+            "calls": 32,
+            "tottime_s": 0.42885941800000005,
+            "cumtime_s": 0.509390619
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/.venv_stage4/lib/python3.12/site-packages/trimesh/caching.py",
+            "line": 48,
+            "func": "hash_fallback",
+            "calls": 360,
+            "tottime_s": 0.291636693,
+            "cumtime_s": 0.292235574
+          },
+          {
+            "file": "~",
+            "line": 0,
+            "func": "<method 'argsort' of 'numpy.ndarray' objects>",
+            "calls": 144,
+            "tottime_s": 0.269406539,
+            "cumtime_s": 0.269406539
+          },
+          {
+            "file": "/usr/lib/python3/dist-packages/numpy/linalg/linalg.py",
+            "line": 2383,
+            "func": "norm",
+            "calls": 99,
+            "tottime_s": 0.170164002,
+            "cumtime_s": 0.523277149
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/.venv_stage4/lib/python3.12/site-packages/trimesh/triangles.py",
+            "line": 423,
+            "func": "extents",
+            "calls": 36,
+            "tottime_s": 0.14515039700000001,
+            "cumtime_s": 0.23123464500000002
+          },
+          {
+            "file": "~",
+            "line": 0,
+            "func": "<method 'astype' of 'numpy.ndarray' objects>",
+            "calls": 454,
+            "tottime_s": 0.10115257200000001,
+            "cumtime_s": 0.101192264
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/.venv_stage4/lib/python3.12/site-packages/trimesh/base.py",
+            "line": 843,
+            "func": "triangles",
+            "calls": 36,
+            "tottime_s": 0.09925507300000001,
+            "cumtime_s": 0.09938671
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/.venv_stage4/lib/python3.12/site-packages/trimesh/triangles.py",
+            "line": 19,
+            "func": "cross",
+            "calls": 36,
+            "tottime_s": 0.066512322,
+            "cumtime_s": 0.18661966600000002
+          },
+          {
+            "file": "/usr/lib/python3/dist-packages/numpy/lib/arraypad.py",
+            "line": 86,
+            "func": "_pad_simple",
+            "calls": 96,
+            "tottime_s": 0.049042857,
+            "cumtime_s": 0.050260672000000006
+          },
+          {
+            "file": "/usr/lib/python3/dist-packages/numpy/core/numeric.py",
+            "line": 1468,
+            "func": "cross",
+            "calls": 40,
+            "tottime_s": 0.047459376000000005,
+            "cumtime_s": 0.12049583700000001
+          },
+          {
+            "file": "/usr/lib/python3/dist-packages/numpy/lib/arraysetops.py",
+            "line": 323,
+            "func": "_unique1d",
+            "calls": 72,
+            "tottime_s": 0.041688793,
+            "cumtime_s": 0.244162078
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/.venv_stage4/lib/python3.12/site-packages/trimesh/grouping.py",
+            "line": 24,
+            "func": "merge_vertices",
+            "calls": 36,
+            "tottime_s": 0.039052191,
+            "cumtime_s": 0.6688489940000001
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/src/hydromining_sim/scripts/algorithms/level_set_evolver.py",
+            "line": 45,
+            "func": "evolve_step",
+            "calls": 32,
+            "tottime_s": 0.036422002,
+            "cumtime_s": 0.556795732
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/src/hydromining_sim/scripts/algorithms/erosion_model.py",
+            "line": 73,
+            "func": "kernel_F",
+            "calls": 32,
+            "tottime_s": 0.035480579000000005,
+            "cumtime_s": 0.035498640000000005
+          },
+          {
+            "file": "~",
+            "line": 0,
+            "func": "<function TrackedArray.sort at 0x74bef9500b80>",
+            "calls": 36,
+            "tottime_s": 0.029308368,
+            "cumtime_s": 0.029308368
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/.venv_stage4/lib/python3.12/site-packages/trimesh/base.py",
+            "line": 1149,
+            "func": "update_vertices",
+            "calls": 72,
+            "tottime_s": 0.029304736,
+            "cumtime_s": 0.142729714
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/.venv_stage4/lib/python3.12/site-packages/trimesh/grouping.py",
+            "line": 170,
+            "func": "hashable_rows",
+            "calls": 72,
+            "tottime_s": 0.025359986,
+            "cumtime_s": 0.042629192
+          },
+          {
+            "file": "~",
+            "line": 0,
+            "func": "<method 'tobytes' of 'numpy.ndarray' objects>",
+            "calls": 360,
+            "tottime_s": 0.023597413,
+            "cumtime_s": 0.023597413
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/src/hydromining_sim/scripts/algorithms/mesh_converter.py",
+            "line": 27,
+            "func": "voxel_to_mesh",
+            "calls": 36,
+            "tottime_s": 0.017223594000000002,
+            "cumtime_s": 2.1707604280000004
+          },
+          {
+            "file": "/usr/lib/python3/dist-packages/numpy/core/numeric.py",
+            "line": 67,
+            "func": "zeros_like",
+            "calls": 64,
+            "tottime_s": 0.017136281,
+            "cumtime_s": 0.017279429000000002
+          },
+          {
+            "file": "~",
+            "line": 0,
+            "func": "<built-in method numpy.asanyarray>",
+            "calls": 688,
+            "tottime_s": 0.016710377000000002,
+            "cumtime_s": 0.016710377000000002
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/.venv_stage4/lib/python3.12/site-packages/trimesh/grouping.py",
+            "line": 277,
+            "func": "unique_ordered",
+            "calls": 36,
+            "tottime_s": 0.016453195,
+            "cumtime_s": 0.309574646
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/.venv_stage4/lib/python3.12/site-packages/trimesh/triangles.py",
+            "line": 45,
+            "func": "area",
+            "calls": 36,
+            "tottime_s": 0.016095957,
+            "cumtime_s": 0.058614885000000005
+          },
+          {
+            "file": "/usr/lib/python3/dist-packages/numpy/lib/index_tricks.py",
+            "line": 326,
+            "func": "__getitem__",
+            "calls": 67,
+            "tottime_s": 0.015567411000000001,
+            "cumtime_s": 0.016120531
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/.venv_stage4/lib/python3.12/site-packages/trimesh/base.py",
+            "line": 2398,
+            "func": "remove_unreferenced_vertices",
+            "calls": 36,
+            "tottime_s": 0.014569254,
+            "cumtime_s": 0.019635060000000003
+          }
+        ]
+      },
+      "shot_stats": {
+        "volume_removed_m3": 0.00021384715614080116,
+        "cumulative_volume_m3": 0.00021384715614080116,
+        "max_depth_m": 0.05011621117591858,
+        "cumulative_depth_m": 0.05011621117591858,
+        "elapsed_s": 4.0,
+        "steps": 32,
+        "max_speed_m_s": 0.013903350569307804,
+        "spacing_m": 0.005405405405405406,
+        "shot": 1
+      }
+    },
+    {
+      "case": "patch",
+      "grid": {
+        "kind": "patch",
+        "resolution": [
+          146,
+          146,
+          118
+        ],
+        "spacing_m": 0.005,
+        "cells": 2515288,
+        "init_s": 3.929511858004844
+      },
+      "shot": {
+        "pressure_mpa": 30.0,
+        "standoff_m": 0.5,
+        "duration_s": 4.0
+      },
+      "shot_wall_s": 36.30029071000172,
+      "steps": 34,
+      "per_step_wall_s": 1.0676556091176976,
+      "timers": {
+        "closest_points": {
+          "seconds": 1.0380406879703514,
+          "calls": 34
+        },
+        "compute_erosion_velocity": {
+          "seconds": 16.780677088041557,
+          "calls": 34
+        },
+        "evolve_step": {
+          "seconds": 2.669516571855638,
+          "calls": 34
+        },
+        "from_mesh_simple": {
+          "seconds": 3.928278898994904,
+          "calls": 1
+        },
+        "marching_cubes": {
+          "seconds": 2.9832622060202993,
+          "calls": 38
+        },
+        "ray_casts": {
+          "seconds": 2.5597849898331333,
+          "calls": 72
+        },
+        "skfmm_distance": {
+          "seconds": 15.63609348697355,
+          "calls": 7
+        },
+        "surface_depth": {
+          "seconds": 1.078006006020587,
+          "calls": 2
+        },
+        "surface_scene_total": {
+          "seconds": 7.976358249114128,
+          "calls": 38
+        },
+        "upwind_norm": {
+          "seconds": 2.3377371340757236,
+          "calls": 34
+        },
+        "voxel_to_mesh_total": {
+          "seconds": 7.904767202038784,
+          "calls": 38
+        }
+      },
+      "derived": {
+        "marching_cubes_s": 2.9832622060202993,
+        "mesh_post_s": 4.921504996018484,
+        "scene_build_s": 0.07159104707534425
+      },
+      "cprofile_keywords": {
+        "marching_cubes": {
+          "tottime_s": 0.0,
+          "cumtime_s": 0.0,
+          "calls": 0
+        },
+        "voxel_to_mesh": {
+          "tottime_s": 0.057053551,
+          "cumtime_s": 7.904482597,
+          "calls": 38
+        },
+        "add_triangles": {
+          "tottime_s": 0.0,
+          "cumtime_s": 0.0,
+          "calls": 0
+        },
+        "compute_closest_points": {
+          "tottime_s": 0.00034418700000000003,
+          "cumtime_s": 1.0399591000000001,
+          "calls": 34
+        },
+        "cast_rays": {
+          "tottime_s": 0.00060554,
+          "cumtime_s": 2.563015796,
+          "calls": 72
+        },
+        "upwind_norm": {
+          "tottime_s": 2.039717586,
+          "cumtime_s": 2.324285192,
+          "calls": 34
+        },
+        "evolve_step": {
+          "tottime_s": 0.260559772,
+          "cumtime_s": 2.669093417,
+          "calls": 34
+        },
+        "distance": {
+          "tottime_s": 3.050515441,
+          "cumtime_s": 21.306047685,
+          "calls": 75
+        },
+        "compute_signed_distance": {
+          "tottime_s": 0.0,
+          "cumtime_s": 0.0,
+          "calls": 0
+        },
+        "compute_erosion_velocity": {
+          "tottime_s": 0.0,
+          "cumtime_s": 0.0,
+          "calls": 0
+        },
+        "surface_depth": {
+          "tottime_s": 0.0,
+          "cumtime_s": 0.0,
+          "calls": 0
+        },
+        "points": {
+          "tottime_s": 0.026313136,
+          "cumtime_s": 0.033282235,
+          "calls": 1
+        },
+        "merge_vertices": {
+          "tottime_s": 0.125155412,
+          "cumtime_s": 4.404451028,
+          "calls": 76
+        }
+      },
+      "cprofile_top": {
+        "by_cumtime": [
+          {
+            "file": "/home/star/SCI/hydromining_ws/.venv_stage4/lib/python3.12/site-packages/skfmm/pfmm.py",
+            "line": 61,
+            "func": "distance",
+            "calls": 7,
+            "tottime_s": 8.0154e-05,
+            "cumtime_s": 15.636006388
+          },
+          {
+            "file": "~",
+            "line": 0,
+            "func": "<built-in method skfmm.cfmm.cFastMarcher>",
+            "calls": 7,
+            "tottime_s": 15.605935823000001,
+            "cumtime_s": 15.605935823000001
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/src/hydromining_sim/scripts/algorithms/erosion_model.py",
+            "line": 214,
+            "func": "surface_scene",
+            "calls": 38,
+            "tottime_s": 7.975712358000001,
+            "cumtime_s": 7.975731604000001
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/src/hydromining_sim/scripts/algorithms/mesh_converter.py",
+            "line": 27,
+            "func": "voxel_to_mesh",
+            "calls": 38,
+            "tottime_s": 0.057053551,
+            "cumtime_s": 7.904482597
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/experiments/ch2_simulation/e2_6_levelset_speedup.py",
+            "line": 126,
+            "func": "timed_surface_scene",
+            "calls": 36,
+            "tottime_s": 0.0026637790000000002,
+            "cumtime_s": 7.397332059000001
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/src/hydromining_sim/scripts/algorithms/erosion_model.py",
+            "line": 227,
+            "func": "compute_radial_distance",
+            "calls": 68,
+            "tottime_s": 3.050435287,
+            "cumtime_s": 5.670041297
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/src/hydromining_sim/scripts/algorithms/level_set_evolver.py",
+            "line": 45,
+            "func": "evolve_step",
+            "calls": 34,
+            "tottime_s": 0.260559772,
+            "cumtime_s": 2.669093417
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/experiments/ch2_simulation/e2_6_levelset_speedup.py",
+            "line": 82,
+            "func": "cast_rays",
+            "calls": 72,
+            "tottime_s": 0.00060554,
+            "cumtime_s": 2.563015796
+          },
+          {
+            "file": "~",
+            "line": 0,
+            "func": "<method 'reduce' of 'numpy.ufunc' objects>",
+            "calls": 914,
+            "tottime_s": 2.5526538330000004,
+            "cumtime_s": 2.5527850350000003
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/src/hydromining_sim/scripts/algorithms/level_set_evolver.py",
+            "line": 24,
+            "func": "upwind_norm",
+            "calls": 34,
+            "tottime_s": 2.039717586,
+            "cumtime_s": 2.324285192
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/.venv_stage4/lib/python3.12/site-packages/trimesh/base.py",
+            "line": 1111,
+            "func": "merge_vertices",
+            "calls": 38,
+            "tottime_s": 0.00027807200000000003,
+            "cumtime_s": 2.20236455
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/.venv_stage4/lib/python3.12/site-packages/trimesh/grouping.py",
+            "line": 24,
+            "func": "merge_vertices",
+            "calls": 38,
+            "tottime_s": 0.12487734,
+            "cumtime_s": 2.202086478
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/.venv_stage4/lib/python3.12/site-packages/trimesh/base.py",
+            "line": 1685,
+            "func": "nondegenerate_faces",
+            "calls": 38,
+            "tottime_s": 0.000479815,
+            "cumtime_s": 2.164955472
+          },
+          {
+            "file": "/usr/lib/python3/dist-packages/numpy/linalg/linalg.py",
+            "line": 2383,
+            "func": "norm",
+            "calls": 105,
+            "tottime_s": 0.681976635,
+            "cumtime_s": 2.11222516
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/.venv_stage4/lib/python3.12/site-packages/trimesh/grouping.py",
+            "line": 458,
+            "func": "unique_rows",
+            "calls": 76,
+            "tottime_s": 0.000937166,
+            "cumtime_s": 1.3741974430000001
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/.venv_stage4/lib/python3.12/site-packages/trimesh/caching.py",
+            "line": 121,
+            "func": "get_cached",
+            "calls": 152,
+            "tottime_s": 0.002099349,
+            "cumtime_s": 1.3163055940000001
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/.venv_stage4/lib/python3.12/site-packages/trimesh/grouping.py",
+            "line": 277,
+            "func": "unique_ordered",
+            "calls": 38,
+            "tottime_s": 0.067983708,
+            "cumtime_s": 1.115562991
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/experiments/ch2_simulation/e2_6_levelset_speedup.py",
+            "line": 79,
+            "func": "compute_closest_points",
+            "calls": 34,
+            "tottime_s": 0.00034418700000000003,
+            "cumtime_s": 1.0399591000000001
+          },
+          {
+            "file": "~",
+            "line": 0,
+            "func": "<method 'argsort' of 'numpy.ndarray' objects>",
+            "calls": 152,
+            "tottime_s": 0.9829416040000001,
+            "cumtime_s": 0.9829416040000001
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/.venv_stage4/lib/python3.12/site-packages/trimesh/caching.py",
+            "line": 364,
+            "func": "verify",
+            "calls": 228,
+            "tottime_s": 0.000527764,
+            "cumtime_s": 0.9766671410000001
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/.venv_stage4/lib/python3.12/site-packages/trimesh/caching.py",
+            "line": 679,
+            "func": "__hash__",
+            "calls": 228,
+            "tottime_s": 0.0020865270000000003,
+            "cumtime_s": 0.9761117050000001
+          },
+          {
+            "file": "~",
+            "line": 0,
+            "func": "<built-in method builtins.hash>",
+            "calls": 456,
+            "tottime_s": 0.001170183,
+            "cumtime_s": 0.970293386
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/.venv_stage4/lib/python3.12/site-packages/trimesh/caching.py",
+            "line": 207,
+            "func": "__hash__",
+            "calls": 456,
+            "tottime_s": 0.001140643,
+            "cumtime_s": 0.9691232030000001
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/.venv_stage4/lib/python3.12/site-packages/trimesh/caching.py",
+            "line": 48,
+            "func": "hash_fallback",
+            "calls": 380,
+            "tottime_s": 0.9123891160000001,
+            "cumtime_s": 0.9130429160000001
+          },
+          {
+            "file": "/usr/lib/python3/dist-packages/numpy/lib/arraysetops.py",
+            "line": 138,
+            "func": "unique",
+            "calls": 76,
+            "tottime_s": 0.000519895,
+            "cumtime_s": 0.857036483
+          },
+          {
+            "file": "/usr/lib/python3/dist-packages/numpy/lib/arraysetops.py",
+            "line": 323,
+            "func": "_unique1d",
+            "calls": 76,
+            "tottime_s": 0.12654354,
+            "cumtime_s": 0.8563547250000001
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/.venv_stage4/lib/python3.12/site-packages/trimesh/triangles.py",
+            "line": 387,
+            "func": "nondegenerate",
+            "calls": 38,
+            "tottime_s": 0.005402481000000001,
+            "cumtime_s": 0.8481700630000001
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/.venv_stage4/lib/python3.12/site-packages/trimesh/base.py",
+            "line": 2665,
+            "func": "area_faces",
+            "calls": 38,
+            "tottime_s": 0.000268042,
+            "cumtime_s": 0.839002621
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/.venv_stage4/lib/python3.12/site-packages/trimesh/caching.py",
+            "line": 425,
+            "func": "__getitem__",
+            "calls": 76,
+            "tottime_s": 0.000191824,
+            "cumtime_s": 0.8137411160000001
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/.venv_stage4/lib/python3.12/site-packages/trimesh/triangles.py",
+            "line": 423,
+            "func": "extents",
+            "calls": 38,
+            "tottime_s": 0.47917993700000006,
+            "cumtime_s": 0.7420548
+          }
+        ],
+        "by_tottime": [
+          {
+            "file": "~",
+            "line": 0,
+            "func": "<built-in method skfmm.cfmm.cFastMarcher>",
+            "calls": 7,
+            "tottime_s": 15.605935823000001,
+            "cumtime_s": 15.605935823000001
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/src/hydromining_sim/scripts/algorithms/erosion_model.py",
+            "line": 214,
+            "func": "surface_scene",
+            "calls": 38,
+            "tottime_s": 7.975712358000001,
+            "cumtime_s": 7.975731604000001
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/experiments/ch2_simulation/e2_6_levelset_speedup.py",
+            "line": 51,
+            "func": "inner",
+            "calls": 257,
+            "tottime_s": 6.596076867000001,
+            "cumtime_s": 0.0
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/src/hydromining_sim/scripts/algorithms/erosion_model.py",
+            "line": 227,
+            "func": "compute_radial_distance",
+            "calls": 68,
+            "tottime_s": 3.050435287,
+            "cumtime_s": 5.670041297
+          },
+          {
+            "file": "~",
+            "line": 0,
+            "func": "<method 'reduce' of 'numpy.ufunc' objects>",
+            "calls": 914,
+            "tottime_s": 2.5526538330000004,
+            "cumtime_s": 2.5527850350000003
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/src/hydromining_sim/scripts/algorithms/level_set_evolver.py",
+            "line": 24,
+            "func": "upwind_norm",
+            "calls": 34,
+            "tottime_s": 2.039717586,
+            "cumtime_s": 2.324285192
+          },
+          {
+            "file": "~",
+            "line": 0,
+            "func": "<method 'argsort' of 'numpy.ndarray' objects>",
+            "calls": 152,
+            "tottime_s": 0.9829416040000001,
+            "cumtime_s": 0.9829416040000001
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/.venv_stage4/lib/python3.12/site-packages/trimesh/caching.py",
+            "line": 48,
+            "func": "hash_fallback",
+            "calls": 380,
+            "tottime_s": 0.9123891160000001,
+            "cumtime_s": 0.9130429160000001
+          },
+          {
+            "file": "/usr/lib/python3/dist-packages/numpy/linalg/linalg.py",
+            "line": 2383,
+            "func": "norm",
+            "calls": 105,
+            "tottime_s": 0.681976635,
+            "cumtime_s": 2.11222516
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/.venv_stage4/lib/python3.12/site-packages/trimesh/triangles.py",
+            "line": 423,
+            "func": "extents",
+            "calls": 38,
+            "tottime_s": 0.47917993700000006,
+            "cumtime_s": 0.7420548
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/.venv_stage4/lib/python3.12/site-packages/trimesh/base.py",
+            "line": 843,
+            "func": "triangles",
+            "calls": 38,
+            "tottime_s": 0.313013419,
+            "cumtime_s": 0.31315309
+          },
+          {
+            "file": "/usr/lib/python3/dist-packages/numpy/core/numeric.py",
+            "line": 1468,
+            "func": "cross",
+            "calls": 42,
+            "tottime_s": 0.294048468,
+            "cumtime_s": 0.464067545
+          },
+          {
+            "file": "~",
+            "line": 0,
+            "func": "<method 'astype' of 'numpy.ndarray' objects>",
+            "calls": 480,
+            "tottime_s": 0.28965704400000003,
+            "cumtime_s": 0.28973194
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/src/hydromining_sim/scripts/algorithms/level_set_evolver.py",
+            "line": 45,
+            "func": "evolve_step",
+            "calls": 34,
+            "tottime_s": 0.260559772,
+            "cumtime_s": 2.669093417
+          },
+          {
+            "file": "/usr/lib/python3/dist-packages/numpy/lib/arraypad.py",
+            "line": 86,
+            "func": "_pad_simple",
+            "calls": 102,
+            "tottime_s": 0.195885958,
+            "cumtime_s": 0.19766261300000001
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/.venv_stage4/lib/python3.12/site-packages/trimesh/triangles.py",
+            "line": 19,
+            "func": "cross",
+            "calls": 38,
+            "tottime_s": 0.19535311000000002,
+            "cumtime_s": 0.659173843
+          },
+          {
+            "file": "/usr/lib/python3/dist-packages/numpy/lib/arraysetops.py",
+            "line": 323,
+            "func": "_unique1d",
+            "calls": 76,
+            "tottime_s": 0.12654354,
+            "cumtime_s": 0.8563547250000001
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/.venv_stage4/lib/python3.12/site-packages/trimesh/grouping.py",
+            "line": 24,
+            "func": "merge_vertices",
+            "calls": 38,
+            "tottime_s": 0.12487734,
+            "cumtime_s": 2.202086478
+          },
+          {
+            "file": "/usr/lib/python3/dist-packages/numpy/core/numeric.py",
+            "line": 67,
+            "func": "zeros_like",
+            "calls": 68,
+            "tottime_s": 0.08905151600000001,
+            "cumtime_s": 0.08922582500000001
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/.venv_stage4/lib/python3.12/site-packages/trimesh/grouping.py",
+            "line": 170,
+            "func": "hashable_rows",
+            "calls": 76,
+            "tottime_s": 0.089028178,
+            "cumtime_s": 0.150733478
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/.venv_stage4/lib/python3.12/site-packages/trimesh/base.py",
+            "line": 1149,
+            "func": "update_vertices",
+            "calls": 76,
+            "tottime_s": 0.08837120700000001,
+            "cumtime_s": 0.41862859700000005
+          },
+          {
+            "file": "~",
+            "line": 0,
+            "func": "<function TrackedArray.sort at 0x74bef9500b80>",
+            "calls": 38,
+            "tottime_s": 0.08797044000000001,
+            "cumtime_s": 0.08797044000000001
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/.venv_stage4/lib/python3.12/site-packages/trimesh/grouping.py",
+            "line": 277,
+            "func": "unique_ordered",
+            "calls": 38,
+            "tottime_s": 0.067983708,
+            "cumtime_s": 1.115562991
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/src/hydromining_sim/scripts/algorithms/mesh_converter.py",
+            "line": 27,
+            "func": "voxel_to_mesh",
+            "calls": 38,
+            "tottime_s": 0.057053551,
+            "cumtime_s": 7.904482597
+          },
+          {
+            "file": "~",
+            "line": 0,
+            "func": "<built-in method numpy.asanyarray>",
+            "calls": 726,
+            "tottime_s": 0.05659387900000001,
+            "cumtime_s": 0.05659387900000001
+          },
+          {
+            "file": "~",
+            "line": 0,
+            "func": "<method 'tobytes' of 'numpy.ndarray' objects>",
+            "calls": 380,
+            "tottime_s": 0.056223939,
+            "cumtime_s": 0.056223939
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/.venv_stage4/lib/python3.12/site-packages/trimesh/triangles.py",
+            "line": 45,
+            "func": "area",
+            "calls": 38,
+            "tottime_s": 0.05283278,
+            "cumtime_s": 0.17805278700000002
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/.venv_stage4/lib/python3.12/site-packages/trimesh/base.py",
+            "line": 2398,
+            "func": "remove_unreferenced_vertices",
+            "calls": 38,
+            "tottime_s": 0.045912193000000004,
+            "cumtime_s": 0.058134507
+          },
+          {
+            "file": "/home/star/SCI/hydromining_ws/src/hydromining_sim/scripts/algorithms/erosion_model.py",
+            "line": 73,
+            "func": "kernel_F",
+            "calls": 34,
+            "tottime_s": 0.040541061,
+            "cumtime_s": 0.040557775000000004
+          },
+          {
+            "file": "~",
+            "line": 0,
+            "func": "<built-in method numpy.zeros>",
+            "calls": 350,
+            "tottime_s": 0.033031018,
+            "cumtime_s": 0.033031018
+          }
+        ]
+      },
+      "shot_stats": {
+        "volume_removed_m3": 0.00021562500000000002,
+        "cumulative_volume_m3": 0.00021562500000000002,
+        "max_depth_m": 0.04908037185668945,
+        "cumulative_depth_m": 0.04908037185668945,
+        "elapsed_s": 4.0,
+        "steps": 34,
+        "max_speed_m_s": 0.01364577654749155,
+        "spacing_m": 0.005,
+        "shot": 1
+      }
+    }
+  ]
+}

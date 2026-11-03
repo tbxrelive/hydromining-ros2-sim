@@ -8,6 +8,17 @@
   降到感知网格 0.01 m（格心对齐），与感知 δ̂ 逐格比较。
 - **记录**：每行 JSON 是断面摘要；逐格数组（δ̂、σ、valid、真值 δ）存 `cells/*.npz`，
   供 E3.0 拟合/独立验收与 E3.3 混淆矩阵离线复算，不需要重跑仿真。
+
+E3-v2 断面生成（修订计划第 4 节）
+- 从旧缓存的 S50 几何继续原贪心喷射（确定性，与原轨迹相同），**每一发保存
+  几何快照**并记录真值达标比例；按区间挑选阈值下方 [0.80, 0.90) 与阈值上方
+  [0.90, 0.95] 断面；难判负样本从 S50 单独跑（目标 0.96×required=4.8 cm、
+  推到 97% 面积）。
+- 新快照缓存为 `<工况>.shots.npz` / `<工况>.hard.npz`（format_version=2、
+  带 kind 字段），与旧 S0/S50/S100 缓存 `<工况>.npz` 命名和格式都可区分；
+  旧缓存继续有效，阶段三真值仍从同一 φ 读取。
+- 验证集与测试集都做；某工况跳过某区间时记录为缺失；每类断面总数 ≥ 30，
+  不够时从训练集以外的工况补足并在报告写明方法（`plan_supplement`）。
 """
 import json
 from pathlib import Path
@@ -22,13 +33,15 @@ sys.path.insert(0, str(ROOT/'src/hydromining_sim/scripts'))
 
 from algorithms.perception.config import PerceptionConfig  # noqa: E402
 from algorithms.perception.metrics import block_mean  # noqa: E402
+from algorithms.perception.pipeline import PerceptionSession  # noqa: E402
 from algorithms.planning.surrogate import spray_target_tcp  # noqa: E402
 from experiments.common.large_env import make_reference_env  # noqa: E402
 from experiments.common.scenarios import as_shots, episode_seed  # noqa: E402
 from experiments.common.splits import scenarios as split_scenarios  # noqa: E402
 from experiments.common.splits import seeds as split_seeds  # noqa: E402
-from experiments.common.stats import (coverage_rate, percentile, rmse,  # noqa: E402
-                                      summarize)
+from experiments.common.splits import FAMILIES, generate as generate_scenario  # noqa: E402
+from experiments.common.stats import (confirmation_rate, coverage_rate,  # noqa: E402
+                                      percentile, rmse, summarize)
 
 OBSERVE_SET = ['front_0p8', 'left_0p8', 'right_0p8']
 TRUTH_EXTENT, TRUTH_RESOLUTION = .5, .005
@@ -55,6 +68,17 @@ MAX_RETREAT_FRACTION = .70
 # 在阈值附近会低估约 1–2 mm；只推到 5.0 cm 时"真值达标"也几乎无法被判达标。
 ORACLE_TARGET_FACTOR = 1.1
 ORACLE_GOAL_FRACTION = .97
+# ---- E3-v2 新断面（修订计划第 4 节） ----
+# 阈值下方/上方区间（按真值达标比例）；下方半开、上方闭区间。
+SECTION_INTERVALS = {'below': (.80, .90), 'above': (.90, .95)}
+SECTION_LABELS = ('s0', 's50', 's100', 'below', 'above', 'hard')
+# 旧三断面沿用 stage 字段（0 / 0.5 / 1）；新断面无 stage，按 SECTION_LABELS 排序。
+SECTION_STAGE = {'s0': 0., 's50': .5, 's100': 1.}
+# 难判负样本：目标深度 0.96×required（5 cm 阈下 4.8 cm），推到 97% 面积。
+HARD_TARGET_FACTOR = .96
+HARD_GOAL_FRACTION = .97
+# 每类断面的最低总数；不够时从训练集以外的工况补足（plan_supplement）。
+MIN_SECTIONS_PER_CLASS = 30
 
 
 def scenario_dict(scenarios):
@@ -108,9 +132,10 @@ def spray_with_retry(env, shots, attempts=3):
             time.sleep(4. + 4.*np.random.default_rng(attempt).random())
 
 
-def oracle_stages(env, stages=STAGES, max_shots=80, goal_fraction=ORACLE_GOAL_FRACTION,
-                  target_factor=ORACLE_TARGET_FACTOR):
-    """用真值缺口贪心喷射，生成 0 / 50% / 100% 三断面几何快照。
+def oracle_trajectory(env, start_phi=None, max_shots=80,
+                      goal_fraction=ORACLE_GOAL_FRACTION,
+                      target_factor=ORACLE_TARGET_FACTOR, count_offset=0.):
+    """真值缺口贪心喷射轨迹：每一发保存几何快照与真值达标比例（E3-v2 第 4 节）。
 
     只用真值构造**状态**，不参与感知与判决。不用 L0 规则序列重放的原因：
     L2 单发深度比 L0 浅约 10%，且 L2 会话参考系由观测拟合、与任务法向差约 5°，
@@ -121,6 +146,16 @@ def oracle_stages(env, stages=STAGES, max_shots=80, goal_fraction=ORACLE_GOAL_FR
     低估约 1–2 mm，只推到 5.0 cm 时"真值达标"也几乎到不了判决达标。
     停止条件：区域达到目标的比例 ≥ goal_fraction、最大累计退缩超过壁厚 70%
     （L2 局部 Level Set 无自遮挡衰减，需要防打穿）、或达到 max_shots。
+
+    Args:
+        start_phi: 起始几何快照（如缓存的 S50）；None 表示从当前世界出发。
+        count_offset: 喷射计数偏移（续跑 S50 之后时传 S50 的累计发数）。
+
+    Returns:
+        字典：'phis' 含起始快照（每发之后追加一个）、'truth_fractions' 与
+        'phis' 等长（每发后记录真值达标比例，最后一项是收尾状态的比例）、
+        'counts' 等长（各快照对应的累计发数）、'shots' 本轮实际发数、
+        'through_cut' 是否因打穿/预算中断。
     """
     pristine = np.asarray(env.pristine_, float)
     local = env.frame_.grid(TRUTH_EXTENT, TRUTH_RESOLUTION)
@@ -130,16 +165,24 @@ def oracle_stages(env, stages=STAGES, max_shots=80, goal_fraction=ORACLE_GOAL_FR
     required = env.perception_.required_depth
     target = float(target_factor)*required
     limit = MAX_RETREAT_FRACTION*float(env.cfg_['wall_thickness_m'])
+    if start_phi is not None:
+        env.world_.restore(start_phi)
     phis = [env.world_.snapshot_phi()]
+    counts = [float(count_offset)]
+    # 每轮循环开头测量一次，恰好对应当前快照 phis[shots]；退出时与 phis 等长。
+    truth_fractions = []
     shots, through_cut = 0, False
-    while shots < max_shots:
+    while True:
         heights = np.asarray(env.world_.truth_heights(
             env.frame_, TRUTH_EXTENT, TRUTH_RESOLUTION), float)
         delta = pristine - heights
+        truth_fractions.append(float(np.mean(delta[region] >= required)))
         if np.mean(delta[region] >= target) >= goal_fraction:
             break
         if np.nanmax(delta[margin]) > limit:
             through_cut = True
+            break
+        if shots >= max_shots:
             break
         deficit = np.where(region, target - np.nan_to_num(delta, nan=-np.inf),
                            -np.inf)
@@ -158,11 +201,23 @@ def oracle_stages(env, stages=STAGES, max_shots=80, goal_fraction=ORACLE_GOAL_FR
             break
         shots += 1
         phis.append(env.world_.snapshot_phi())
+        counts.append(float(count_offset + shots))
+    return {'phis': phis, 'truth_fractions': truth_fractions, 'counts': counts,
+            'shots': shots, 'through_cut': through_cut}
+
+
+def oracle_stages(env, stages=STAGES, max_shots=80, goal_fraction=ORACLE_GOAL_FRACTION,
+                  target_factor=ORACLE_TARGET_FACTOR):
+    """0 / 50% / 100% 三断面几何快照（oracle_trajectory 的取三帧封装）。"""
+    trajectory = oracle_trajectory(env, max_shots=max_shots,
+                                   goal_fraction=goal_fraction,
+                                   target_factor=target_factor)
+    phis, shots = trajectory['phis'], trajectory['shots']
     if shots < 2:
-        return [phis[0]], [0.], through_cut
+        return [phis[0]], [0.], trajectory['through_cut']
     indices = [0, shots//2, shots]
     return [phis[index] for index in indices], [float(index) for index in indices], \
-        through_cut
+        trajectory['through_cut']
 
 
 def truth_delta_fine(env):
@@ -348,17 +403,23 @@ def _worker_env(wall):
     return env
 
 
-def _phi_cache_path(scenario_name):
-    return _WORKER['phi_cache']/_WORKER['split']/f'{scenario_name}.npz'
+def _phi_cache_path(scenario_name, cache_dir=None, split=None):
+    """旧版 S0/S50/S100 缓存路径（`<工况>.npz`）；缓存目录可显式指定。"""
+    cache = Path(cache_dir) if cache_dir is not None else _WORKER['phi_cache']
+    return cache/(split if split is not None else _WORKER['split'])/f'{scenario_name}.npz'
 
 
-def _load_or_build_phis(env, scenario, stages):
+def _load_or_build_phis(env, scenario, stages, cache_dir=None, split=None,
+                        overrides=None, max_shots=None):
     """读缓存或生成三断面 phi；缓存按墙面几何形状校验。
 
     缓存写入是原子的（临时文件 + os.replace）；读取失败（上次被杀留下的
     半写文件）时删除并重建，不让一个坏文件终止整个采集。
+    cache_dir / split / overrides / max_shots 默认取 _WORKER 的矩阵设置，
+    断面生成（E3-v2）显式传入以复用同一份旧缓存。
     """
-    path = _phi_cache_path(scenario.name)
+    split = split if split is not None else _WORKER['split']
+    path = _phi_cache_path(scenario.name, cache_dir, split)
     shape = env.world_.simulation_.grid.phi.shape
     if path.exists():
         try:
@@ -373,9 +434,13 @@ def _load_or_build_phis(env, scenario, stages):
             path.unlink(missing_ok=True)
     env.noise_scale_ = 0.
     env.visibility_ = np.inf
-    env.perception_ = _config_for(env, next(iter(_WORKER['conditions']))[3])
-    reset_scenario(env, episode_seed(_WORKER['split'], scenario.name, 0), scenario.name)
-    phis, counts, through_cut = oracle_stages(env, stages, _WORKER['max_shots'])
+    if overrides is None:
+        overrides = next(iter(_WORKER['conditions']))[3]
+    env.perception_ = _config_for(env, overrides)
+    if max_shots is None:
+        max_shots = _WORKER['max_shots']
+    reset_scenario(env, episode_seed(split, scenario.name, 0), scenario.name)
+    phis, counts, through_cut = oracle_stages(env, stages, max_shots)
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_name(path.stem + '.tmp.npz')
     with open(temporary, 'wb') as handle:
@@ -489,8 +554,438 @@ def summarize_records(records, keys=('level', 'noise_gear', 'variant')):
             block[f'verdict_{status}'] = int(sum(row['verdict'] == status for row in rows))
         block['truth_counts'] = {status: int(sum(row['truth'] == status for row in rows))
                                  for status in VERDICTS + ('unknown',)}
+        # 确认率（第 5 节第 4 条）：判 achieved 断面数 ÷ 真值达标断面数。
+        confirmation = confirmation_rate([row['verdict'] for row in rows],
+                                         [row['truth'] for row in rows])
+        block['confirmation_rate'] = confirmation['rate']
+        block['confirmation_hits'] = confirmation['hits']
+        block['confirmation_denominator'] = confirmation['denominator']
         block['cells_total'] = int(sum(row['cells'] for row in rows))
+        # E3-v2 第 5 节第 4 条：确认率 = 判 achieved 断面数 ÷ 真值达标断面数。
+        block['confirmation_rate'] = confirmation_rate(
+            [row['verdict'] for row in rows], [row['truth'] for row in rows])
         # 键里浮点用 %g，保证 1.0 记为 '1'，与绘图脚本一致。
         summary['|'.join(f'{value:g}' if isinstance(value, float) else str(value)
                          for value in key)] = block
     return summary
+
+
+# ---- E3-v2：断面生成与观测（修订计划第 4 节） ----
+SECTION_CACHE_FORMAT = 2
+
+
+def section_cache_path(scenario_name, split, cache_dir, kind):
+    """断面轨迹缓存路径：`<cache_dir>/<split>/<工况>.shots.npz|.hard.npz`。
+
+    与旧版 S0/S50/S100 缓存（`<工况>.npz`，无 format_version）命名与格式均可区分，
+    旧缓存继续有效。
+    """
+    return Path(cache_dir)/split/f'{scenario_name}.{kind}.npz'
+
+
+def save_section_cache(path, kind, trajectory):
+    """原子写入断面轨迹缓存（format_version=2）。"""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_name(path.stem + '.tmp.npz')
+    with open(temporary, 'wb') as handle:
+        np.savez_compressed(
+            handle, format_version=SECTION_CACHE_FORMAT, kind=kind,
+            n=len(trajectory['phis']),
+            counts=np.asarray(trajectory['counts'], float),
+            truth_fractions=np.asarray(trajectory['truth_fractions'], float),
+            through_cut=trajectory['through_cut'], shots=trajectory['shots'],
+            **{f'phi_{index}': np.asarray(phi, np.float32)
+               for index, phi in enumerate(trajectory['phis'])})
+    temporary.replace(path)
+
+
+def load_section_cache(path, kind, shape):
+    """读取断面轨迹缓存；缺失、损坏、kind 不符或形状不符时返回 None。"""
+    path = Path(path)
+    if not path.exists():
+        return None
+    try:
+        with np.load(path) as data:
+            if ('format_version' not in data or
+                    int(data['format_version']) != SECTION_CACHE_FORMAT):
+                return None
+            if str(data['kind']) != kind:
+                return None
+            count = int(data['n'])
+            phis = [data[f'phi_{index}'] for index in range(count)]
+            if not phis or phis[0].shape != shape:
+                return None
+            return {
+                'phis': phis,
+                'counts': [float(value) for value in data['counts'][:count]],
+                'truth_fractions': [float(value)
+                                    for value in data['truth_fractions'][:count]],
+                'through_cut': bool(data['through_cut']),
+                'shots': int(data['shots']),
+            }
+    except Exception:  # noqa: BLE001 —— 半写/损坏缓存按缺失处理
+        return None
+
+
+def interval_hit(label, fraction):
+    """真值达标比例是否落在指定断面区间；below 半开、above 闭。"""
+    low, high = SECTION_INTERVALS[label]
+    return low <= fraction < high if label == 'below' else low <= fraction <= high
+
+
+def select_interval_sections(truth_fractions):
+    """按区间挑选断面：below 取最大（最接近 0.90 未达标），above 取最小。"""
+    below = [index for index, value in enumerate(truth_fractions)
+             if interval_hit('below', value)]
+    above = [index for index, value in enumerate(truth_fractions)
+             if interval_hit('above', value)]
+    return {'below': max(below, key=lambda i: truth_fractions[i]) if below else None,
+            'above': min(above, key=lambda i: truth_fractions[i]) if above else None}
+
+
+def assemble_sections(legacy, shots, hard, legacy_counts=None):
+    """装配六类断面（缺失如实记录），返回 (sections, missing)。
+
+    sections[label] 含 phi、累计发数与来源；legacy 断面的 truth_fraction 由
+    生成 worker 在恢复几何后精确计算。
+    """
+    sections, missing = {}, {}
+    for label, index in (('s0', 0), ('s50', 1), ('s100', 2)):
+        if legacy is not None and index < len(legacy):
+            sections[label] = {
+                'phi': legacy[index],
+                'sprays_applied': float(legacy_counts[index]) if legacy_counts else None,
+                'truth_fraction': None, 'source': 'legacy'}
+        else:
+            missing[label] = '旧缓存缺少该断面'
+    picked = select_interval_sections(shots['truth_fractions']) if shots else {}
+    for label in ('below', 'above'):
+        index = picked.get(label)
+        if index is None:
+            missing[label] = '贪心轨迹未经过该区间'
+        else:
+            sections[label] = {
+                'phi': shots['phis'][index],
+                'sprays_applied': float(shots['counts'][index]),
+                'truth_fraction': float(shots['truth_fractions'][index]),
+                'source': 'shots'}
+    if hard and hard['phis']:
+        sections['hard'] = {
+            'phi': hard['phis'][-1],
+            'sprays_applied': float(hard['counts'][-1]),
+            'truth_fraction': float(hard['truth_fractions'][-1]),
+            'source': 'hard'}
+    else:
+        missing['hard'] = '难判负轨迹为空'
+    return sections, missing
+
+
+def plan_supplement(class_counts, min_per_class=MIN_SECTIONS_PER_CLASS, max_extra=12):
+    """统计各类断面缺口；一个补足工况可能同时填上多类，故取最大缺口。"""
+    shortfall = {label: max(0, int(min_per_class) - int(class_counts.get(label, 0)))
+                 for label in SECTION_LABELS}
+    needed = max(shortfall.values()) if shortfall else 0
+    return {'shortfall': shortfall, 'needed': int(min(needed, max_extra)),
+            'capped': needed > max_extra}
+
+
+def supplement_scenarios(count, start=0, splits=('val', 'test')):
+    """确定性补足工况：只用验证/测试墙面，序号接在各划分现有工况之后。
+
+    与 wall_seed 的轮转约定一致：family = FAMILIES[(index // 墙面数) % 5]，
+    wall = walls[index % 墙面数]；同 (count, start) 必得同一批工况。
+    """
+    if count <= 0:
+        return []
+    walls_by_split = {split: tuple(split_seeds(split)) for split in splits}
+    base = {split: len(split_scenarios(split)) for split in splits}
+    result = []
+    for order in range(int(count)):
+        split = splits[order % len(splits)]
+        index = base[split] + (int(start) + order)//len(splits)
+        walls = walls_by_split[split]
+        wall = walls[index % len(walls)]
+        family = FAMILIES[(index//len(walls)) % len(FAMILIES)]
+        result.append((generate_scenario(split, family, index, wall), wall))
+    return result
+
+
+def truth_fraction_at(env):
+    """当前世界的区域真值达标比例（required_depth 口径，用于断面挑选）。"""
+    pristine = np.asarray(env.pristine_, float)
+    heights = np.asarray(env.world_.truth_heights(
+        env.frame_, TRUTH_EXTENT, TRUTH_RESOLUTION), float)
+    local = env.frame_.grid(TRUTH_EXTENT, TRUTH_RESOLUTION)
+    region = np.linalg.norm(local[..., :2], axis=-1) <= env.perception_.diameter/2
+    return float(np.mean((pristine - heights)[region] >=
+                         env.perception_.required_depth))
+
+
+# ---- 断面生成：工况级并行 ----
+_SECTION = {}
+
+
+def _section_items(splits, supplement):
+    """(工况名, 划分, 墙面) 列表：库内工况 + 补足工况。"""
+    items = []
+    for split in splits:
+        walls = tuple(split_seeds(split))
+        for scenario in split_scenarios(split):
+            index = scenario_index(scenario.name)
+            items.append((scenario.name, split, walls[index % len(walls)]))
+    items.extend((scenario.name, split, wall) for scenario, wall in supplement)
+    return items
+
+
+def _section_env(split, wall):
+    """断面生成用的 L2 环境；每进程最多保留 2 个。"""
+    envs = _SECTION.setdefault('envs', {})
+    key = (split, wall)
+    env = envs.get(key)
+    if env is None:
+        if len(envs) >= 2:
+            envs.pop(next(iter(envs)))
+        env = make_reference_env(_SECTION['assets'], 0, 'L2', wall_seed=wall,
+                                 scenarios=scenario_dict(split_scenarios(split)),
+                                 local_patch_extent=LOCAL_PATCH_EXTENT)
+        envs[key] = env
+    return env
+
+
+def _section_scenario(name, split, wall):
+    """库内工况直接取库对象；补足工况按确定性规则重建。"""
+    for scenario in split_scenarios(split):
+        if scenario.name == name:
+            return scenario
+    walls = tuple(split_seeds(split))
+    index = scenario_index(name)
+    family = FAMILIES[(index//len(walls)) % len(FAMILIES)]
+    return generate_scenario(split, family, index, wall)
+
+
+def _section_bootstrap(assets, splits, supplement, cache_dir, section_dir,
+                       legacy_max_shots, continuation_shots, hard_shots):
+    _SECTION.clear()
+    _SECTION.update({'assets': assets, 'splits': tuple(splits),
+                     'cache_dir': Path(cache_dir), 'section_dir': Path(section_dir),
+                     'legacy_max_shots': int(legacy_max_shots),
+                     'continuation_shots': continuation_shots,
+                     'hard_shots': int(hard_shots), 'envs': {}})
+    return _section_items(tuple(splits), supplement)
+
+
+def _section_worker(item):
+    """一个工况：旧断面 + 逐发快照续跑 + 难判负样本，返回断面清单。"""
+    name, split, wall = item
+    scenario = _section_scenario(name, split, wall)
+    env = _section_env(split, wall)
+    env.noise_scale_ = 0.
+    env.visibility_ = np.inf
+    env.perception_ = _config_for(env, {})
+    reset_scenario(env, episode_seed(split, name, 0), name)
+    legacy, legacy_counts, legacy_through = _load_or_build_phis(
+        env, scenario, STAGES, cache_dir=_SECTION['cache_dir'], split=split,
+        overrides={}, max_shots=_SECTION['legacy_max_shots'])
+    shape = env.world_.simulation_.grid.phi.shape
+    shots_path = section_cache_path(name, split, _SECTION['section_dir'], 'shots')
+    trajectory = load_section_cache(shots_path, 'shots', shape)
+    if trajectory is None:
+        start = legacy[1] if len(legacy) > 1 else legacy[0]
+        offset = float(legacy_counts[1]) if len(legacy_counts) > 1 else 0.
+        remaining = _SECTION['continuation_shots']
+        if remaining is None:
+            remaining = max(0, _SECTION['legacy_max_shots'] - int(offset))
+        trajectory = oracle_trajectory(env, start_phi=start,
+                                       max_shots=int(remaining),
+                                       count_offset=offset)
+        save_section_cache(shots_path, 'shots', trajectory)
+    matches_s100 = None
+    if len(legacy) > 2 and trajectory['phis']:
+        # 起点是 float32 缓存，续跑结果与旧 S100 只作近似核对。
+        matches_s100 = bool(np.allclose(trajectory['phis'][-1], legacy[2],
+                                        rtol=0., atol=1e-5))
+    hard_path = section_cache_path(name, split, _SECTION['section_dir'], 'hard')
+    hard = load_section_cache(hard_path, 'hard', shape)
+    if hard is None:
+        start = legacy[1] if len(legacy) > 1 else legacy[0]
+        hard = oracle_trajectory(env, start_phi=start,
+                                 target_factor=HARD_TARGET_FACTOR,
+                                 goal_fraction=HARD_GOAL_FRACTION,
+                                 max_shots=_SECTION['hard_shots'])
+        save_section_cache(hard_path, 'hard', hard)
+    sections, missing = assemble_sections(legacy, trajectory, hard, legacy_counts)
+    for section in sections.values():
+        env.world_.restore(section['phi'])
+        delta_fine, coverage_fine = truth_delta_fine(env)
+        status, fraction = truth_status(env, delta_fine, coverage_fine)
+        section['truth'] = status
+        section['truth_fraction'] = fraction
+    return {
+        'split': split, 'scenario': name, 'wall': wall, 'family': scenario.family,
+        'legacy_counts': [float(value) for value in legacy_counts],
+        'legacy_through_cut': legacy_through,
+        'shots': trajectory['shots'], 'matches_s100': matches_s100,
+        'hard_shots': hard['shots'], 'hard_through_cut': hard['through_cut'],
+        'sections': {label: {key: value for key, value in section.items()
+                             if key != 'phi'}
+                     for label, section in sections.items()},
+        'missing': missing,
+    }
+
+
+def run_section_generation(assets, output, splits=('val', 'test'), supplement_count=0,
+                           supplement_start=0, cache_dir=None, section_dir=None,
+                           legacy_max_shots=80, continuation_shots=None, hard_shots=80,
+                           workers=1, limit=None, progress=print):
+    """生成 E3-v2 六类断面并写 rows/summary；返回 (rows, summary)。
+
+    cache_dir 读旧 S0/S50/S100 缓存；section_dir 写新轨迹缓存（默认同目录）。
+    冒烟时可把 section_dir 指到临时目录，避免半成品轨迹污染正式缓存。
+    """
+    output = Path(output)
+    cache_dir = Path(cache_dir) if cache_dir is not None else output.parent
+    section_dir = Path(section_dir) if section_dir is not None else cache_dir
+    supplement = supplement_scenarios(supplement_count, supplement_start, splits)
+    init_args = (str(assets), tuple(splits),
+                 [(scenario.name, split, wall) for scenario, wall in supplement],
+                 str(cache_dir), str(section_dir), int(legacy_max_shots),
+                 continuation_shots, int(hard_shots))
+    items = _section_items(tuple(splits), supplement)
+    if limit is not None:
+        items = items[:limit]
+    started = time.monotonic()
+    rows = []
+    if workers > 1:
+        import multiprocessing as mp
+        context = mp.get_context('fork')
+        with context.Pool(workers, initializer=_section_bootstrap,
+                          initargs=init_args) as pool:
+            for index, row in enumerate(pool.imap_unordered(_section_worker, items), 1):
+                rows.append(row)
+                if progress is not None:
+                    progress(f'[{row["scenario"]}] 断面完成（{index}/{len(items)}），'
+                             f'累计 {time.monotonic()-started:.0f} s')
+    else:
+        serial = _section_bootstrap(*init_args)
+        if limit is not None:
+            serial = serial[:limit]
+        for index, item in enumerate(serial, 1):
+            row = _section_worker(item)
+            rows.append(row)
+            if progress is not None:
+                progress(f'[{row["scenario"]}] 断面完成（{index}/{len(serial)}），'
+                         f'累计 {time.monotonic()-started:.0f} s')
+    rows.sort(key=lambda row: (row['split'], row['scenario']))
+    counts = {label: sum(1 for row in rows if label in row['sections'])
+              for label in SECTION_LABELS}
+    summary = {
+        'experiment': 'E3-sections', 'splits': list(splits),
+        'scenarios': len(rows), 'class_counts': counts,
+        'supplement': {'count': supplement_count, 'start': supplement_start,
+                       'scenarios': [scenario.name for scenario, _ in supplement]},
+        'matches_s100_fraction': (sum(1 for row in rows if row['matches_s100']) /
+                                  max(1, sum(1 for row in rows
+                                             if row['matches_s100'] is not None))),
+        'missing_counts': {label: int(sum(1 for row in rows
+                                          if label in row.get('missing', {})))
+                           for label in SECTION_LABELS},
+        'wall_time_s': time.monotonic()-started,
+    }
+    output.mkdir(parents=True, exist_ok=True)
+    (output/'rows.jsonl').write_text(
+        '\n'.join(json.dumps(row, ensure_ascii=False) for row in rows) + '\n')
+    (output/'summary.json').write_text(json.dumps(summary, indent=2, ensure_ascii=False))
+    (output/'manifest.json').write_text(json.dumps({
+        'experiment': 'E3-sections（E3-v2 第 4 节）',
+        'inputs': {'legacy_cache': str(cache_dir), 'legacy_max_shots': legacy_max_shots,
+                   'continuation_shots': continuation_shots, 'hard_shots': hard_shots},
+        'note': '旧几何缓存由旧求解器生成；阶段三只用它构造状态，真值从同一 φ 读取。',
+    }, indent=2, ensure_ascii=False))
+    return rows, summary
+
+
+def load_scenario_sections(cache_dir, split, scenario_name, shape, section_dir=None):
+    """只读装配六类断面（缺失跳过），按 SECTION_LABELS 顺序返回列表与缺失表。
+
+    cache_dir 读旧 S0/S50/S100；section_dir 读新轨迹（默认同 cache_dir）。
+    """
+    section_dir = Path(section_dir) if section_dir is not None else Path(cache_dir)
+    legacy_path = Path(cache_dir)/split/f'{scenario_name}.npz'
+    legacy, counts = None, None
+    if legacy_path.exists():
+        try:
+            with np.load(legacy_path) as data:
+                count = int(data['n'])
+                legacy = [data[f'phi_{index}'] for index in range(count)]
+                counts = [float(value) for value in data['counts'][:count]]
+            if legacy and legacy[0].shape != shape:
+                legacy, counts = None, None
+        except Exception:  # noqa: BLE001
+            legacy, counts = None, None
+    shots = load_section_cache(
+        section_cache_path(scenario_name, split, section_dir, 'shots'), 'shots', shape)
+    hard = load_section_cache(
+        section_cache_path(scenario_name, split, section_dir, 'hard'), 'hard', shape)
+    sections, missing = assemble_sections(legacy, shots, hard, counts)
+    ordered = [(label, sections[label]['phi'], sections[label]['sprays_applied'])
+               for label in SECTION_LABELS if label in sections]
+    return ordered, missing
+
+
+def run_sections_condition(env, scenario, sections, meta, cells_dir=None):
+    """一个条件：六类断面逐个恢复几何并观测（s0 用 reset 状态）。"""
+    reset_scenario(env, meta['seed'], scenario.name)
+    records = []
+    stage_of = {'s0': 0., 's50': .5, 's100': 1.}
+    tag = f"{meta['variant']}_{meta['level']}_{meta['noise_gear']:g}_{scenario.name}"
+    for order, (label, phi, sprays) in enumerate(sections):
+        if label != 's0':
+            env.world_.restore(phi)
+        evaluated = env.session_.evaluate(
+            env._observe_snapshots(OBSERVE_SET, stamp=200 + 100*order))
+        arrays, known = stage_arrays(env, evaluated)
+        records.append(record_stage(
+            env, evaluated, arrays, known,
+            {**meta, 'scenario': scenario.name, 'family': scenario.family,
+             'section': label, 'stage': stage_of.get(label),
+             'sprays_applied': 0. if sprays is None else sprays},
+            cells_dir, f'{tag}_{label}'))
+    return records
+
+
+def run_variants_condition(env, scenario, sections, variants, meta, cells_dir=None):
+    """同一批渲染快照喂给多个变体（第 5 节第 6 条：后处理变体不重新渲染）。
+
+    每个断面只渲染一次；每个变体建独立的 PerceptionSession，共用同一份
+    基线快照与断面快照流。
+    """
+    reset_scenario(env, meta['seed'], scenario.name)
+    phi0 = env.world_.snapshot_phi()
+    baseline = env._observe_snapshots(OBSERVE_SET, stamp=0)
+    frames = {}
+    for order, (label, phi, _) in enumerate(sections):
+        if label != 's0':
+            env.world_.restore(phi)
+        frames[label] = env._observe_snapshots(OBSERVE_SET, stamp=200 + 100*order)
+    records = []
+    stage_of = {'s0': 0., 's50': .5, 's100': 1.}
+    for variant, overrides in variants.items():
+        env.perception_ = _config_for(env, overrides)
+        env.session_ = PerceptionSession(env.center_, env.perception_)
+        env.session_.set_baseline(baseline)
+        for label, phi, sprays in sections:
+            env.world_.restore(phi0 if label == 's0' else phi)
+            evaluated = env.session_.evaluate(frames[label])
+            arrays, known = stage_arrays(env, evaluated)
+            records.append(record_stage(
+                env, evaluated, arrays, known,
+                {**meta, 'variant': variant, 'scenario': scenario.name,
+                 'family': scenario.family, 'section': label,
+                 'stage': stage_of.get(label),
+                 'sprays_applied': 0. if sprays is None else sprays},
+                cells_dir,
+                f"{variant}_{meta['level']}_{meta['noise_gear']:g}_"
+                f"{scenario.name}_{label}"))
+    return records
+

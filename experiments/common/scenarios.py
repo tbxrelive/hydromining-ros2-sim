@@ -24,6 +24,8 @@ STRENGTH_SEEDS = tuple(range(100, 140))
 
 # 工况族：A 组是随机初始凹坑，B 组是给阶段 4 的深坑自遮挡。
 FAMILIES = ('empty', 'single', 'pair', 'triangle', 'deep_pit')
+# 每个划分在"族 × 墙面"上的重复工况数；验证集 2 次 → 5×3×2=30（E3-v2）。
+REPEATS = {'train': 1, 'val': 2, 'test': 1}
 FAMILY_SPEC = {
     'empty': {'shots': 0},
     'single': {'shots': 1, 'duration': (4., 8.)},
@@ -108,15 +110,22 @@ def _random_point(rng, taken, minimum=0.):
 
 
 def build_library():
-    """按族 × 墙面 × 划分展开成完整场景库。"""
+    """按族 × 墙面 × 划分 × 重复展开成完整场景库。
+
+    E3-v2（2026-11-03）：验证集扩到 2 个重复/族×墙（5×3×2=30 个工况），
+    满足面积级保形校准的有限样本条件（α=0.05 至少 19 个独立工况，见修订计划
+    3.5 节）；训练与测试的重复数不变。重复放在最外层，保证
+    `index % 墙面数` 仍对应生成时使用的墙面。
+    """
     library = {}
     for split, seeds in WALL_SEEDS.items():
         scenarios = []
         index = 0
-        for family in FAMILIES:
-            for seed in seeds:
-                scenarios.append(generate(split, family, index, seed))
-                index += 1
+        for _ in range(REPEATS[split]):
+            for family in FAMILIES:
+                for seed in seeds:
+                    scenarios.append(generate(split, family, index, seed))
+                    index += 1
         library[split] = scenarios
     return library
 

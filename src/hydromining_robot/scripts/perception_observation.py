@@ -161,7 +161,12 @@ class ObservationAdapter:
         cloud = read_points_numpy(
             lidar, field_names=['x', 'y', 'z'], skip_nans=False).reshape(-1, 3).copy()
         if len(cloud) > 16 * 1024:
-            raise ValueError('lidar point count exceeds perception budget')
+            # E3-v2：Gazebo 用较密栅格近似 Mid-70 的非重复扫描；每帧按时间戳
+            # 确定性地随机抽取到观测预算以内（同一帧可复现，逐帧点迹不同）。
+            rng = np.random.default_rng(
+                int(lidar.header.stamp.sec) ^ int(lidar.header.stamp.nanosec))
+            keep = np.sort(rng.choice(len(cloud), size=16 * 1024, replace=False))
+            cloud = cloud[keep]
         return {
             'depth': image, 'lidar_local': cloud, 'K': np.array(info.k).reshape(3, 3),
             'depth_stamp': np.array([depth.header.stamp.sec, depth.header.stamp.nanosec]),

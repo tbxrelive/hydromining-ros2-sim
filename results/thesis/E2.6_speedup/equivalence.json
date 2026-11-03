@@ -1,0 +1,100 @@
+{
+  "experiment": "E2.6（3.4 提速等价性）",
+  "criterion": {
+    "plate_rel_diff": "≤1%",
+    "height_rms_m": "<0.5 mm",
+    "single_shot_wall_s": "目标 ≤10 s"
+  },
+  "plate": [
+    {
+      "pressure_mpa": 30.0,
+      "standoff_m": 0.5,
+      "duration_s": 4.0,
+      "old_wall_s": 4.709448203997454,
+      "new_wall_s": 1.864254104992142,
+      "depth_old_m": 0.04640492796897888,
+      "depth_new_m": 0.04640492796897888,
+      "volume_old_m3": 0.00019435010759481173,
+      "volume_new_m3": 0.00019435010759481173,
+      "depth_rel_diff": 0.0,
+      "volume_rel_diff": 0.0
+    },
+    {
+      "pressure_mpa": 20.0,
+      "standoff_m": 0.5,
+      "duration_s": 4.0,
+      "old_wall_s": 4.6097192610031925,
+      "new_wall_s": 1.839907559013227,
+      "depth_old_m": 0.028532952070236206,
+      "depth_new_m": 0.028532952070236206,
+      "volume_old_m3": 0.00010960977632124453,
+      "volume_new_m3": 0.00010960977632124453,
+      "depth_rel_diff": 0.0,
+      "volume_rel_diff": 0.0
+    },
+    {
+      "pressure_mpa": 40.0,
+      "standoff_m": 0.5,
+      "duration_s": 4.0,
+      "old_wall_s": 5.286303342989413,
+      "new_wall_s": 2.2220496659865603,
+      "depth_old_m": 0.06301215291023254,
+      "depth_new_m": 0.06301215291023254,
+      "volume_old_m3": 0.0002965911594574852,
+      "volume_new_m3": 0.0002965911594574852,
+      "depth_rel_diff": 0.0,
+      "volume_rel_diff": 0.0
+    },
+    {
+      "pressure_mpa": 30.0,
+      "standoff_m": 0.3,
+      "duration_s": 4.0,
+      "old_wall_s": 7.026234429009492,
+      "new_wall_s": 2.307795366010396,
+      "depth_old_m": 0.09460088610649109,
+      "depth_new_m": 0.09460088610649109,
+      "volume_old_m3": 0.00030027552168677073,
+      "volume_new_m3": 0.00030027552168677073,
+      "depth_rel_diff": 0.0,
+      "volume_rel_diff": 0.0
+    },
+    {
+      "pressure_mpa": 30.0,
+      "standoff_m": 0.7,
+      "duration_s": 4.0,
+      "old_wall_s": 4.742909189022612,
+      "new_wall_s": 2.164231069997186,
+      "depth_old_m": 0.02599012851715088,
+      "depth_new_m": 0.02599012851715088,
+      "volume_old_m3": 0.00016671739087517027,
+      "volume_new_m3": 0.00016671739087517027,
+      "depth_rel_diff": 0.0,
+      "volume_rel_diff": 0.0
+    },
+    {
+      "pressure_mpa": 30.0,
+      "standoff_m": 0.5,
+      "duration_s": 8.0,
+      "old_wall_s": 9.596769823023351,
+      "new_wall_s": 3.7839143879828043,
+      "depth_old_m": 0.08473610877990723,
+      "depth_new_m": 0.08473610877990723,
+      "volume_old_m3": 0.00047344054646319066,
+      "volume_new_m3": 0.00047344054646319066,
+      "depth_rel_diff": 0.0,
+      "volume_rel_diff": 0.0
+    }
+  ],
+  "wall": {
+    "old_wall_s": 34.34621759300353,
+    "new_wall_s": 9.037315023015253,
+    "depth_old_m": 0.033657610416412354,
+    "depth_new_m": 0.033651649951934814,
+    "volume_old_m3": 0.00020162500000000004,
+    "volume_new_m3": 0.00020037500000000003,
+    "height_rms_m": 7.213910430436954e-05,
+    "height_max_m": 0.0003019571304321289
+  },
+  "pass": true,
+  "note": "新路径：活动子块 + 窄带重初始化 + 重初始化间隔 1.0 s（旧 0.5 s）。窄带外 φ 保留旧值，因此远场 φ 不同；孔深、体积与真值高度图按判据比较。"
+}

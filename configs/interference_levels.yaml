@@ -33,3 +33,53 @@ noise_gears: [1.0, 2.0]
 viewpoint_envelope:
   distance_m: [0.5, 2.0]
   angle_deg: [0.0, 20.0, 40.0, 60.0]
+
+# ============================ E3-v2（sim-v2）新增 ============================
+# 以下全部为**工程取值/工程推算**，依据见 docs/文献/E2.6_传感器退化依据.md；
+# 不得写成文献标定。g() 权重为占位初值，由 E3.0 在验证集拟合。
+
+# 低光照因素：与背景等级、噪声档正交；只影响相机（LiDAR 主动测距不受影响）。
+# dim 的 brightness 0.1、contrast 1.0 反映 D435 主动红外投射器保持对比度。
+lighting:
+  normal: {brightness: 1.0, contrast: 1.0, noise_gain: 1.0, drop_extra: 0.0}
+  dim: {brightness: 0.1, contrast: 1.0, noise_gain: 3.2, drop_extra: 0.02}
+
+# 雾帘对相机对比度的指数（E2.6b 敏感性 0.5 / 1.0 / 2.0）
+camera_veiling_gain: 1.0
+
+# 在线退化特征 → σ 放大 g() 的权重：σ_有效 = σ_基础 × g(特征)；
+# 每个传感器恰好 4 个参数，权非负保证单调。占位初值，E3.0 拟合。
+degradation_gain:
+  camera: {w_drop: 1.5, w_false: 1.5, w_light: 1.0, w_spray: 0.5}
+  lidar: {w_drop: 1.5, w_false: 1.5, w_light: 0.0, w_spray: 0.3}
+
+# Livox Mid-70 级非重复扫描（官方规格 + 工程扫图案）。
+# σ=0.03 m 是 30% 反射率下的规格值；煤的 905 nm 反射率未检索到，
+# E2.6b 用 ×1.5 / ×2 做敏感性。双回波把近距假回波率折减到 ×0.3。
+lidar_scan:
+  pattern: rosette
+  fov_deg: 70.4
+  point_rate_hz: 100000
+  sigma_m: 0.03
+  min_range_m: 0.05
+  false_return_gain: 0.3
+  rose_k: 2.5
+  rose_p: 1.0
+  rev_period_s: 0.1
+
+# 动态水雾：各向异性高斯雾团 + AR(1) 起伏；全部工程取值，E2.6b 敏感性分析。
+# 背景消光 β = 3.912 / V（Koschmieder）：无 0 / 低 0.033 / 中 0.130 / 高 0.489 [/m]。
+water_mist:
+  beta_peak: 0.1
+  s_l: 0.3
+  s_n: 0.15
+  tau_build: 1.5
+  tau_decay: 8.0
+  tau_c: 0.5
+  sigma_f: 0.3
+  growth: 0.5
+  jet_weight: 0.3
+  frame_dt: 1.0
+  grid_spacing: 0.15
+  d_ve_m: 5.0e-05
+

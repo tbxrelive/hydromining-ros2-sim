@@ -102,8 +102,13 @@ def test_calibrated_flag_propagates_to_report():
     assert result['report']['assessment']['uncertainty_calibrated'] is True
 
 
-def test_fixed_assessment_never_reports_insufficient_evidence():
-    """去 σ 消融用固定阈值：只有 achieved / not_achieved 两类。"""
+def test_fixed_assessment_matches_sigma_mode_on_unknown_cells():
+    """去 σ 消融只改阈值比较；全有效格时只有 achieved / not_achieved 两类。
+
+    未知格在 fixed 模式下与 sigma 模式同口径（只进面积上界），E3-v2 起
+    未知格过多时同样可输出 insufficient_evidence——见
+    test_e3v2_sections_stats.py 的边界用例。
+    """
     change = {'delta': np.full(10, 0.03), 'sigma': np.full(10, 0.1),
               'valid': np.ones(10, bool)}
     report = assess(change, np.ones(10), mode='fixed')

@@ -1,6 +1,10 @@
-"""统计口径：样本均值/标准差、置信区间、相邻等级可分性与配对检验。"""
+"""统计口径：样本均值/标准差、置信区间、相邻等级可分性与配对检验。
+
+E3-v2 修订（第 5 节）新增：公共格集比较、按工况聚类的置信区间、确认率、
+按工况配对的检验（McNemar / 聚类置换）与面积级保形校准。
+"""
 import numpy as np
-from scipy.stats import kendalltau, mannwhitneyu, norm, wilcoxon
+from scipy.stats import binomtest, kendalltau, mannwhitneyu, norm, wilcoxon
 
 
 def coverage_rate(errors, sigmas, k=1.96):
@@ -207,3 +211,190 @@ def paired_wilcoxon(baseline, proposed):
     result = wilcoxon(a, b)
     return {'statistic': float(result.statistic), 'p_value': float(result.pvalue),
             'n': int(len(a))}
+
+
+# ---- E3-v2 统计口径修正（修订计划第 5 节） ----
+
+def common_cell_metrics(variants):
+    """RMSE/P95 在公共格集上比较（第 5 节第 2 条）。
+
+    Args:
+        variants: {名称: (误差数组, 有效掩码)}，各数组同形状。有效掩码为
+            该变体认为有效的格（含有限误差）。公共格集 = 所有变体都有效的格。
+
+    Returns:
+        字典：'common_cells' 公共格数；每个变体给 'rmse_m'/'p95_m'
+        （公共格集）与 'rmse_m_own'/'p95_m_own'/'own_cells'（各自有效格，
+        与旧口径对照）。公共格集为空时公共指标为 None。
+    """
+    if not variants:
+        raise ValueError('variants must not be empty')
+    names = list(variants)
+    shapes = {np.asarray(variants[name][0]).shape for name in names}
+    if len(shapes) != 1:
+        raise ValueError('all variants must share one grid shape')
+    common = None
+    for name in names:
+        error = np.asarray(variants[name][0], float)
+        valid = np.asarray(variants[name][1], bool) & np.isfinite(error)
+        common = valid if common is None else (common & valid)
+    result = {'common_cells': int(common.sum())}
+    for name in names:
+        error = np.asarray(variants[name][0], float)
+        valid = np.asarray(variants[name][1], bool) & np.isfinite(error)
+        result[name] = {
+            'rmse_m': rmse(error[common]), 'p95_m': percentile(np.abs(error[common]), 95),
+            'rmse_m_own': rmse(error[valid]), 'p95_m_own': percentile(np.abs(error[valid]), 95),
+            'own_cells': int(valid.sum()),
+        }
+    return result
+
+
+def cluster_bootstrap_ci(values, clusters, statistic=np.mean, resamples=2000,
+                         confidence=0.95, seed=0):
+    """按工况聚类的 bootstrap 置信区间（第 5 节第 3 条）。
+
+    以工况（cluster 标签）为单位有放回重采样，把抽中工况的全部样本合并后
+    算统计量；比逐样本 bootstrap 保守（样本在工况内相关）。
+    工况不足 2 个时返回 None。
+    """
+    value = np.asarray(values, float)
+    label = np.asarray(clusters)
+    if value.shape != label.shape or value.ndim != 1:
+        raise ValueError('values and clusters must be aligned 1-D arrays')
+    finite = np.isfinite(value)
+    value, label = value[finite], label[finite]
+    unique = np.unique(label)
+    if len(unique) < 2:
+        return None
+    by_cluster = {key: value[label == key] for key in unique}
+    rng = np.random.default_rng(seed)
+    estimates = np.empty(resamples, float)
+    for index in range(resamples):
+        picked = rng.choice(len(unique), size=len(unique), replace=True)
+        sample = np.concatenate([by_cluster[unique[order]] for order in picked])
+        estimates[index] = statistic(sample)
+    estimates.sort()
+    tail = (1-confidence)/2
+    return float(np.quantile(estimates, tail)), float(np.quantile(estimates, 1-tail))
+
+
+def clustered_rate(events, clusters, resamples=2000, confidence=0.95, seed=0):
+    """按工况聚类的二值比例（第 5 节第 3 条）：点估计 + 两种聚类区间。
+
+    - 'cluster_wilson_ci'：按工况数算 Wilson——每个工况一票（该工况是否
+      出现过事件），分母是工况数而不是断面数；0 事件时区间上界仍显著，
+      不被断面数稀释。
+    - 'cluster_bootstrap_ci'：以工况为单位重采样的 pooled 比例区间。
+    """
+    event = np.asarray(events, float)
+    label = np.asarray(clusters)
+    if event.shape != label.shape or event.ndim != 1:
+        raise ValueError('events and clusters must be aligned 1-D arrays')
+    if not np.isin(event, (0., 1.)).all():
+        raise ValueError('events must be binary')
+    unique = np.unique(label)
+    cluster_hits = int(sum(event[label == key].any() for key in unique))
+    hits, total = int(event.sum()), int(event.size)
+    return {
+        'rate': hits/total if total else None, 'hits': hits, 'n': total,
+        'n_clusters': int(len(unique)), 'cluster_hits': cluster_hits,
+        'cluster_wilson_ci': wilson_ci(cluster_hits, len(unique)) if len(unique) else None,
+        'cluster_bootstrap_ci': cluster_bootstrap_ci(
+            event, label, resamples=resamples, confidence=confidence, seed=seed),
+    }
+
+
+def confirmation_rate(verdicts, truths):
+    """确认率（第 5 节第 4 条）：判 achieved 断面数 ÷ 真值达标断面数。
+
+    verdicts/truths 为等长的状态名序列；真值达标断面数为 0 时 rate 为 None。
+    """
+    verdict = np.asarray(verdicts, object)
+    truth = np.asarray(truths, object)
+    if verdict.shape != truth.shape or verdict.ndim != 1:
+        raise ValueError('verdicts and truths must be aligned 1-D arrays')
+    denominator = int((truth == 'achieved').sum())
+    hits = int(((truth == 'achieved') & (verdict == 'achieved')).sum())
+    return {'rate': hits/denominator if denominator else None,
+            'hits': hits, 'denominator': denominator}
+
+
+def mcnemar_test(left, right):
+    """McNemar 精确检验（第 5 节第 5 条）：同一批样本的配对 0/1 结果。
+
+    按工况配对时，每个工况一个 0/1 指示（如是否误达）。无不一致对时 p=1。
+    """
+    a = np.asarray(left, bool)
+    b = np.asarray(right, bool)
+    if a.shape != b.shape or a.ndim != 1:
+        raise ValueError('paired samples must match')
+    only_left = int(np.sum(a & ~b))
+    only_right = int(np.sum(b & ~a))
+    if only_left + only_right == 0:
+        return {'b': only_left, 'c': only_right, 'p_value': 1., 'n_discordant': 0}
+    result = binomtest(only_left, only_left + only_right, .5)
+    return {'b': only_left, 'c': only_right, 'p_value': float(result.pvalue),
+            'n_discordant': only_left + only_right}
+
+
+def cluster_permutation_test(values_a, values_b, clusters, resamples=4000, seed=0):
+    """聚类置换检验（第 5 节第 5 条）：按工况配对、以工况为置换单位。
+
+    零假设：两变体在每个工况内可交换。每次置换对每个工况独立地以 1/2 概率
+    整体交换该工况内的 (a, b) 配对，重算均值差；p 为双侧比例（+1 修正）。
+    适用于连续量（如逐工况 P95）与 0/1 指示。
+    """
+    a = np.asarray(values_a, float)
+    b = np.asarray(values_b, float)
+    label = np.asarray(clusters)
+    if a.shape != b.shape or a.shape != label.shape or a.ndim != 1:
+        raise ValueError('values and clusters must be aligned 1-D arrays')
+    finite = np.isfinite(a) & np.isfinite(b)
+    a, b, label = a[finite], b[finite], label[finite]
+    unique = np.unique(label)
+    if len(unique) < 2 or a.size == 0:
+        return None
+    groups = [np.flatnonzero(label == key) for key in unique]
+    difference = float(np.mean(a) - np.mean(b))
+    rng = np.random.default_rng(seed)
+    extreme = 0
+    for _ in range(resamples):
+        swap = rng.random(len(unique)) < .5
+        pa, pb = a.copy(), b.copy()
+        for index, positions in enumerate(groups):
+            if swap[index]:
+                pa[positions], pb[positions] = b[positions], a[positions]
+        if abs(float(np.mean(pa) - np.mean(pb))) >= abs(difference):
+            extreme += 1
+    return {'diff': difference, 'p_value': (extreme + 1)/(resamples + 1),
+            'n': int(a.size), 'n_clusters': int(len(unique)), 'resamples': resamples}
+
+
+def conformal_margin(scores, alpha=0.05):
+    """面积级保形校准（第 5 节第 7 条）：选面积裕量 c 控制工况级误达率。
+
+    Args:
+        scores: 每个工况一个"最不利分数"——该工况真值未达标断面中
+            (fraction_lower − required_fraction) 的最大值（无未达标断面时
+            传 −inf 或 −1）。误达发生当且仅当某断面分数 > c。
+        alpha: 工况级误达率上限。
+
+    Returns:
+        字典：'margin_c' 裕量（判 achieved 需 fraction_lower ≥ required_fraction + c，
+        即分数 > c 才判达标）、'k' 用第 k 小的分数、'n' 工况数、'feasible'：
+        k = ceil((n+1)(1−α)) ≤ n 才可行（α=0.05 时需 n ≥ 19，与修订计划 3.5
+        节一致）；不可行时 margin_c 为 inf。ceil 里减 1e-9 抵消浮点误差，
+        保证 (n+1)(1−α) 恰为整数时（如 n=19, α=0.05）不被抬高一档。
+    """
+    data = np.asarray(scores, float)
+    if data.ndim != 1 or data.size == 0:
+        raise ValueError('scores must be a non-empty 1-D array')
+    if not 0 < alpha < 1:
+        raise ValueError('invalid alpha')
+    n = int(data.size)
+    k = int(np.ceil((n + 1)*(1 - alpha) - 1e-9))
+    order = np.sort(data)
+    feasible = k <= n
+    return {'margin_c': float(order[k-1]) if feasible else float('inf'),
+            'k': k, 'n': n, 'alpha': float(alpha), 'feasible': bool(feasible)}

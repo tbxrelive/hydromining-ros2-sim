@@ -1,0 +1,163 @@
+{
+  "experiment": "E3-v2 统计口径离线复核（旧 v1b 数据）",
+  "conformal": {
+    "alpha": 0.05,
+    "n_scenarios": 15,
+    "margin_c": Infinity,
+    "k": 16,
+    "n": 15,
+    "feasible": false
+  },
+  "test_false_achieve_clustered": {
+    "rate": 0.0,
+    "hits": 0,
+    "n": 720,
+    "n_clusters": 30,
+    "cluster_hits": 0,
+    "cluster_wilson_ci": [
+      0.0,
+      0.11351339317396876
+    ],
+    "cluster_bootstrap_ci": [
+      0.0,
+      0.0
+    ]
+  },
+  "test_confirmation": {
+    "rate": 0.0,
+    "hits": 0,
+    "denominator": 240
+  },
+  "test_confirmation_plain": {
+    "rate": 0.32083333333333336,
+    "hits": 77,
+    "denominator": 240
+  },
+  "common_cell_rmse": {
+    "high": {
+      "variants": [
+        "camera_only",
+        "full",
+        "lidar_only",
+        "no_filter",
+        "no_sigma",
+        "single_frame"
+      ],
+      "common_cells": 26,
+      "cells": {
+        "camera_only": {
+          "rmse_m": 0.006205791266205698,
+          "p95_m": 0.010847466066479683,
+          "rmse_m_own": 0.007332359741779729,
+          "p95_m_own": 0.014608278870582574,
+          "own_cells": 50467
+        },
+        "full": {
+          "rmse_m": 0.00616451875627235,
+          "p95_m": 0.012037188746035099,
+          "rmse_m_own": 0.007232763172093338,
+          "p95_m_own": 0.014567275717854497,
+          "own_cells": 48819
+        },
+        "lidar_only": {
+          "rmse_m": 0.0435921830075689,
+          "p95_m": 0.09252584236674011,
+          "rmse_m_own": 0.04681864011956216,
+          "p95_m_own": 0.09955661445856091,
+          "own_cells": 49
+        },
+        "no_filter": {
+          "rmse_m": 0.005923846211450061,
+          "p95_m": 0.010302995331585407,
+          "rmse_m_own": 0.005371762333117783,
+          "p95_m_own": 0.010687650088220828,
+          "own_cells": 43152
+        },
+        "no_sigma": {
+          "rmse_m": 0.00616451875627235,
+          "p95_m": 0.012037188746035099,
+          "rmse_m_own": 0.007232763172093338,
+          "p95_m_own": 0.014567275717854497,
+          "own_cells": 48819
+        },
+        "single_frame": {
+          "rmse_m": 0.01425375991843518,
+          "p95_m": 0.031195347430184484,
+          "rmse_m_own": 0.008652205185066385,
+          "p95_m_own": 0.01720987448934464,
+          "own_cells": 57018
+        }
+      }
+    },
+    "medium": {
+      "variants": [
+        "camera_only",
+        "full",
+        "lidar_only",
+        "no_filter",
+        "no_sigma",
+        "single_frame"
+      ],
+      "common_cells": 19223,
+      "cells": {
+        "camera_only": {
+          "rmse_m": 0.00261140582545697,
+          "p95_m": 0.005226724082604049,
+          "rmse_m_own": 0.002698849324788544,
+          "p95_m_own": 0.005380870401859281,
+          "own_cells": 220497
+        },
+        "full": {
+          "rmse_m": 0.0026112232868862506,
+          "p95_m": 0.005232565337792037,
+          "rmse_m_own": 0.002698409211262481,
+          "p95_m_own": 0.005380877759307617,
+          "own_cells": 214199
+        },
+        "lidar_only": {
+          "rmse_m": 0.030184128088805703,
+          "p95_m": 0.06633827729674517,
+          "rmse_m_own": 0.03061310097521715,
+          "p95_m_own": 0.06677450443385169,
+          "own_cells": 20416
+        },
+        "no_filter": {
+          "rmse_m": 0.0025146162458407743,
+          "p95_m": 0.0050212882459163615,
+          "rmse_m_own": 0.0025926454521880173,
+          "p95_m_own": 0.005157797830179334,
+          "own_cells": 207866
+        },
+        "no_sigma": {
+          "rmse_m": 0.0026112232868862506,
+          "p95_m": 0.005232565337792037,
+          "rmse_m_own": 0.002698409211262481,
+          "p95_m_own": 0.005380877759307617,
+          "own_cells": 214199
+        },
+        "single_frame": {
+          "rmse_m": 0.002508178323106379,
+          "p95_m": 0.005010345624759793,
+          "rmse_m_own": 0.0025943308455864977,
+          "p95_m_own": 0.005170551128685474,
+          "own_cells": 220376
+        }
+      }
+    }
+  },
+  "mcnemar_examples": {
+    "high|full_vs_no_sigma": {
+      "b": 0,
+      "c": 0,
+      "p_value": 1.0,
+      "n_discordant": 0
+    },
+    "medium|full_vs_no_sigma": {
+      "b": 0,
+      "c": 0,
+      "p_value": 1.0,
+      "n_discordant": 0
+    }
+  },
+  "note": "仅证明新统计代码可在旧数据上运行；结论仍以 E3-v2 新断面为准。"
+}

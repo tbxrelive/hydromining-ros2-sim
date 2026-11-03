@@ -14,12 +14,14 @@ MIN_STANDOFF = .01
 
 
 def spray_heightfield(heights, surface_grid, u, v, duration, pressure, standoff,
-                      kernel, spacing, extent):
+                      kernel, spacing, extent, strength_field=None):
     """在高度场 `heights` 上原地积分一次喷射，返回体量与最大退缩。
 
     heights: 2D 高度场（本地坐标，z 指向观察者）
     surface_grid: (…,3) 本地格点坐标，[...,0]=u，[...,1]=v
     u, v: 喷射点（本地坐标，米）；duration: 秒；pressure: MPa；standoff: 米
+    strength_field: 可选空间强度乘子（E3-v2 3.3 节，与 Level Set 共用同一场）；
+        None 时不改变任何数值。
     """
     before = heights.copy()
     radial = np.hypot(surface_grid[..., 0]-u, surface_grid[..., 1]-v)
@@ -52,7 +54,10 @@ def spray_heightfield(heights, surface_grid, u, v, duration, pressure, standoff,
             exposed &= ray_height >= foreground-EXPOSURE_TOLERANCE
         # 斜面上的法向速度对应更大的高度变化（高度场 Level Set 方程）。
         slope_factor = np.sqrt(1. + gu**2 + gv**2)
-        heights[inside] -= kernel.R_c(pressure, distance)*response*exposed*slope_factor*step
+        response = kernel.R_c(pressure, distance)*response*exposed*slope_factor
+        if strength_field is not None:
+            response = response*strength_field(surface_grid[inside])
+        heights[inside] -= response*step
         elapsed += step
     retreat = before-heights
     return {'volume_removed_m3': float(retreat.sum()*spacing**2),

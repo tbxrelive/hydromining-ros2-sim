@@ -1,11 +1,11 @@
 {
-  "library_hash": "6971affc37fe84947e5da94c79af15d05f57ab51ed9b3647523a6c2a2a357432",
+  "library_hash": "33d7f36ac5298ef220e68fe0eabffc680a49c87e46e95eaced1970fd4c88f412",
   "reproducible": true,
   "hash_same_process": true,
   "hash_other_process": true,
   "counts": {
     "train": 50,
-    "val": 15,
+    "val": 30,
     "test": 30
   },
   "wall_seeds": {
@@ -99,10 +99,34 @@
     }
   ],
   "scenario_depth_check": {
-    "max_depth_m": 0.13599535822868347,
+    "max_depth_m": 0.14009520411491394,
     "limit_m": 0.2,
     "all_below_half_thickness": true,
     "worst": [
+      {
+        "split": "val",
+        "scenario": "sc_val_029",
+        "family": "deep_pit",
+        "wall_seed": 32,
+        "initial_erosion_depth_m": 0.14009520411491394,
+        "margin_to_wall_m": 0.2599047958850861
+      },
+      {
+        "split": "val",
+        "scenario": "sc_val_026",
+        "family": "triangle",
+        "wall_seed": 32,
+        "initial_erosion_depth_m": 0.1370183825492859,
+        "margin_to_wall_m": 0.26298161745071413
+      },
+      {
+        "split": "val",
+        "scenario": "sc_val_020",
+        "family": "single",
+        "wall_seed": 32,
+        "initial_erosion_depth_m": 0.13681560754776,
+        "margin_to_wall_m": 0.26318439245224
+      },
       {
         "split": "val",
         "scenario": "sc_val_014",
@@ -113,35 +137,11 @@
       },
       {
         "split": "val",
-        "scenario": "sc_val_011",
-        "family": "triangle",
-        "wall_seed": 32,
-        "initial_erosion_depth_m": 0.1204974353313446,
-        "margin_to_wall_m": 0.2795025646686554
-      },
-      {
-        "split": "val",
-        "scenario": "sc_val_008",
+        "scenario": "sc_val_023",
         "family": "pair",
         "wall_seed": 32,
-        "initial_erosion_depth_m": 0.11484933644533157,
-        "margin_to_wall_m": 0.28515066355466845
-      },
-      {
-        "split": "val",
-        "scenario": "sc_val_013",
-        "family": "deep_pit",
-        "wall_seed": 31,
-        "initial_erosion_depth_m": 0.10045831650495529,
-        "margin_to_wall_m": 0.29954168349504473
-      },
-      {
-        "split": "test",
-        "scenario": "sc_test_026",
-        "family": "deep_pit",
-        "wall_seed": 22,
-        "initial_erosion_depth_m": 0.09724413603544235,
-        "margin_to_wall_m": 0.30275586396455767
+        "initial_erosion_depth_m": 0.1243981271982193,
+        "margin_to_wall_m": 0.2756018728017807
       }
     ]
   },
@@ -156,13 +156,13 @@
       "mean_removed_volume_m3": 0.008365342108029155
     },
     "val": {
-      "episodes": 15,
-      "success_rate": 0.6666666666666666,
-      "through_cut_rate": 0.3333333333333333,
+      "episodes": 30,
+      "success_rate": 0.7,
+      "through_cut_rate": 0.3,
       "initially_achieved_fraction": 0.0,
-      "mean_sprays": 34.06666666666667,
-      "mean_duration_s": 183.8639792246123,
-      "mean_removed_volume_m3": 0.009710849494725032
+      "mean_sprays": 34.13333333333333,
+      "mean_duration_s": 183.7759317130704,
+      "mean_removed_volume_m3": 0.00976917908675974
     },
     "test": {
       "episodes": 30,
@@ -176,5 +176,5 @@
   },
   "initially_achieved_fraction_all": 0.0,
   "initially_achieved_within_limit": true,
-  "wall_time_s": 193.94678742799988
+  "wall_time_s": 221.4022431630001
 }

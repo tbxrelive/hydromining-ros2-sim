@@ -19,9 +19,10 @@ def assess(change, area_weights, required_depth=0.02, required_fraction=0.9,
            confidence_k=1.645, mode='sigma', calibrated=False):
     """用保守/乐观面积比例给出 achieved/not_achieved/insufficient_evidence。
 
-    mode='sigma'（默认）用置信下界 δ−kσ 判达标；mode='fixed' 且去掉 σ
-    （E3.2 消融）：只要 δ ≥ required_depth 即算通过，未知格不算通过，
-    结果只可能是 achieved / not_achieved。
+    mode='sigma'（默认）用置信下界 δ−kσ 判达标；mode='fixed' 为 E3.2 的
+    "去 σ"消融：只要 δ ≥ required_depth 即算通过。两种模式对未知格的口径
+    相同（未知格只计入面积上界、不计入下界），因此该消融相对完整方法只改
+    "阈值比较是否带 σ"一个变量；未知格过多时同样会输出 insufficient_evidence。
     """
     if (not np.isfinite([required_depth, required_fraction, confidence_k]).all() or
             required_depth <= 0 or not 0 < required_fraction <= 1 or confidence_k <= 0):
@@ -38,7 +39,8 @@ def assess(change, area_weights, required_depth=0.02, required_fraction=0.9,
              np.isfinite(change['sigma']) & (change['sigma'] >= 0))
     if mode == 'fixed':
         low = known & (change['delta'] >= required_depth)
-        high = low
+        # 与 sigma 模式同口径：未知格计入面积上界（~known），不计入下界。
+        high = (~known) | (change['delta'] >= required_depth)
     else:
         low = known & (change['delta'] - confidence_k * change['sigma'] >= required_depth)
         high = (~known) | (change['delta'] + confidence_k * change['sigma'] >= required_depth)

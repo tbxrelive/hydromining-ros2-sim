@@ -1,0 +1,17 @@
+{
+  "policy": "rule",
+  "fidelity": "L0",
+  "episodes": 12,
+  "seed": 10000,
+  "success_rate": 1.0,
+  "false_achieved": 0,
+  "truth_unknown": 0,
+  "removed_volume_known_episodes": 12,
+  "mean_sprays": 35.833333333333336,
+  "mean_steps": 35.833333333333336,
+  "mean_spray_duration_s": 189.70128952130713,
+  "mean_removed_volume_m3": 0.008703397227446483,
+  "mean_water_m3": 0.13868177329451226,
+  "mean_energy_j": 4160453.198835368,
+  "mean_wall_time_s": 1.800560079747811
+}
