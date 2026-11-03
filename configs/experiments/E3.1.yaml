@@ -1,0 +1,13 @@
+# E3.1 重建精度：干扰等级 × 测试墙面 × 初始工况（L2 全管线）
+experiment: E3.1
+split: test             # 墙面种子 20–25；无重叠验证 30–32 / 训练 10–19
+levels: [none, low, medium, high]
+noise_gears: [1.0, 2.0]
+stages: [0.0, 0.5, 1.0]   # 真值缺口贪心喷射的 0 / 50% / 100% 断面（只构造状态，不进感知）
+metrics: [rmse_m, p95_m, coverage_raw, valid_fraction]
+truth_alignment: 0.005 m 真值经 block_mean 2x2 降到 0.01 m 感知网格后逐格比较
+min_samples_per_group: 30
+perception:
+  maximum_sigma: 0.04    # 相对默认 0.01 放宽：合成噪声下高度图 σ 中位数约 14 mm
+  # 判决仍为 δ−1.645σ；σ 的尺度由 E3.0 校准
+# 真值三分类与感知判决使用同一 required_depth / required_fraction

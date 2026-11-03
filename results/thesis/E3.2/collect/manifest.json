@@ -1,0 +1,50 @@
+{
+  "experiment": "E3.2",
+  "purpose": "干扰下消融与基线对比",
+  "variants": {
+    "full": {},
+    "no_filter": {
+      "filter_mode": "none"
+    },
+    "camera_only": {
+      "sensors": "camera"
+    },
+    "lidar_only": {
+      "sensors": "lidar"
+    },
+    "no_sigma": {
+      "assessment_mode": "fixed"
+    },
+    "single_frame": {
+      "filter_mode": "single_frame"
+    }
+  },
+  "levels": [
+    "medium",
+    "high"
+  ],
+  "calibration": {
+    "high": {
+      "1.0": 0.3111,
+      "2.0": 0.3643
+    },
+    "low": {
+      "1.0": 0.1072,
+      "2.0": 0.1378
+    },
+    "medium": {
+      "1.0": 0.1325,
+      "2.0": 0.1586
+    },
+    "none": {
+      "1.0": 0.0999,
+      "2.0": 0.1333
+    }
+  },
+  "code_sha256": "5be2adb2115b5672bfbad7162c60de03805c874180f2210676ecff69ec14065e",
+  "sources": [
+    "experiments/common/perception_eval.py",
+    "src/hydromining_sim/scripts/algorithms/perception/pipeline.py",
+    "src/hydromining_sim/scripts/algorithms/perception/assessment.py"
+  ]
+}

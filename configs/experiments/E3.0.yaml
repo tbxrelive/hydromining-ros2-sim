@@ -1,0 +1,16 @@
+# E3.0 σ 校准（⛔ 关卡）：拟合在验证集、验收在测试集（严格分离）
+experiment: E3.0
+fit:
+  split: val            # 墙面种子 30–32（15 工况）
+  levels: [none, low, medium, high]
+  noise_gears: [1.0, 2.0]
+  stages: [0.0, 0.5, 1.0]   # 真值缺口贪心喷射的 0 / 50% / 100% 断面
+target_coverage: 0.95
+coverage_k: 1.96        # 双侧 95% 区间覆盖率；判决仍用单侧 1.645
+accept:
+  split: test           # 墙面种子 20–25，直接复用 E3.1 的断面记录
+  range: [0.90, 0.98]
+calibration_output: results/thesis/E3.0/calibration.json
+# 校准系数冻结后 E3.1/E3.2/E3.3 一律使用 sigma_scale·σ
+perception:
+  maximum_sigma: 0.04    # 与 E3.1 一致；可靠格阈值针对原始保守 σ

@@ -7,7 +7,8 @@ from .change_detection import compare_surfaces, external_change_alarm, volume_su
 from .config import PerceptionConfig
 from .frames import fit_reference_plane
 from .height_map import HeightMap
-from .interference_filter import foreground_mask, temporal_filter
+from .interference_filter import (foreground_mask, single_frame_filter,
+                                  temporal_filter)
 from .wall_frame import WallFrame
 
 
@@ -60,15 +61,22 @@ class PerceptionSession:
         filtering = {'depth': {'input': 0, 'retained': 0, 'foreground': 0},
                      'lidar': {'input': 0, 'retained': 0, 'foreground': 0}}
         for view_index, snapshots in enumerate(groups):
-            for sensor in ('depth', 'lidar'):
+            for sensor in self._sensors():
                 aligned = [aligned_sensor(s, sensor, cfg.noise_scale) for s in snapshots]
                 ranges = []
                 for snapshot, (world, _, _) in zip(snapshots, aligned):
                     ranges.append(np.linalg.norm(world - snapshot[f'tf_{sensor}'][:3], axis=-1))
                 sigmas = np.stack([a[2] for a in aligned])
-                filtered, _ = temporal_filter(
-                    np.stack(ranges), sigmas, min(cfg.temporal_support, len(snapshots)),
-                    cfg.temporal_k, cfg.temporal_noise_floor)
+                stacked = np.stack(ranges)
+                if cfg.filter_mode == 'temporal':
+                    filtered, _ = temporal_filter(
+                        stacked, sigmas, min(cfg.temporal_support, len(snapshots)),
+                        cfg.temporal_k, cfg.temporal_noise_floor)
+                elif cfg.filter_mode == 'single_frame':
+                    filtered, _ = single_frame_filter(
+                        stacked, sigmas, cfg.temporal_k, cfg.temporal_noise_floor)
+                else:  # none：不做瞬态剔除（E3.2 消融）
+                    filtered = stacked
                 for index, (world, directions, sigma) in enumerate(aligned):
                     if cancel is not None and cancel():
                         raise InterruptedError('perception cancelled')
@@ -112,6 +120,14 @@ class PerceptionSession:
         self.current_groups_ = combined
         return self._assess(self.current_groups_, progress, cancel)
 
+    def _sensors(self):
+        """当前配置启用的传感器（E3.2 单传感器消融）。"""
+        if self.config_.sensors == 'camera':
+            return ('depth',)
+        if self.config_.sensors == 'lidar':
+            return ('lidar',)
+        return ('depth', 'lidar')
+
     def _assess(self, groups, progress, cancel):
         """对给定观测组集合建图、对比基线并输出三分类；不读取真值。"""
         cfg = self.config_
@@ -120,9 +136,15 @@ class PerceptionSession:
         after = surface.state(cfg.minimum_observations, cfg.maximum_sigma)
         change = compare_surfaces(before, after, cfg.resolution ** 2,
                                   cfg.registration_sigma, cfg.confidence_k)
+        # E3.0 校准系数只缩放报告/判决用的 σ，不改变地图与融合过程。
+        if cfg.sigma_scale != 1.:
+            change['sigma'] = np.where(np.isfinite(change['sigma']),
+                                       change['sigma']*cfg.sigma_scale, np.nan)
         fractions = circle_fractions(surface.centers_, cfg.resolution, cfg.diameter / 2)
         area = fractions * cfg.resolution ** 2
-        assessment = assess(change, area, cfg.required_depth, cfg.required_fraction, cfg.confidence_k)
+        assessment = assess(change, area, cfg.required_depth, cfg.required_fraction,
+                            cfg.confidence_k, mode=cfg.assessment_mode,
+                            calibrated=cfg.calibrated)
         report = {
             'assessment': assessment,
             'volume': volume_summary(change, area, cfg.coal_density),
@@ -130,7 +152,7 @@ class PerceptionSession:
                 change, fractions, cfg.resolution ** 2, cfg.external_retreat, cfg.confidence_k),
             'filtering': filtering, 'center_world': self.center_.tolist(),
             'normal_world': self.frame_.axes[:, 2].tolist(),
-            'calibrated': False,
+            'calibrated': cfg.calibrated,
         }
         return {'report': report, 'baseline': before, 'current': after,
                 'change': change, 'frame': self.frame_, 'surface': surface}

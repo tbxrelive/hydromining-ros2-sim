@@ -86,13 +86,26 @@ def make_fast_env(directory, seed=0, split='train', noise_scale=0., kernel=None,
                               required_fraction=task['required_fraction'], wall_thickness=task['wall_thickness_m'])
 
 
-def make_reference_env(directory, mesh_index, fidelity, seed=0, noise_scale=0., visibility=np.inf):
-    """L1/L2 使用同一份精细几何与任务参数，但保留各自的传感器管线。"""
+def make_reference_env(directory, mesh_index, fidelity, seed=0, noise_scale=0., visibility=np.inf,
+                       wall_seed=None, scenarios=None, perception_config=None,
+                       local_patch_extent=None):
+    """L1/L2 使用同一份精细几何与任务参数，但保留各自的传感器管线。
+
+    wall_seed 省略时沿用 TEST_SEEDS[mesh_index]（旧基线口径）；阶段 3 传入
+    测试划分的 20–25 号墙面。scenarios/perception_config 用于场景库与消融配置。
+
+    local_patch_extent 只覆盖局部模拟补丁大小（默认沿用任务配置 0.72 m）。
+    阶段 3 取 0.70 m：25 号粗糙墙面在 0.72 m 下体素超过 3M 上限；0.70 m 仍
+    完整覆盖任务圆 ±0.2 m 与 0.5 m 靶距下的射流半宽 0.111 m，核在边界外为零。
+    """
     spec = TaskSpec.from_yaml(TASK)
     task = spec.as_dict()
-    mesh = Path(directory)/f'coal_{TEST_SEEDS[mesh_index]}.obj'
+    if local_patch_extent is not None:
+        task = {**task, 'patch_extent_m': float(local_patch_extent)}
+    wall = TEST_SEEDS[mesh_index] if wall_seed is None else int(wall_seed)
+    mesh = Path(directory)/f'coal_{wall}.obj'
     world = SurrogateWorld(str(mesh), local_task=task, tcp_erosion_offset=.05,
-                           local_output=f'/tmp/hydromining_ref_{os.getpid()}_{mesh_index}',
+                           local_output=f'/tmp/hydromining_ref_{os.getpid()}_{wall}',
                            kernel=spec.erosion_kernel())
     robot = Path('src/hydromining_robot/urdf/panda_with_water_gun.urdf.xacro')
     urdf = subprocess.run(['xacro', str(robot)], capture_output=True, text=True, check=True).stdout
@@ -109,6 +122,8 @@ def make_reference_env(directory, mesh_index, fidelity, seed=0, noise_scale=0., 
             'tf_lidar': np.r_[lidar_pose[:3, 3], Rotation.from_matrix(lidar_pose[:3, :3]).as_quat()],
             'joints': view['joints']}
     return HydrominingSurrogateEnv(world, specs, task, fidelity=fidelity, noise_scale=noise_scale,
-        seed=seed, max_steps=task['max_steps'], scenarios=TEST_SCENARIOS,
+        seed=seed, max_steps=task['max_steps'],
+        scenarios=TEST_SCENARIOS if scenarios is None else scenarios,
         visibility=visibility,
-        cache_dir=str(Path(directory)/'.reference_cache') if fidelity == 'L1' else None)
+        cache_dir=str(Path(directory)/'.reference_cache'/str(wall)) if fidelity == 'L1' else None,
+        perception_config=perception_config)

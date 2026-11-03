@@ -1,6 +1,65 @@
 """统计口径：样本均值/标准差、置信区间、相邻等级可分性与配对检验。"""
 import numpy as np
-from scipy.stats import kendalltau, mannwhitneyu, wilcoxon
+from scipy.stats import kendalltau, mannwhitneyu, norm, wilcoxon
+
+
+def coverage_rate(errors, sigmas, k=1.96):
+    """区间覆盖率：|误差| ≤ k·σ 的格比例（E3.0 的验收量）。
+
+    非有限误差或 σ 不计入；全部无效时返回 None。
+    k=1.96 为双侧 95%，与判决用的单侧 confidence_k=1.645 是两个口径。
+    """
+    error = np.asarray(errors, float).ravel()
+    sigma = np.asarray(sigmas, float).ravel()
+    if error.shape != sigma.shape:
+        raise ValueError('errors and sigmas must have the same shape')
+    if not np.isfinite(k) or k <= 0:
+        raise ValueError('invalid coverage multiplier')
+    keep = np.isfinite(error) & np.isfinite(sigma) & (sigma >= 0)
+    if not keep.any():
+        return None
+    return float(np.mean(np.abs(error[keep]) <= k*sigma[keep]))
+
+
+def rmse(values):
+    """均方根误差；无有限值时返回 None。"""
+    data = np.asarray(values, float).ravel()
+    data = data[np.isfinite(data)]
+    if data.size == 0:
+        return None
+    return float(np.sqrt(np.mean(data**2)))
+
+
+def percentile(values, q=95.):
+    """分位数（默认 P95）；无有限值时返回 None。"""
+    data = np.asarray(values, float).ravel()
+    data = data[np.isfinite(data)]
+    if data.size == 0:
+        return None
+    return float(np.percentile(data, q))
+
+
+def wilson_ci(successes, n, confidence=0.95):
+    """二值比例的 Wilson 置信区间；n 为 0 时返回 None。
+
+    用于误达率这类小样本比例：点估计 0/30 与 1/30 的区间明显不同，
+    不能只报点估计。
+    """
+    if not isinstance(n, (int, np.integer)) or n < 0 or not 0 <= successes <= n:
+        raise ValueError('invalid binomial counts')
+    if n == 0:
+        return None
+    if not 0 < confidence < 1:
+        raise ValueError('invalid confidence level')
+    z = float(norm.ppf(0.5 + confidence/2))
+    p = successes/n
+    denominator = 1. + z**2/n
+    center = (p + z**2/(2*n))/denominator
+    half = z*np.sqrt(p*(1-p)/n + z**2/(4*n**2))/denominator
+    low, high = center-half, center+half
+    # 浮点误差可能给出 5e-17 这类"正零"，统一钳到精确边界。
+    return (0. if abs(low) < 1e-12 else max(0., low),
+            1. if abs(high-1.) < 1e-12 else min(1., high))
 
 
 def summarize(records, metrics):

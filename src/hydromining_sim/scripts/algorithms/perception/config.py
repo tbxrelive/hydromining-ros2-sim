@@ -3,6 +3,10 @@ from dataclasses import dataclass, fields
 
 import numpy as np
 
+# 非数值字段：不参与有限性与正数校验。
+_TEXT_FIELDS = ('sensors', 'filter_mode', 'assessment_mode')
+_FLAG_FIELDS = ('calibrated',)
+
 
 @dataclass(frozen=True)
 class PerceptionConfig:
@@ -31,13 +35,35 @@ class PerceptionConfig:
     external_retreat: float = 0.01
     maximum_frames_per_view: int = 30
     maximum_views: int = 8
+    # ---- 阶段 3 新增：消融开关与 σ 校准（默认值保持改动前行为） ----
+    # 使用哪些传感器：depth 对应 RGB-D 相机；'both' 为默认，与原管线一致。
+    sensors: str = 'both'
+    # 滤波模式：temporal 为默认跨帧时序滤波；single_frame 为逐帧统计滤波基线；
+    # none 为完全不做瞬态剔除（E3.2 消融）。
+    filter_mode: str = 'temporal'
+    # 判决模式：sigma 用置信下界 δ−kσ（默认）；fixed 用固定阈值 δ≥required（E3.2 消融）。
+    assessment_mode: str = 'sigma'
+    # σ 校准系数（E3.0 拟合）：报告与判决使用 sigma_scale·σ。
+    sigma_scale: float = 1.0
+    # 报告字段：σ 是否已经过 E3.0 独立验收。默认 False（改动前行为）。
+    calibrated: bool = False
 
     def __post_init__(self):
-        values = [getattr(self, field.name) for field in fields(self)]
+        if self.sensors not in ('camera', 'lidar', 'both'):
+            raise ValueError('sensors must be camera, lidar or both')
+        if self.filter_mode not in ('temporal', 'single_frame', 'none'):
+            raise ValueError('filter_mode must be temporal, single_frame or none')
+        if self.assessment_mode not in ('sigma', 'fixed'):
+            raise ValueError('assessment_mode must be sigma or fixed')
+        if not isinstance(self.calibrated, bool):
+            raise ValueError('calibrated must be a boolean')
+        numeric = [field for field in fields(self)
+                   if field.name not in _TEXT_FIELDS + _FLAG_FIELDS]
+        values = [getattr(self, field.name) for field in numeric]
         if not np.isfinite(values).all():
             raise ValueError('perception parameters must be finite')
         nonnegative = ('noise_scale', 'registration_sigma')
-        for field in fields(self):
+        for field in numeric:
             value = getattr(self, field.name)
             if value < 0 or (value == 0 and field.name not in nonnegative):
                 raise ValueError(f'{field.name} must be positive')

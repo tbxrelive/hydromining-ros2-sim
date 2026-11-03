@@ -1,0 +1,1058 @@
+{
+  "experiment": "E3.3",
+  "rows_source": "/home/star/SCI/hydromining_ws/results/thesis/E3.1/collect",
+  "calibration": {
+    "high": {
+      "1.0": 0.3111,
+      "2.0": 0.3643
+    },
+    "low": {
+      "1.0": 0.1072,
+      "2.0": 0.1378
+    },
+    "medium": {
+      "1.0": 0.1325,
+      "2.0": 0.1586
+    },
+    "none": {
+      "1.0": 0.0999,
+      "2.0": 0.1333
+    }
+  },
+  "criterion": "误达率 ≤ 5%；高干扰下 insufficient_evidence 为主",
+  "groups": {
+    "high|all": {
+      "rows": 180,
+      "confusion": {
+        "matrix": {
+          "achieved": {
+            "achieved": 0,
+            "not_achieved": 0
+          },
+          "not_achieved": {
+            "achieved": 0,
+            "not_achieved": 103
+          },
+          "insufficient_evidence": {
+            "achieved": 60,
+            "not_achieved": 17
+          }
+        },
+        "unknown_truth": 0
+      },
+      "false_achieve": 0.0,
+      "false_achieve_ci": [
+        0.0,
+        0.031019166418703486
+      ],
+      "false_achieve_hits": 0,
+      "false_achieve_denominator": 120,
+      "miss_rate": 0.0,
+      "miss_rate_ci": [
+        0.0,
+        0.06017185214208986
+      ],
+      "miss_hits": 0,
+      "miss_denominator": 60,
+      "insufficient_fraction": 0.42777777777777776,
+      "insufficient_verdicts": 77,
+      "achieved_verdicts": 0
+    },
+    "low|all": {
+      "rows": 180,
+      "confusion": {
+        "matrix": {
+          "achieved": {
+            "achieved": 30,
+            "not_achieved": 0
+          },
+          "not_achieved": {
+            "achieved": 0,
+            "not_achieved": 120
+          },
+          "insufficient_evidence": {
+            "achieved": 30,
+            "not_achieved": 0
+          }
+        },
+        "unknown_truth": 0
+      },
+      "false_achieve": 0.0,
+      "false_achieve_ci": [
+        0.0,
+        0.031019166418703486
+      ],
+      "false_achieve_hits": 0,
+      "false_achieve_denominator": 120,
+      "miss_rate": 0.0,
+      "miss_rate_ci": [
+        0.0,
+        0.06017185214208986
+      ],
+      "miss_hits": 0,
+      "miss_denominator": 60,
+      "insufficient_fraction": 0.16666666666666666,
+      "insufficient_verdicts": 30,
+      "achieved_verdicts": 30
+    },
+    "medium|all": {
+      "rows": 180,
+      "confusion": {
+        "matrix": {
+          "achieved": {
+            "achieved": 17,
+            "not_achieved": 0
+          },
+          "not_achieved": {
+            "achieved": 0,
+            "not_achieved": 120
+          },
+          "insufficient_evidence": {
+            "achieved": 43,
+            "not_achieved": 0
+          }
+        },
+        "unknown_truth": 0
+      },
+      "false_achieve": 0.0,
+      "false_achieve_ci": [
+        0.0,
+        0.031019166418703486
+      ],
+      "false_achieve_hits": 0,
+      "false_achieve_denominator": 120,
+      "miss_rate": 0.0,
+      "miss_rate_ci": [
+        0.0,
+        0.06017185214208986
+      ],
+      "miss_hits": 0,
+      "miss_denominator": 60,
+      "insufficient_fraction": 0.2388888888888889,
+      "insufficient_verdicts": 43,
+      "achieved_verdicts": 17
+    },
+    "none|all": {
+      "rows": 180,
+      "confusion": {
+        "matrix": {
+          "achieved": {
+            "achieved": 30,
+            "not_achieved": 0
+          },
+          "not_achieved": {
+            "achieved": 0,
+            "not_achieved": 120
+          },
+          "insufficient_evidence": {
+            "achieved": 30,
+            "not_achieved": 0
+          }
+        },
+        "unknown_truth": 0
+      },
+      "false_achieve": 0.0,
+      "false_achieve_ci": [
+        0.0,
+        0.031019166418703486
+      ],
+      "false_achieve_hits": 0,
+      "false_achieve_denominator": 120,
+      "miss_rate": 0.0,
+      "miss_rate_ci": [
+        0.0,
+        0.06017185214208986
+      ],
+      "miss_hits": 0,
+      "miss_denominator": 60,
+      "insufficient_fraction": 0.16666666666666666,
+      "insufficient_verdicts": 30,
+      "achieved_verdicts": 30
+    },
+    "high|1.0": {
+      "rows": 90,
+      "confusion": {
+        "matrix": {
+          "achieved": {
+            "achieved": 0,
+            "not_achieved": 0
+          },
+          "not_achieved": {
+            "achieved": 0,
+            "not_achieved": 60
+          },
+          "insufficient_evidence": {
+            "achieved": 30,
+            "not_achieved": 0
+          }
+        },
+        "unknown_truth": 0
+      },
+      "false_achieve": 0.0,
+      "false_achieve_ci": [
+        0.0,
+        0.06017185214208986
+      ],
+      "false_achieve_hits": 0,
+      "false_achieve_denominator": 60,
+      "miss_rate": 0.0,
+      "miss_rate_ci": [
+        0.0,
+        0.11351339317396876
+      ],
+      "miss_hits": 0,
+      "miss_denominator": 30,
+      "insufficient_fraction": 0.3333333333333333,
+      "insufficient_verdicts": 30,
+      "achieved_verdicts": 0
+    },
+    "high|2.0": {
+      "rows": 90,
+      "confusion": {
+        "matrix": {
+          "achieved": {
+            "achieved": 0,
+            "not_achieved": 0
+          },
+          "not_achieved": {
+            "achieved": 0,
+            "not_achieved": 43
+          },
+          "insufficient_evidence": {
+            "achieved": 30,
+            "not_achieved": 17
+          }
+        },
+        "unknown_truth": 0
+      },
+      "false_achieve": 0.0,
+      "false_achieve_ci": [
+        0.0,
+        0.06017185214208986
+      ],
+      "false_achieve_hits": 0,
+      "false_achieve_denominator": 60,
+      "miss_rate": 0.0,
+      "miss_rate_ci": [
+        0.0,
+        0.11351339317396876
+      ],
+      "miss_hits": 0,
+      "miss_denominator": 30,
+      "insufficient_fraction": 0.5222222222222223,
+      "insufficient_verdicts": 47,
+      "achieved_verdicts": 0
+    },
+    "low|1.0": {
+      "rows": 90,
+      "confusion": {
+        "matrix": {
+          "achieved": {
+            "achieved": 30,
+            "not_achieved": 0
+          },
+          "not_achieved": {
+            "achieved": 0,
+            "not_achieved": 60
+          },
+          "insufficient_evidence": {
+            "achieved": 0,
+            "not_achieved": 0
+          }
+        },
+        "unknown_truth": 0
+      },
+      "false_achieve": 0.0,
+      "false_achieve_ci": [
+        0.0,
+        0.06017185214208986
+      ],
+      "false_achieve_hits": 0,
+      "false_achieve_denominator": 60,
+      "miss_rate": 0.0,
+      "miss_rate_ci": [
+        0.0,
+        0.11351339317396876
+      ],
+      "miss_hits": 0,
+      "miss_denominator": 30,
+      "insufficient_fraction": 0.0,
+      "insufficient_verdicts": 0,
+      "achieved_verdicts": 30
+    },
+    "low|2.0": {
+      "rows": 90,
+      "confusion": {
+        "matrix": {
+          "achieved": {
+            "achieved": 0,
+            "not_achieved": 0
+          },
+          "not_achieved": {
+            "achieved": 0,
+            "not_achieved": 60
+          },
+          "insufficient_evidence": {
+            "achieved": 30,
+            "not_achieved": 0
+          }
+        },
+        "unknown_truth": 0
+      },
+      "false_achieve": 0.0,
+      "false_achieve_ci": [
+        0.0,
+        0.06017185214208986
+      ],
+      "false_achieve_hits": 0,
+      "false_achieve_denominator": 60,
+      "miss_rate": 0.0,
+      "miss_rate_ci": [
+        0.0,
+        0.11351339317396876
+      ],
+      "miss_hits": 0,
+      "miss_denominator": 30,
+      "insufficient_fraction": 0.3333333333333333,
+      "insufficient_verdicts": 30,
+      "achieved_verdicts": 0
+    },
+    "medium|1.0": {
+      "rows": 90,
+      "confusion": {
+        "matrix": {
+          "achieved": {
+            "achieved": 17,
+            "not_achieved": 0
+          },
+          "not_achieved": {
+            "achieved": 0,
+            "not_achieved": 60
+          },
+          "insufficient_evidence": {
+            "achieved": 13,
+            "not_achieved": 0
+          }
+        },
+        "unknown_truth": 0
+      },
+      "false_achieve": 0.0,
+      "false_achieve_ci": [
+        0.0,
+        0.06017185214208986
+      ],
+      "false_achieve_hits": 0,
+      "false_achieve_denominator": 60,
+      "miss_rate": 0.0,
+      "miss_rate_ci": [
+        0.0,
+        0.11351339317396876
+      ],
+      "miss_hits": 0,
+      "miss_denominator": 30,
+      "insufficient_fraction": 0.14444444444444443,
+      "insufficient_verdicts": 13,
+      "achieved_verdicts": 17
+    },
+    "medium|2.0": {
+      "rows": 90,
+      "confusion": {
+        "matrix": {
+          "achieved": {
+            "achieved": 0,
+            "not_achieved": 0
+          },
+          "not_achieved": {
+            "achieved": 0,
+            "not_achieved": 60
+          },
+          "insufficient_evidence": {
+            "achieved": 30,
+            "not_achieved": 0
+          }
+        },
+        "unknown_truth": 0
+      },
+      "false_achieve": 0.0,
+      "false_achieve_ci": [
+        0.0,
+        0.06017185214208986
+      ],
+      "false_achieve_hits": 0,
+      "false_achieve_denominator": 60,
+      "miss_rate": 0.0,
+      "miss_rate_ci": [
+        0.0,
+        0.11351339317396876
+      ],
+      "miss_hits": 0,
+      "miss_denominator": 30,
+      "insufficient_fraction": 0.3333333333333333,
+      "insufficient_verdicts": 30,
+      "achieved_verdicts": 0
+    },
+    "none|1.0": {
+      "rows": 90,
+      "confusion": {
+        "matrix": {
+          "achieved": {
+            "achieved": 30,
+            "not_achieved": 0
+          },
+          "not_achieved": {
+            "achieved": 0,
+            "not_achieved": 60
+          },
+          "insufficient_evidence": {
+            "achieved": 0,
+            "not_achieved": 0
+          }
+        },
+        "unknown_truth": 0
+      },
+      "false_achieve": 0.0,
+      "false_achieve_ci": [
+        0.0,
+        0.06017185214208986
+      ],
+      "false_achieve_hits": 0,
+      "false_achieve_denominator": 60,
+      "miss_rate": 0.0,
+      "miss_rate_ci": [
+        0.0,
+        0.11351339317396876
+      ],
+      "miss_hits": 0,
+      "miss_denominator": 30,
+      "insufficient_fraction": 0.0,
+      "insufficient_verdicts": 0,
+      "achieved_verdicts": 30
+    },
+    "none|2.0": {
+      "rows": 90,
+      "confusion": {
+        "matrix": {
+          "achieved": {
+            "achieved": 0,
+            "not_achieved": 0
+          },
+          "not_achieved": {
+            "achieved": 0,
+            "not_achieved": 60
+          },
+          "insufficient_evidence": {
+            "achieved": 30,
+            "not_achieved": 0
+          }
+        },
+        "unknown_truth": 0
+      },
+      "false_achieve": 0.0,
+      "false_achieve_ci": [
+        0.0,
+        0.06017185214208986
+      ],
+      "false_achieve_hits": 0,
+      "false_achieve_denominator": 60,
+      "miss_rate": 0.0,
+      "miss_rate_ci": [
+        0.0,
+        0.11351339317396876
+      ],
+      "miss_hits": 0,
+      "miss_denominator": 30,
+      "insufficient_fraction": 0.3333333333333333,
+      "insufficient_verdicts": 30,
+      "achieved_verdicts": 0
+    }
+  },
+  "final_stage_groups": {
+    "high|final": {
+      "rows": 60,
+      "confusion": {
+        "matrix": {
+          "achieved": {
+            "achieved": 0,
+            "not_achieved": 0
+          },
+          "not_achieved": {
+            "achieved": 0,
+            "not_achieved": 0
+          },
+          "insufficient_evidence": {
+            "achieved": 60,
+            "not_achieved": 0
+          }
+        },
+        "unknown_truth": 0
+      },
+      "false_achieve": null,
+      "false_achieve_ci": null,
+      "false_achieve_hits": 0,
+      "false_achieve_denominator": 0,
+      "miss_rate": 0.0,
+      "miss_rate_ci": [
+        0.0,
+        0.06017185214208986
+      ],
+      "miss_hits": 0,
+      "miss_denominator": 60,
+      "insufficient_fraction": 1.0,
+      "insufficient_verdicts": 60,
+      "achieved_verdicts": 0
+    },
+    "low|final": {
+      "rows": 60,
+      "confusion": {
+        "matrix": {
+          "achieved": {
+            "achieved": 30,
+            "not_achieved": 0
+          },
+          "not_achieved": {
+            "achieved": 0,
+            "not_achieved": 0
+          },
+          "insufficient_evidence": {
+            "achieved": 30,
+            "not_achieved": 0
+          }
+        },
+        "unknown_truth": 0
+      },
+      "false_achieve": null,
+      "false_achieve_ci": null,
+      "false_achieve_hits": 0,
+      "false_achieve_denominator": 0,
+      "miss_rate": 0.0,
+      "miss_rate_ci": [
+        0.0,
+        0.06017185214208986
+      ],
+      "miss_hits": 0,
+      "miss_denominator": 60,
+      "insufficient_fraction": 0.5,
+      "insufficient_verdicts": 30,
+      "achieved_verdicts": 30
+    },
+    "medium|final": {
+      "rows": 60,
+      "confusion": {
+        "matrix": {
+          "achieved": {
+            "achieved": 17,
+            "not_achieved": 0
+          },
+          "not_achieved": {
+            "achieved": 0,
+            "not_achieved": 0
+          },
+          "insufficient_evidence": {
+            "achieved": 43,
+            "not_achieved": 0
+          }
+        },
+        "unknown_truth": 0
+      },
+      "false_achieve": null,
+      "false_achieve_ci": null,
+      "false_achieve_hits": 0,
+      "false_achieve_denominator": 0,
+      "miss_rate": 0.0,
+      "miss_rate_ci": [
+        0.0,
+        0.06017185214208986
+      ],
+      "miss_hits": 0,
+      "miss_denominator": 60,
+      "insufficient_fraction": 0.7166666666666667,
+      "insufficient_verdicts": 43,
+      "achieved_verdicts": 17
+    },
+    "none|final": {
+      "rows": 60,
+      "confusion": {
+        "matrix": {
+          "achieved": {
+            "achieved": 30,
+            "not_achieved": 0
+          },
+          "not_achieved": {
+            "achieved": 0,
+            "not_achieved": 0
+          },
+          "insufficient_evidence": {
+            "achieved": 30,
+            "not_achieved": 0
+          }
+        },
+        "unknown_truth": 0
+      },
+      "false_achieve": null,
+      "false_achieve_ci": null,
+      "false_achieve_hits": 0,
+      "false_achieve_denominator": 0,
+      "miss_rate": 0.0,
+      "miss_rate_ci": [
+        0.0,
+        0.06017185214208986
+      ],
+      "miss_hits": 0,
+      "miss_denominator": 60,
+      "insufficient_fraction": 0.5,
+      "insufficient_verdicts": 30,
+      "achieved_verdicts": 30
+    }
+  },
+  "ablation_groups": {
+    "high|camera_only": {
+      "rows": 90,
+      "confusion": {
+        "matrix": {
+          "achieved": {
+            "achieved": 0,
+            "not_achieved": 0
+          },
+          "not_achieved": {
+            "achieved": 0,
+            "not_achieved": 60
+          },
+          "insufficient_evidence": {
+            "achieved": 30,
+            "not_achieved": 0
+          }
+        },
+        "unknown_truth": 0
+      },
+      "false_achieve": 0.0,
+      "false_achieve_ci": [
+        0.0,
+        0.06017185214208986
+      ],
+      "false_achieve_hits": 0,
+      "false_achieve_denominator": 60,
+      "miss_rate": 0.0,
+      "miss_rate_ci": [
+        0.0,
+        0.11351339317396876
+      ],
+      "miss_hits": 0,
+      "miss_denominator": 30,
+      "insufficient_fraction": 0.3333333333333333,
+      "insufficient_verdicts": 30,
+      "achieved_verdicts": 0
+    },
+    "high|full": {
+      "rows": 90,
+      "confusion": {
+        "matrix": {
+          "achieved": {
+            "achieved": 0,
+            "not_achieved": 0
+          },
+          "not_achieved": {
+            "achieved": 0,
+            "not_achieved": 60
+          },
+          "insufficient_evidence": {
+            "achieved": 30,
+            "not_achieved": 0
+          }
+        },
+        "unknown_truth": 0
+      },
+      "false_achieve": 0.0,
+      "false_achieve_ci": [
+        0.0,
+        0.06017185214208986
+      ],
+      "false_achieve_hits": 0,
+      "false_achieve_denominator": 60,
+      "miss_rate": 0.0,
+      "miss_rate_ci": [
+        0.0,
+        0.11351339317396876
+      ],
+      "miss_hits": 0,
+      "miss_denominator": 30,
+      "insufficient_fraction": 0.3333333333333333,
+      "insufficient_verdicts": 30,
+      "achieved_verdicts": 0
+    },
+    "high|lidar_only": {
+      "rows": 90,
+      "confusion": {
+        "matrix": {
+          "achieved": {
+            "achieved": 0,
+            "not_achieved": 0
+          },
+          "not_achieved": {
+            "achieved": 0,
+            "not_achieved": 0
+          },
+          "insufficient_evidence": {
+            "achieved": 30,
+            "not_achieved": 60
+          }
+        },
+        "unknown_truth": 0
+      },
+      "false_achieve": 0.0,
+      "false_achieve_ci": [
+        0.0,
+        0.06017185214208986
+      ],
+      "false_achieve_hits": 0,
+      "false_achieve_denominator": 60,
+      "miss_rate": 0.0,
+      "miss_rate_ci": [
+        0.0,
+        0.11351339317396876
+      ],
+      "miss_hits": 0,
+      "miss_denominator": 30,
+      "insufficient_fraction": 1.0,
+      "insufficient_verdicts": 90,
+      "achieved_verdicts": 0
+    },
+    "high|no_filter": {
+      "rows": 90,
+      "confusion": {
+        "matrix": {
+          "achieved": {
+            "achieved": 0,
+            "not_achieved": 0
+          },
+          "not_achieved": {
+            "achieved": 0,
+            "not_achieved": 54
+          },
+          "insufficient_evidence": {
+            "achieved": 30,
+            "not_achieved": 6
+          }
+        },
+        "unknown_truth": 0
+      },
+      "false_achieve": 0.0,
+      "false_achieve_ci": [
+        0.0,
+        0.06017185214208986
+      ],
+      "false_achieve_hits": 0,
+      "false_achieve_denominator": 60,
+      "miss_rate": 0.0,
+      "miss_rate_ci": [
+        0.0,
+        0.11351339317396876
+      ],
+      "miss_hits": 0,
+      "miss_denominator": 30,
+      "insufficient_fraction": 0.4,
+      "insufficient_verdicts": 36,
+      "achieved_verdicts": 0
+    },
+    "high|no_sigma": {
+      "rows": 90,
+      "confusion": {
+        "matrix": {
+          "achieved": {
+            "achieved": 0,
+            "not_achieved": 0
+          },
+          "not_achieved": {
+            "achieved": 30,
+            "not_achieved": 60
+          },
+          "insufficient_evidence": {
+            "achieved": 0,
+            "not_achieved": 0
+          }
+        },
+        "unknown_truth": 0
+      },
+      "false_achieve": 0.0,
+      "false_achieve_ci": [
+        0.0,
+        0.06017185214208986
+      ],
+      "false_achieve_hits": 0,
+      "false_achieve_denominator": 60,
+      "miss_rate": 1.0,
+      "miss_rate_ci": [
+        0.8864866068260312,
+        1.0
+      ],
+      "miss_hits": 30,
+      "miss_denominator": 30,
+      "insufficient_fraction": 0.0,
+      "insufficient_verdicts": 0,
+      "achieved_verdicts": 0
+    },
+    "high|single_frame": {
+      "rows": 90,
+      "confusion": {
+        "matrix": {
+          "achieved": {
+            "achieved": 0,
+            "not_achieved": 0
+          },
+          "not_achieved": {
+            "achieved": 0,
+            "not_achieved": 60
+          },
+          "insufficient_evidence": {
+            "achieved": 30,
+            "not_achieved": 0
+          }
+        },
+        "unknown_truth": 0
+      },
+      "false_achieve": 0.0,
+      "false_achieve_ci": [
+        0.0,
+        0.06017185214208986
+      ],
+      "false_achieve_hits": 0,
+      "false_achieve_denominator": 60,
+      "miss_rate": 0.0,
+      "miss_rate_ci": [
+        0.0,
+        0.11351339317396876
+      ],
+      "miss_hits": 0,
+      "miss_denominator": 30,
+      "insufficient_fraction": 0.3333333333333333,
+      "insufficient_verdicts": 30,
+      "achieved_verdicts": 0
+    },
+    "medium|camera_only": {
+      "rows": 90,
+      "confusion": {
+        "matrix": {
+          "achieved": {
+            "achieved": 30,
+            "not_achieved": 0
+          },
+          "not_achieved": {
+            "achieved": 0,
+            "not_achieved": 60
+          },
+          "insufficient_evidence": {
+            "achieved": 0,
+            "not_achieved": 0
+          }
+        },
+        "unknown_truth": 0
+      },
+      "false_achieve": 0.0,
+      "false_achieve_ci": [
+        0.0,
+        0.06017185214208986
+      ],
+      "false_achieve_hits": 0,
+      "false_achieve_denominator": 60,
+      "miss_rate": 0.0,
+      "miss_rate_ci": [
+        0.0,
+        0.11351339317396876
+      ],
+      "miss_hits": 0,
+      "miss_denominator": 30,
+      "insufficient_fraction": 0.0,
+      "insufficient_verdicts": 0,
+      "achieved_verdicts": 30
+    },
+    "medium|full": {
+      "rows": 90,
+      "confusion": {
+        "matrix": {
+          "achieved": {
+            "achieved": 17,
+            "not_achieved": 0
+          },
+          "not_achieved": {
+            "achieved": 0,
+            "not_achieved": 60
+          },
+          "insufficient_evidence": {
+            "achieved": 13,
+            "not_achieved": 0
+          }
+        },
+        "unknown_truth": 0
+      },
+      "false_achieve": 0.0,
+      "false_achieve_ci": [
+        0.0,
+        0.06017185214208986
+      ],
+      "false_achieve_hits": 0,
+      "false_achieve_denominator": 60,
+      "miss_rate": 0.0,
+      "miss_rate_ci": [
+        0.0,
+        0.11351339317396876
+      ],
+      "miss_hits": 0,
+      "miss_denominator": 30,
+      "insufficient_fraction": 0.14444444444444443,
+      "insufficient_verdicts": 13,
+      "achieved_verdicts": 17
+    },
+    "medium|lidar_only": {
+      "rows": 90,
+      "confusion": {
+        "matrix": {
+          "achieved": {
+            "achieved": 0,
+            "not_achieved": 0
+          },
+          "not_achieved": {
+            "achieved": 0,
+            "not_achieved": 25
+          },
+          "insufficient_evidence": {
+            "achieved": 30,
+            "not_achieved": 35
+          }
+        },
+        "unknown_truth": 0
+      },
+      "false_achieve": 0.0,
+      "false_achieve_ci": [
+        0.0,
+        0.06017185214208986
+      ],
+      "false_achieve_hits": 0,
+      "false_achieve_denominator": 60,
+      "miss_rate": 0.0,
+      "miss_rate_ci": [
+        0.0,
+        0.11351339317396876
+      ],
+      "miss_hits": 0,
+      "miss_denominator": 30,
+      "insufficient_fraction": 0.7222222222222222,
+      "insufficient_verdicts": 65,
+      "achieved_verdicts": 0
+    },
+    "medium|no_filter": {
+      "rows": 90,
+      "confusion": {
+        "matrix": {
+          "achieved": {
+            "achieved": 14,
+            "not_achieved": 0
+          },
+          "not_achieved": {
+            "achieved": 0,
+            "not_achieved": 60
+          },
+          "insufficient_evidence": {
+            "achieved": 16,
+            "not_achieved": 0
+          }
+        },
+        "unknown_truth": 0
+      },
+      "false_achieve": 0.0,
+      "false_achieve_ci": [
+        0.0,
+        0.06017185214208986
+      ],
+      "false_achieve_hits": 0,
+      "false_achieve_denominator": 60,
+      "miss_rate": 0.0,
+      "miss_rate_ci": [
+        0.0,
+        0.11351339317396876
+      ],
+      "miss_hits": 0,
+      "miss_denominator": 30,
+      "insufficient_fraction": 0.17777777777777778,
+      "insufficient_verdicts": 16,
+      "achieved_verdicts": 14
+    },
+    "medium|no_sigma": {
+      "rows": 90,
+      "confusion": {
+        "matrix": {
+          "achieved": {
+            "achieved": 30,
+            "not_achieved": 0
+          },
+          "not_achieved": {
+            "achieved": 0,
+            "not_achieved": 60
+          },
+          "insufficient_evidence": {
+            "achieved": 0,
+            "not_achieved": 0
+          }
+        },
+        "unknown_truth": 0
+      },
+      "false_achieve": 0.0,
+      "false_achieve_ci": [
+        0.0,
+        0.06017185214208986
+      ],
+      "false_achieve_hits": 0,
+      "false_achieve_denominator": 60,
+      "miss_rate": 0.0,
+      "miss_rate_ci": [
+        0.0,
+        0.11351339317396876
+      ],
+      "miss_hits": 0,
+      "miss_denominator": 30,
+      "insufficient_fraction": 0.0,
+      "insufficient_verdicts": 0,
+      "achieved_verdicts": 30
+    },
+    "medium|single_frame": {
+      "rows": 90,
+      "confusion": {
+        "matrix": {
+          "achieved": {
+            "achieved": 30,
+            "not_achieved": 0
+          },
+          "not_achieved": {
+            "achieved": 0,
+            "not_achieved": 60
+          },
+          "insufficient_evidence": {
+            "achieved": 0,
+            "not_achieved": 0
+          }
+        },
+        "unknown_truth": 0
+      },
+      "false_achieve": 0.0,
+      "false_achieve_ci": [
+        0.0,
+        0.06017185214208986
+      ],
+      "false_achieve_hits": 0,
+      "false_achieve_denominator": 60,
+      "miss_rate": 0.0,
+      "miss_rate_ci": [
+        0.0,
+        0.11351339317396876
+      ],
+      "miss_hits": 0,
+      "miss_denominator": 30,
+      "insufficient_fraction": 0.0,
+      "insufficient_verdicts": 0,
+      "achieved_verdicts": 30
+    }
+  },
+  "judgement": {
+    "criterion_false_achieve_le_5pct": true,
+    "criterion_high_insufficient_dominant": true,
+    "recompute_consistency": true
+  }
+}

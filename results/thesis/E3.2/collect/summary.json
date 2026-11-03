@@ -1,0 +1,538 @@
+{
+  "experiment": "E3.2",
+  "levels": [
+    "medium",
+    "high"
+  ],
+  "noise_gears": [
+    1.0
+  ],
+  "variants": [
+    "full",
+    "no_filter",
+    "camera_only",
+    "lidar_only",
+    "no_sigma",
+    "single_frame"
+  ],
+  "records": 1080,
+  "calibration": {
+    "medium": {
+      "1.0": 0.1325,
+      "2.0": 0.1586
+    },
+    "high": {
+      "1.0": 0.3111,
+      "2.0": 0.3643
+    }
+  },
+  "groups": {
+    "high|camera_only": {
+      "rmse_m_mean": 0.00747521159613995,
+      "p95_m_mean": 0.014291454979942901,
+      "coverage_raw_mean": 0.9177414261259843,
+      "valid_fraction_mean": 0.73054676511955,
+      "false_achieve": 0.0,
+      "false_achieve_ci": [
+        0.0,
+        0.06017185214208986
+      ],
+      "false_achieve_hits": 0,
+      "false_achieve_denominator": 60,
+      "false_achieve_final": null,
+      "false_achieve_final_ci": null,
+      "miss_rate": 0.0,
+      "miss_rate_ci": [
+        0.0,
+        0.11351339317396876
+      ],
+      "miss_hits": 0,
+      "miss_denominator": 30,
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 60,
+        "insufficient_evidence": 30
+      }
+    },
+    "high|full": {
+      "rmse_m_mean": 0.007330877043284255,
+      "p95_m_mean": 0.014291191079343355,
+      "coverage_raw_mean": 0.9269939957984301,
+      "valid_fraction_mean": 0.7054940225035162,
+      "false_achieve": 0.0,
+      "false_achieve_ci": [
+        0.0,
+        0.06017185214208986
+      ],
+      "false_achieve_hits": 0,
+      "false_achieve_denominator": 60,
+      "false_achieve_final": null,
+      "false_achieve_final_ci": null,
+      "miss_rate": 0.0,
+      "miss_rate_ci": [
+        0.0,
+        0.11351339317396876
+      ],
+      "miss_hits": 0,
+      "miss_denominator": 30,
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 60,
+        "insufficient_evidence": 30
+      }
+    },
+    "high|lidar_only": {
+      "rmse_m_mean": 0.04383934011884089,
+      "p95_m_mean": 0.04481118442409853,
+      "coverage_raw_mean": 0.3888888888888889,
+      "valid_fraction_mean": 0.000290084388185654,
+      "false_achieve": 0.0,
+      "false_achieve_ci": [
+        0.0,
+        0.06017185214208986
+      ],
+      "false_achieve_hits": 0,
+      "false_achieve_denominator": 60,
+      "false_achieve_final": null,
+      "false_achieve_final_ci": null,
+      "miss_rate": 0.0,
+      "miss_rate_ci": [
+        0.0,
+        0.11351339317396876
+      ],
+      "miss_hits": 0,
+      "miss_denominator": 30,
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 90
+      }
+    },
+    "high|no_filter": {
+      "rmse_m_mean": 0.00548642535145666,
+      "p95_m_mean": 0.010606050871105655,
+      "coverage_raw_mean": 0.9885658044662905,
+      "valid_fraction_mean": 0.6218706047819972,
+      "false_achieve": 0.0,
+      "false_achieve_ci": [
+        0.0,
+        0.06017185214208986
+      ],
+      "false_achieve_hits": 0,
+      "false_achieve_denominator": 60,
+      "false_achieve_final": null,
+      "false_achieve_final_ci": null,
+      "miss_rate": 0.0,
+      "miss_rate_ci": [
+        0.0,
+        0.11351339317396876
+      ],
+      "miss_hits": 0,
+      "miss_denominator": 30,
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 54,
+        "insufficient_evidence": 36
+      }
+    },
+    "high|no_sigma": {
+      "rmse_m_mean": 0.007330877043284255,
+      "p95_m_mean": 0.014291191079343355,
+      "coverage_raw_mean": 0.9269939957984301,
+      "valid_fraction_mean": 0.7054940225035162,
+      "false_achieve": 0.0,
+      "false_achieve_ci": [
+        0.0,
+        0.06017185214208986
+      ],
+      "false_achieve_hits": 0,
+      "false_achieve_denominator": 60,
+      "false_achieve_final": null,
+      "false_achieve_final_ci": null,
+      "miss_rate": 1.0,
+      "miss_rate_ci": [
+        0.8864866068260312,
+        1.0
+      ],
+      "miss_hits": 30,
+      "miss_denominator": 30,
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 90,
+        "insufficient_evidence": 0
+      }
+    },
+    "high|single_frame": {
+      "rmse_m_mean": 0.010475581963810491,
+      "p95_m_mean": 0.019879846942559298,
+      "coverage_raw_mean": 0.8009946393046551,
+      "valid_fraction_mean": 0.7658579465541492,
+      "false_achieve": 0.0,
+      "false_achieve_ci": [
+        0.0,
+        0.06017185214208986
+      ],
+      "false_achieve_hits": 0,
+      "false_achieve_denominator": 60,
+      "false_achieve_final": null,
+      "false_achieve_final_ci": null,
+      "miss_rate": 0.0,
+      "miss_rate_ci": [
+        0.0,
+        0.11351339317396876
+      ],
+      "miss_hits": 0,
+      "miss_denominator": 30,
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 60,
+        "insufficient_evidence": 30
+      }
+    },
+    "medium|camera_only": {
+      "rmse_m_mean": 0.0027297015884357023,
+      "p95_m_mean": 0.0053602761949231425,
+      "coverage_raw_mean": 0.9110303272417356,
+      "valid_fraction_mean": 0.9762130801687762,
+      "false_achieve": 0.0,
+      "false_achieve_ci": [
+        0.0,
+        0.06017185214208986
+      ],
+      "false_achieve_hits": 0,
+      "false_achieve_denominator": 60,
+      "false_achieve_final": null,
+      "false_achieve_final_ci": null,
+      "miss_rate": 0.0,
+      "miss_rate_ci": [
+        0.0,
+        0.11351339317396876
+      ],
+      "miss_hits": 0,
+      "miss_denominator": 30,
+      "verdict_counts": {
+        "achieved": 30,
+        "not_achieved": 60,
+        "insufficient_evidence": 0
+      }
+    },
+    "medium|full": {
+      "rmse_m_mean": 0.0027312988675972922,
+      "p95_m_mean": 0.005352990314907704,
+      "coverage_raw_mean": 0.9517165589351796,
+      "valid_fraction_mean": 0.951933895921238,
+      "false_achieve": 0.0,
+      "false_achieve_ci": [
+        0.0,
+        0.06017185214208986
+      ],
+      "false_achieve_hits": 0,
+      "false_achieve_denominator": 60,
+      "false_achieve_final": null,
+      "false_achieve_final_ci": null,
+      "miss_rate": 0.0,
+      "miss_rate_ci": [
+        0.0,
+        0.11351339317396876
+      ],
+      "miss_hits": 0,
+      "miss_denominator": 30,
+      "verdict_counts": {
+        "achieved": 17,
+        "not_achieved": 60,
+        "insufficient_evidence": 13
+      }
+    },
+    "medium|lidar_only": {
+      "rmse_m_mean": 0.03783632746588351,
+      "p95_m_mean": 0.05747164925943454,
+      "coverage_raw_mean": 0.21757806773408425,
+      "valid_fraction_mean": 0.08448488045007033,
+      "false_achieve": 0.0,
+      "false_achieve_ci": [
+        0.0,
+        0.06017185214208986
+      ],
+      "false_achieve_hits": 0,
+      "false_achieve_denominator": 60,
+      "false_achieve_final": null,
+      "false_achieve_final_ci": null,
+      "miss_rate": 0.0,
+      "miss_rate_ci": [
+        0.0,
+        0.11351339317396876
+      ],
+      "miss_hits": 0,
+      "miss_denominator": 30,
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 25,
+        "insufficient_evidence": 65
+      }
+    },
+    "medium|no_filter": {
+      "rmse_m_mean": 0.0026325826385594996,
+      "p95_m_mean": 0.005167234449699107,
+      "coverage_raw_mean": 0.961832391992,
+      "valid_fraction_mean": 0.9207454289732769,
+      "false_achieve": 0.0,
+      "false_achieve_ci": [
+        0.0,
+        0.06017185214208986
+      ],
+      "false_achieve_hits": 0,
+      "false_achieve_denominator": 60,
+      "false_achieve_final": null,
+      "false_achieve_final_ci": null,
+      "miss_rate": 0.0,
+      "miss_rate_ci": [
+        0.0,
+        0.11351339317396876
+      ],
+      "miss_hits": 0,
+      "miss_denominator": 30,
+      "verdict_counts": {
+        "achieved": 14,
+        "not_achieved": 60,
+        "insufficient_evidence": 16
+      }
+    },
+    "medium|no_sigma": {
+      "rmse_m_mean": 0.0027312988675972922,
+      "p95_m_mean": 0.005352990314907704,
+      "coverage_raw_mean": 0.9517165589351796,
+      "valid_fraction_mean": 0.951933895921238,
+      "false_achieve": 0.0,
+      "false_achieve_ci": [
+        0.0,
+        0.06017185214208986
+      ],
+      "false_achieve_hits": 0,
+      "false_achieve_denominator": 60,
+      "false_achieve_final": null,
+      "false_achieve_final_ci": null,
+      "miss_rate": 0.0,
+      "miss_rate_ci": [
+        0.0,
+        0.11351339317396876
+      ],
+      "miss_hits": 0,
+      "miss_denominator": 30,
+      "verdict_counts": {
+        "achieved": 30,
+        "not_achieved": 60,
+        "insufficient_evidence": 0
+      }
+    },
+    "medium|single_frame": {
+      "rmse_m_mean": 0.002621862365831842,
+      "p95_m_mean": 0.005140225810108757,
+      "coverage_raw_mean": 0.9580445249167989,
+      "valid_fraction_mean": 0.983860759493671,
+      "false_achieve": 0.0,
+      "false_achieve_ci": [
+        0.0,
+        0.06017185214208986
+      ],
+      "false_achieve_hits": 0,
+      "false_achieve_denominator": 60,
+      "false_achieve_final": null,
+      "false_achieve_final_ci": null,
+      "miss_rate": 0.0,
+      "miss_rate_ci": [
+        0.0,
+        0.11351339317396876
+      ],
+      "miss_hits": 0,
+      "miss_denominator": 30,
+      "verdict_counts": {
+        "achieved": 30,
+        "not_achieved": 60,
+        "insufficient_evidence": 0
+      }
+    }
+  },
+  "comparisons_vs_full": {
+    "medium|no_filter": {
+      "mcnemar_false_achieve": {
+        "b": 0,
+        "c": 0,
+        "p_value": 1.0,
+        "n_discordant": 0
+      },
+      "wilcoxon_p95_full_lower": {
+        "statistic": 5.0,
+        "p_value": 1.862645149230957e-08,
+        "n": 30
+      },
+      "n_pairs": 30
+    },
+    "medium|camera_only": {
+      "mcnemar_false_achieve": {
+        "b": 0,
+        "c": 0,
+        "p_value": 1.0,
+        "n_discordant": 0
+      },
+      "wilcoxon_p95_full_lower": {
+        "statistic": 113.0,
+        "p_value": 0.01283373311161995,
+        "n": 30
+      },
+      "n_pairs": 30
+    },
+    "medium|lidar_only": {
+      "mcnemar_false_achieve": {
+        "b": 0,
+        "c": 0,
+        "p_value": 1.0,
+        "n_discordant": 0
+      },
+      "wilcoxon_p95_full_lower": {
+        "statistic": 0.0,
+        "p_value": 1.862645149230957e-09,
+        "n": 30
+      },
+      "n_pairs": 30
+    },
+    "medium|no_sigma": {
+      "mcnemar_false_achieve": {
+        "b": 0,
+        "c": 0,
+        "p_value": 1.0,
+        "n_discordant": 0
+      },
+      "wilcoxon_p95_full_lower": null,
+      "n_pairs": 30
+    },
+    "medium|single_frame": {
+      "mcnemar_false_achieve": {
+        "b": 0,
+        "c": 0,
+        "p_value": 1.0,
+        "n_discordant": 0
+      },
+      "wilcoxon_p95_full_lower": {
+        "statistic": 3.0,
+        "p_value": 9.313225746154785e-09,
+        "n": 30
+      },
+      "n_pairs": 30
+    },
+    "high|no_filter": {
+      "mcnemar_false_achieve": {
+        "b": 0,
+        "c": 0,
+        "p_value": 1.0,
+        "n_discordant": 0
+      },
+      "wilcoxon_p95_full_lower": {
+        "statistic": 0.0,
+        "p_value": 1.862645149230957e-09,
+        "n": 30
+      },
+      "n_pairs": 30
+    },
+    "high|camera_only": {
+      "mcnemar_false_achieve": {
+        "b": 0,
+        "c": 0,
+        "p_value": 1.0,
+        "n_discordant": 0
+      },
+      "wilcoxon_p95_full_lower": {
+        "statistic": 181.0,
+        "p_value": 0.2988441474735737,
+        "n": 30
+      },
+      "n_pairs": 30
+    },
+    "high|lidar_only": {
+      "mcnemar_false_achieve": {
+        "b": 0,
+        "c": 0,
+        "p_value": 1.0,
+        "n_discordant": 0
+      },
+      "wilcoxon_p95_full_lower": {
+        "statistic": 0.0,
+        "p_value": 0.015625,
+        "n": 7
+      },
+      "n_pairs": 7
+    },
+    "high|no_sigma": {
+      "mcnemar_false_achieve": {
+        "b": 0,
+        "c": 0,
+        "p_value": 1.0,
+        "n_discordant": 0
+      },
+      "wilcoxon_p95_full_lower": null,
+      "n_pairs": 30
+    },
+    "high|single_frame": {
+      "mcnemar_false_achieve": {
+        "b": 0,
+        "c": 0,
+        "p_value": 1.0,
+        "n_discordant": 0
+      },
+      "wilcoxon_p95_full_lower": {
+        "statistic": 0.0,
+        "p_value": 1.862645149230957e-09,
+        "n": 30
+      },
+      "n_pairs": 30
+    }
+  },
+  "judgement": {
+    "false_achieve_le_5pct": {
+      "medium": true,
+      "high": true
+    },
+    "variant_significance": {
+      "medium|no_filter": {
+        "p_value": 1.0,
+        "significant": false
+      },
+      "medium|camera_only": {
+        "p_value": 1.0,
+        "significant": false
+      },
+      "medium|lidar_only": {
+        "p_value": 1.0,
+        "significant": false
+      },
+      "medium|no_sigma": {
+        "p_value": 1.0,
+        "significant": false
+      },
+      "medium|single_frame": {
+        "p_value": 1.0,
+        "significant": false
+      },
+      "high|no_filter": {
+        "p_value": 1.0,
+        "significant": false
+      },
+      "high|camera_only": {
+        "p_value": 1.0,
+        "significant": false
+      },
+      "high|lidar_only": {
+        "p_value": 1.0,
+        "significant": false
+      },
+      "high|no_sigma": {
+        "p_value": 1.0,
+        "significant": false
+      },
+      "high|single_frame": {
+        "p_value": 1.0,
+        "significant": false
+      }
+    }
+  },
+  "wall_time_s": 7363.321861167002
+}

@@ -1,0 +1,9 @@
+# E3.3 三分类判决可靠性：混淆矩阵、误达率与漏判率
+experiment: E3.3
+rows: results/thesis/E3.1/collect        # 不重跑；复用 E3.1 的断面与逐格数组
+calibration: results/thesis/E3.0/calibration.json
+ablation: results/thesis/E3.2/collect    # 可选：消融记录对照
+criteria:
+  false_achieve_le: 0.05                 # 所有干扰等级
+  high_insufficient_dominant: true       # 高干扰下 insufficient_evidence 为主
+consistency: σ 不缩放时复算判决必须等于 E3.1 记录（脚本内断言）

@@ -1,0 +1,206 @@
+{
+  "high|all": {
+    "matrix": {
+      "achieved": {
+        "achieved": 0,
+        "not_achieved": 0
+      },
+      "not_achieved": {
+        "achieved": 0,
+        "not_achieved": 103
+      },
+      "insufficient_evidence": {
+        "achieved": 60,
+        "not_achieved": 17
+      }
+    },
+    "unknown_truth": 0
+  },
+  "low|all": {
+    "matrix": {
+      "achieved": {
+        "achieved": 30,
+        "not_achieved": 0
+      },
+      "not_achieved": {
+        "achieved": 0,
+        "not_achieved": 120
+      },
+      "insufficient_evidence": {
+        "achieved": 30,
+        "not_achieved": 0
+      }
+    },
+    "unknown_truth": 0
+  },
+  "medium|all": {
+    "matrix": {
+      "achieved": {
+        "achieved": 17,
+        "not_achieved": 0
+      },
+      "not_achieved": {
+        "achieved": 0,
+        "not_achieved": 120
+      },
+      "insufficient_evidence": {
+        "achieved": 43,
+        "not_achieved": 0
+      }
+    },
+    "unknown_truth": 0
+  },
+  "none|all": {
+    "matrix": {
+      "achieved": {
+        "achieved": 30,
+        "not_achieved": 0
+      },
+      "not_achieved": {
+        "achieved": 0,
+        "not_achieved": 120
+      },
+      "insufficient_evidence": {
+        "achieved": 30,
+        "not_achieved": 0
+      }
+    },
+    "unknown_truth": 0
+  },
+  "high|1.0": {
+    "matrix": {
+      "achieved": {
+        "achieved": 0,
+        "not_achieved": 0
+      },
+      "not_achieved": {
+        "achieved": 0,
+        "not_achieved": 60
+      },
+      "insufficient_evidence": {
+        "achieved": 30,
+        "not_achieved": 0
+      }
+    },
+    "unknown_truth": 0
+  },
+  "high|2.0": {
+    "matrix": {
+      "achieved": {
+        "achieved": 0,
+        "not_achieved": 0
+      },
+      "not_achieved": {
+        "achieved": 0,
+        "not_achieved": 43
+      },
+      "insufficient_evidence": {
+        "achieved": 30,
+        "not_achieved": 17
+      }
+    },
+    "unknown_truth": 0
+  },
+  "low|1.0": {
+    "matrix": {
+      "achieved": {
+        "achieved": 30,
+        "not_achieved": 0
+      },
+      "not_achieved": {
+        "achieved": 0,
+        "not_achieved": 60
+      },
+      "insufficient_evidence": {
+        "achieved": 0,
+        "not_achieved": 0
+      }
+    },
+    "unknown_truth": 0
+  },
+  "low|2.0": {
+    "matrix": {
+      "achieved": {
+        "achieved": 0,
+        "not_achieved": 0
+      },
+      "not_achieved": {
+        "achieved": 0,
+        "not_achieved": 60
+      },
+      "insufficient_evidence": {
+        "achieved": 30,
+        "not_achieved": 0
+      }
+    },
+    "unknown_truth": 0
+  },
+  "medium|1.0": {
+    "matrix": {
+      "achieved": {
+        "achieved": 17,
+        "not_achieved": 0
+      },
+      "not_achieved": {
+        "achieved": 0,
+        "not_achieved": 60
+      },
+      "insufficient_evidence": {
+        "achieved": 13,
+        "not_achieved": 0
+      }
+    },
+    "unknown_truth": 0
+  },
+  "medium|2.0": {
+    "matrix": {
+      "achieved": {
+        "achieved": 0,
+        "not_achieved": 0
+      },
+      "not_achieved": {
+        "achieved": 0,
+        "not_achieved": 60
+      },
+      "insufficient_evidence": {
+        "achieved": 30,
+        "not_achieved": 0
+      }
+    },
+    "unknown_truth": 0
+  },
+  "none|1.0": {
+    "matrix": {
+      "achieved": {
+        "achieved": 30,
+        "not_achieved": 0
+      },
+      "not_achieved": {
+        "achieved": 0,
+        "not_achieved": 60
+      },
+      "insufficient_evidence": {
+        "achieved": 0,
+        "not_achieved": 0
+      }
+    },
+    "unknown_truth": 0
+  },
+  "none|2.0": {
+    "matrix": {
+      "achieved": {
+        "achieved": 0,
+        "not_achieved": 0
+      },
+      "not_achieved": {
+        "achieved": 0,
+        "not_achieved": 60
+      },
+      "insufficient_evidence": {
+        "achieved": 30,
+        "not_achieved": 0
+      }
+    },
+    "unknown_truth": 0
+  }
+}

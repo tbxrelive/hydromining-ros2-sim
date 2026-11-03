@@ -1,0 +1,123 @@
+{
+  "experiment": "E3.0",
+  "phase": "accept",
+  "test_dir": "/home/star/SCI/hydromining_ws/results/thesis/E3.1/collect",
+  "criterion": "覆盖率 ∈ [0.9, 0.98]（k=1.96）",
+  "groups": {
+    "high|1.0": {
+      "sigma_scale": 0.3111,
+      "coverage_at_scale": 0.9281,
+      "coverage_raw": 0.9995,
+      "cells": 80257,
+      "pass": true
+    },
+    "high|2.0": {
+      "sigma_scale": 0.3643,
+      "coverage_at_scale": 0.9231,
+      "coverage_raw": 0.9987,
+      "cells": 55041,
+      "pass": true
+    },
+    "low|1.0": {
+      "sigma_scale": 0.1072,
+      "coverage_at_scale": 0.937,
+      "coverage_raw": 1.0,
+      "cells": 111743,
+      "pass": true
+    },
+    "low|2.0": {
+      "sigma_scale": 0.1378,
+      "coverage_at_scale": 0.9402,
+      "coverage_raw": 1.0,
+      "cells": 82222,
+      "pass": true
+    },
+    "medium|1.0": {
+      "sigma_scale": 0.1325,
+      "coverage_at_scale": 0.939,
+      "coverage_raw": 1.0,
+      "cells": 108292,
+      "pass": true
+    },
+    "medium|2.0": {
+      "sigma_scale": 0.1586,
+      "coverage_at_scale": 0.9375,
+      "coverage_raw": 1.0,
+      "cells": 75771,
+      "pass": true
+    },
+    "none|1.0": {
+      "sigma_scale": 0.0999,
+      "coverage_at_scale": 0.9384,
+      "coverage_raw": 1.0,
+      "cells": 112091,
+      "pass": true
+    },
+    "none|2.0": {
+      "sigma_scale": 0.1333,
+      "coverage_at_scale": 0.9395,
+      "coverage_raw": 1.0,
+      "cells": 84461,
+      "pass": true
+    }
+  },
+  "pass": true,
+  "fit_groups": {
+    "high|1.0": {
+      "sigma_scale": 0.3111,
+      "coverage_before": 0.9997,
+      "coverage_after": 0.95,
+      "status": "ok",
+      "cells": 43434
+    },
+    "high|2.0": {
+      "sigma_scale": 0.3643,
+      "coverage_before": 0.9993,
+      "coverage_after": 0.95,
+      "status": "ok",
+      "cells": 32737
+    },
+    "low|1.0": {
+      "sigma_scale": 0.1072,
+      "coverage_before": 1.0,
+      "coverage_after": 0.95,
+      "status": "ok",
+      "cells": 55927
+    },
+    "low|2.0": {
+      "sigma_scale": 0.1378,
+      "coverage_before": 1.0,
+      "coverage_after": 0.95,
+      "status": "ok",
+      "cells": 40018
+    },
+    "medium|1.0": {
+      "sigma_scale": 0.1325,
+      "coverage_before": 1.0,
+      "coverage_after": 0.95,
+      "status": "ok",
+      "cells": 54608
+    },
+    "medium|2.0": {
+      "sigma_scale": 0.1586,
+      "coverage_before": 1.0,
+      "coverage_after": 0.95,
+      "status": "ok",
+      "cells": 38356
+    },
+    "none|1.0": {
+      "sigma_scale": 0.0999,
+      "coverage_before": 1.0,
+      "coverage_after": 0.95,
+      "status": "ok",
+      "cells": 56110
+    },
+    "none|2.0": {
+      "sigma_scale": 0.1333,
+      "coverage_before": 1.0,
+      "coverage_after": 0.95,
+      "status": "ok",
+      "cells": 40838
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "experiment": "E3.1",
+  "purpose": "干扰下的重建精度（L2 全管线）",
+  "levels": {
+    "none": {
+      "name": "none",
+      "visibility_m": Infinity,
+      "noise_scale": 1.0
+    },
+    "low": {
+      "name": "low",
+      "visibility_m": 120.0,
+      "noise_scale": 1.0
+    },
+    "medium": {
+      "name": "medium",
+      "visibility_m": 30.0,
+      "noise_scale": 1.0
+    },
+    "high": {
+      "name": "high",
+      "visibility_m": 8.0,
+      "noise_scale": 1.0
+    }
+  },
+  "noise_gears": [
+    1.0,
+    2.0
+  ],
+  "stages": [
+    0.0,
+    0.5,
+    1.0
+  ],
+  "assets": "results/thesis/E2.5/assets",
+  "local_patch_extent_m": 0.7,
+  "truth_alignment": "0.005 m 真值经 block_mean 2x2 降到 0.01 m 感知网格",
+  "code_sha256": "e9b9e8d138f365d74a924cdd487658dc97af5e443fff20e92cd79aaf02551125",
+  "sources": [
+    "experiments/common/perception_eval.py",
+    "src/hydromining_sim/scripts/algorithms/perception/pipeline.py",
+    "src/hydromining_sim/scripts/algorithms/perception/config.py"
+  ]
+}

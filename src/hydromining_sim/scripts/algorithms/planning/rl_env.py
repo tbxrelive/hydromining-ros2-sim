@@ -47,7 +47,7 @@ class HydrominingSurrogateEnv(gym.Env if gym else object):
                  max_steps=12, grid=25, cost_observe=2., cost_spray_per_s=0.3,
                  terminal_reward=10., external_penalty=5., seed=None,
                  cache_dir=None, scenario_names=None, scenarios=None,
-                 visibility=np.inf):
+                 visibility=np.inf, perception_config=None):
         if gym is None:
             raise ImportError('gymnasium is required')
         assert fidelity in ('L1', 'L2')
@@ -83,9 +83,13 @@ class HydrominingSurrogateEnv(gym.Env if gym else object):
         self.action_space = spaces.Box(low=-1., high=1., shape=(3,), dtype=np.float32)
         self.center_ = np.array(task_config['region_center_world'])
         self.normal_ = np.array(task_config['wall_normal_world'])
-        self.perception_ = PerceptionConfig(
-            diameter=task_config['diameter'], required_depth=task_config['required_depth'],
-            required_fraction=task_config['required_fraction'])
+        # 基准三项任务参数始终生效；perception_config 只覆盖其余感知/消融/校准字段。
+        perception = {'diameter': task_config['diameter'],
+                      'required_depth': task_config['required_depth'],
+                      'required_fraction': task_config['required_fraction']}
+        if perception_config:
+            perception.update(perception_config)
+        self.perception_ = PerceptionConfig.from_dict(perception)
         # L1 工况缓存：确定性蚀除 + 固定参考系 -> 预喷结果可整局复用，
         # 省去每回合重复求解（reset 从 ~10-30s 降到 <1s）。
         self._episode_cache = {}
@@ -228,11 +232,15 @@ class HydrominingSurrogateEnv(gym.Env if gym else object):
         change = compare_surfaces(self.l1_baseline_state_, after,
                                   cfg.resolution ** 2, cfg.registration_sigma,
                                   cfg.confidence_k)
+        if cfg.sigma_scale != 1.:
+            change['sigma'] = np.where(np.isfinite(change['sigma']),
+                                       change['sigma']*cfg.sigma_scale, np.nan)
         fractions = circle_fractions(surface.centers_, cfg.resolution,
                                      cfg.diameter / 2)
         area = fractions * cfg.resolution ** 2
         assessment = assess(change, area, cfg.required_depth,
-                            cfg.required_fraction, cfg.confidence_k)
+                            cfg.required_fraction, cfg.confidence_k,
+                            mode=cfg.assessment_mode, calibrated=cfg.calibrated)
         report = {
             'assessment': assessment,
             'volume': volume_summary(change, area, cfg.coal_density),
@@ -242,7 +250,7 @@ class HydrominingSurrogateEnv(gym.Env if gym else object):
             'filtering': {'mode': 'L1'},
             'center_world': self.center_.tolist(),
             'normal_world': self.frame_.axes[:, 2].tolist(),
-            'calibrated': False,
+            'calibrated': cfg.calibrated,
         }
         return {'report': report, 'baseline': self.l1_baseline_state_,
                 'current': after, 'change': change, 'frame': self.frame_,

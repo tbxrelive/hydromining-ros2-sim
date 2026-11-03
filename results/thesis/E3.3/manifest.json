@@ -1,0 +1,9 @@
+{
+  "experiment": "E3.3",
+  "rows_source": "/home/star/SCI/hydromining_ws/results/thesis/E3.1/collect",
+  "code_sha256": "fa8c259d0683f49f5d6dc6147618834e6ba097c41ea0081c4c034f3dc75ebff1",
+  "sources": [
+    "experiments/ch3_perception/e3_3_verdict_reliability.py",
+    "src/hydromining_sim/scripts/algorithms/perception/assessment.py"
+  ]
+}

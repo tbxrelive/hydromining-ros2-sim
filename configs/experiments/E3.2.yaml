@@ -1,0 +1,16 @@
+# E3.2 消融与基线对比：干扰下的重建误差与误达率
+experiment: E3.2
+split: test
+levels: [medium, high]
+noise_gears: [1.0]
+variants:
+  full: {}                                    # 双传感器 + 时序滤波 + σ 置信判决
+  no_filter: {filter_mode: none}              # 去时序滤波
+  camera_only: {sensors: camera}              # 只用 RGB-D 相机
+  lidar_only: {sensors: lidar}                # 只用 LiDAR
+  no_sigma: {assessment_mode: fixed}          # 去 σ（固定阈值判决）
+  single_frame: {filter_mode: single_frame}   # 单帧统计滤波基线
+calibration: results/thesis/E3.0/calibration.json
+criteria:
+  false_achieve: ≤5%（断面级，真值 not_achieved 为分母），另报终局断面与 Wilson 区间
+  comparison: 同一工况终局断面的误达指示做 McNemar 精确检验；P95 误差做配对 Wilcoxon

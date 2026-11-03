@@ -1,8 +1,31 @@
 """仅验收时使用的网格真值度量，禁止从感知运行链路导入。"""
+import warnings
+
 import numpy as np
 import open3d as o3d
 import trimesh
 from scipy.spatial.transform import Rotation
+
+
+def block_mean(field, factor=2):
+    """块均值重采样：把细真值网格（如 0.005 m）降到感知网格（0.01 m）。
+
+    感知网格格心与细网格的 factor×factor 块中心对齐（0.5 m 范围下
+    0.005→0.01 即 2×2 块），因此直接用块均值即得到同格心的真值高度。
+    全 NaN 的块保持 NaN，表示该格没有真值覆盖。
+    """
+    values = np.asarray(field, float)
+    if factor < 1 or values.ndim != 2:
+        raise ValueError('invalid block factor or field dimensions')
+    if values.shape[0] % factor or values.shape[1] % factor:
+        raise ValueError('field shape is not divisible by block factor')
+    if factor == 1:
+        return values.copy()
+    rows, cols = values.shape[0]//factor, values.shape[1]//factor
+    blocks = values.reshape(rows, factor, cols, factor).transpose(0, 2, 1, 3)
+    with warnings.catch_warnings():
+        warnings.simplefilter('ignore', category=RuntimeWarning)
+        return np.nanmean(blocks.reshape(rows, cols, factor*factor), axis=-1)
 
 
 def mesh_heights(mesh_path, mesh_pose, frame, extent, resolution, ray_start=0.6,
