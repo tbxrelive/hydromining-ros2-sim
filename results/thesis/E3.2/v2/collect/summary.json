@@ -1,0 +1,814 @@
+{
+  "experiment": "E3.2-v2",
+  "split": "test",
+  "variants": {
+    "full": {},
+    "camera_only": {
+      "sensors": "camera"
+    },
+    "lidar_only": {
+      "sensors": "lidar"
+    },
+    "no_filter": {
+      "filter_mode": "none"
+    },
+    "single_frame": {
+      "filter_mode": "single_frame"
+    },
+    "no_sigma": {
+      "assessment_mode": "fixed"
+    }
+  },
+  "conditions": [
+    [
+      "medium",
+      "normal",
+      "static"
+    ],
+    [
+      "medium",
+      "normal",
+      "spray"
+    ],
+    [
+      "medium",
+      "dim",
+      "static"
+    ],
+    [
+      "medium",
+      "dim",
+      "spray"
+    ],
+    [
+      "high",
+      "normal",
+      "static"
+    ],
+    [
+      "high",
+      "dim",
+      "static"
+    ]
+  ],
+  "records": 6480,
+  "groups": {
+    "high|dim|static|camera_only": {
+      "rows": 180,
+      "false_achieve": {
+        "rate": 0.0,
+        "hits": 0,
+        "n": 180,
+        "n_clusters": 30,
+        "cluster_hits": 0,
+        "cluster_wilson_ci": [
+          0.0,
+          0.11351339317396876
+        ],
+        "cluster_bootstrap_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "confirmation_rate": 0.0,
+      "valid_fraction_mean": 0.15049226441631505,
+      "rmse_m_mean": 0.026206100055699046
+    },
+    "high|dim|static|full": {
+      "rows": 180,
+      "false_achieve": {
+        "rate": 0.0,
+        "hits": 0,
+        "n": 180,
+        "n_clusters": 30,
+        "cluster_hits": 0,
+        "cluster_wilson_ci": [
+          0.0,
+          0.11351339317396876
+        ],
+        "cluster_bootstrap_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "confirmation_rate": 0.0,
+      "valid_fraction_mean": 0.13964926160337557,
+      "rmse_m_mean": 0.026156964951160433
+    },
+    "high|dim|static|lidar_only": {
+      "rows": 180,
+      "false_achieve": {
+        "rate": 0.0,
+        "hits": 0,
+        "n": 180,
+        "n_clusters": 30,
+        "cluster_hits": 0,
+        "cluster_wilson_ci": [
+          0.0,
+          0.11351339317396876
+        ],
+        "cluster_bootstrap_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "confirmation_rate": 0.0,
+      "valid_fraction_mean": 0.0002461322081575246,
+      "rmse_m_mean": 0.04850625540035115
+    },
+    "high|dim|static|no_filter": {
+      "rows": 180,
+      "false_achieve": {
+        "rate": 0.0,
+        "hits": 0,
+        "n": 180,
+        "n_clusters": 30,
+        "cluster_hits": 0,
+        "cluster_wilson_ci": [
+          0.0,
+          0.11351339317396876
+        ],
+        "cluster_bootstrap_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "confirmation_rate": 0.0,
+      "valid_fraction_mean": 0.05049665963431787,
+      "rmse_m_mean": 0.021677705686152238
+    },
+    "high|dim|static|no_sigma": {
+      "rows": 180,
+      "false_achieve": {
+        "rate": 0.0,
+        "hits": 0,
+        "n": 180,
+        "n_clusters": 30,
+        "cluster_hits": 0,
+        "cluster_wilson_ci": [
+          0.0,
+          0.11351339317396876
+        ],
+        "cluster_bootstrap_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "confirmation_rate": 0.0,
+      "valid_fraction_mean": 0.13964926160337557,
+      "rmse_m_mean": 0.026156964951160433
+    },
+    "high|dim|static|single_frame": {
+      "rows": 180,
+      "false_achieve": {
+        "rate": 0.0,
+        "hits": 0,
+        "n": 180,
+        "n_clusters": 30,
+        "cluster_hits": 0,
+        "cluster_wilson_ci": [
+          0.0,
+          0.11351339317396876
+        ],
+        "cluster_bootstrap_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "confirmation_rate": 0.0,
+      "valid_fraction_mean": 0.7195235583684951,
+      "rmse_m_mean": 0.03305597281416457
+    },
+    "high|normal|static|camera_only": {
+      "rows": 180,
+      "false_achieve": {
+        "rate": 0.0,
+        "hits": 0,
+        "n": 180,
+        "n_clusters": 30,
+        "cluster_hits": 0,
+        "cluster_wilson_ci": [
+          0.0,
+          0.11351339317396876
+        ],
+        "cluster_bootstrap_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "confirmation_rate": 0.0,
+      "valid_fraction_mean": 0.7233254219409283,
+      "rmse_m_mean": 0.012927435898635728
+    },
+    "high|normal|static|full": {
+      "rows": 180,
+      "false_achieve": {
+        "rate": 0.0,
+        "hits": 0,
+        "n": 180,
+        "n_clusters": 30,
+        "cluster_hits": 0,
+        "cluster_wilson_ci": [
+          0.0,
+          0.11351339317396876
+        ],
+        "cluster_bootstrap_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "confirmation_rate": 0.0,
+      "valid_fraction_mean": 0.6984572784810127,
+      "rmse_m_mean": 0.012927529016193557
+    },
+    "high|normal|static|lidar_only": {
+      "rows": 180,
+      "false_achieve": {
+        "rate": 0.0,
+        "hits": 0,
+        "n": 180,
+        "n_clusters": 30,
+        "cluster_hits": 0,
+        "cluster_wilson_ci": [
+          0.0,
+          0.11351339317396876
+        ],
+        "cluster_bootstrap_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "confirmation_rate": 0.0,
+      "valid_fraction_mean": 0.00031645569620253165,
+      "rmse_m_mean": 0.04457096097005961
+    },
+    "high|normal|static|no_filter": {
+      "rows": 180,
+      "false_achieve": {
+        "rate": 0.0,
+        "hits": 0,
+        "n": 180,
+        "n_clusters": 30,
+        "cluster_hits": 0,
+        "cluster_wilson_ci": [
+          0.0,
+          0.11351339317396876
+        ],
+        "cluster_bootstrap_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "confirmation_rate": 0.0,
+      "valid_fraction_mean": 0.6159722222222223,
+      "rmse_m_mean": 0.011245859245908995
+    },
+    "high|normal|static|no_sigma": {
+      "rows": 180,
+      "false_achieve": {
+        "rate": 0.0,
+        "hits": 0,
+        "n": 180,
+        "n_clusters": 30,
+        "cluster_hits": 0,
+        "cluster_wilson_ci": [
+          0.0,
+          0.11351339317396876
+        ],
+        "cluster_bootstrap_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "confirmation_rate": 0.0,
+      "valid_fraction_mean": 0.6984572784810127,
+      "rmse_m_mean": 0.012927529016193557
+    },
+    "high|normal|static|single_frame": {
+      "rows": 180,
+      "false_achieve": {
+        "rate": 0.0,
+        "hits": 0,
+        "n": 180,
+        "n_clusters": 30,
+        "cluster_hits": 0,
+        "cluster_wilson_ci": [
+          0.0,
+          0.11351339317396876
+        ],
+        "cluster_bootstrap_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "confirmation_rate": 0.0,
+      "valid_fraction_mean": 0.6999164908579465,
+      "rmse_m_mean": 0.01573872902712555
+    },
+    "medium|dim|spray|camera_only": {
+      "rows": 180,
+      "false_achieve": {
+        "rate": 0.0,
+        "hits": 0,
+        "n": 180,
+        "n_clusters": 30,
+        "cluster_hits": 0,
+        "cluster_wilson_ci": [
+          0.0,
+          0.11351339317396876
+        ],
+        "cluster_bootstrap_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "confirmation_rate": 0.0,
+      "valid_fraction_mean": 0.33906030239099855,
+      "rmse_m_mean": 0.015794994538280514
+    },
+    "medium|dim|spray|full": {
+      "rows": 180,
+      "false_achieve": {
+        "rate": 0.0,
+        "hits": 0,
+        "n": 180,
+        "n_clusters": 30,
+        "cluster_hits": 0,
+        "cluster_wilson_ci": [
+          0.0,
+          0.11351339317396876
+        ],
+        "cluster_bootstrap_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "confirmation_rate": 0.0,
+      "valid_fraction_mean": 0.2890603023909986,
+      "rmse_m_mean": 0.015646968775943168
+    },
+    "medium|dim|spray|lidar_only": {
+      "rows": 180,
+      "false_achieve": {
+        "rate": 0.0,
+        "hits": 0,
+        "n": 180,
+        "n_clusters": 30,
+        "cluster_hits": 0,
+        "cluster_wilson_ci": [
+          0.0,
+          0.11351339317396876
+        ],
+        "cluster_bootstrap_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "confirmation_rate": 0.0,
+      "valid_fraction_mean": 0.0597485935302391,
+      "rmse_m_mean": 0.047402905756518815
+    },
+    "medium|dim|spray|no_filter": {
+      "rows": 180,
+      "false_achieve": {
+        "rate": 0.0,
+        "hits": 0,
+        "n": 180,
+        "n_clusters": 30,
+        "cluster_hits": 0,
+        "cluster_wilson_ci": [
+          0.0,
+          0.11351339317396876
+        ],
+        "cluster_bootstrap_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "confirmation_rate": 0.0,
+      "valid_fraction_mean": 0.2376362517580872,
+      "rmse_m_mean": 0.015254893379671121
+    },
+    "medium|dim|spray|no_sigma": {
+      "rows": 180,
+      "false_achieve": {
+        "rate": 0.0,
+        "hits": 0,
+        "n": 180,
+        "n_clusters": 30,
+        "cluster_hits": 0,
+        "cluster_wilson_ci": [
+          0.0,
+          0.11351339317396876
+        ],
+        "cluster_bootstrap_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "confirmation_rate": 0.0,
+      "valid_fraction_mean": 0.2890603023909986,
+      "rmse_m_mean": 0.015646968775943168
+    },
+    "medium|dim|spray|single_frame": {
+      "rows": 180,
+      "false_achieve": {
+        "rate": 0.0,
+        "hits": 0,
+        "n": 180,
+        "n_clusters": 30,
+        "cluster_hits": 0,
+        "cluster_wilson_ci": [
+          0.0,
+          0.11351339317396876
+        ],
+        "cluster_bootstrap_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "confirmation_rate": 0.0,
+      "valid_fraction_mean": 0.920653129395218,
+      "rmse_m_mean": 0.018888981644470674
+    },
+    "medium|dim|static|camera_only": {
+      "rows": 180,
+      "false_achieve": {
+        "rate": 0.0,
+        "hits": 0,
+        "n": 180,
+        "n_clusters": 30,
+        "cluster_hits": 0,
+        "cluster_wilson_ci": [
+          0.0,
+          0.11351339317396876
+        ],
+        "cluster_bootstrap_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "confirmation_rate": 0.0,
+      "valid_fraction_mean": 0.3814082278481013,
+      "rmse_m_mean": 0.014840177536575938
+    },
+    "medium|dim|static|full": {
+      "rows": 180,
+      "false_achieve": {
+        "rate": 0.0,
+        "hits": 0,
+        "n": 180,
+        "n_clusters": 30,
+        "cluster_hits": 0,
+        "cluster_wilson_ci": [
+          0.0,
+          0.11351339317396876
+        ],
+        "cluster_bootstrap_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "confirmation_rate": 0.0,
+      "valid_fraction_mean": 0.3245209212376933,
+      "rmse_m_mean": 0.014747201426820842
+    },
+    "medium|dim|static|lidar_only": {
+      "rows": 180,
+      "false_achieve": {
+        "rate": 0.0,
+        "hits": 0,
+        "n": 180,
+        "n_clusters": 30,
+        "cluster_hits": 0,
+        "cluster_wilson_ci": [
+          0.0,
+          0.11351339317396876
+        ],
+        "cluster_bootstrap_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "confirmation_rate": 0.0,
+      "valid_fraction_mean": 0.07485935302390999,
+      "rmse_m_mean": 0.04709226295578446
+    },
+    "medium|dim|static|no_filter": {
+      "rows": 180,
+      "false_achieve": {
+        "rate": 0.0,
+        "hits": 0,
+        "n": 180,
+        "n_clusters": 30,
+        "cluster_hits": 0,
+        "cluster_wilson_ci": [
+          0.0,
+          0.11351339317396876
+        ],
+        "cluster_bootstrap_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "confirmation_rate": 0.0,
+      "valid_fraction_mean": 0.27386163853727147,
+      "rmse_m_mean": 0.014564899026944215
+    },
+    "medium|dim|static|no_sigma": {
+      "rows": 180,
+      "false_achieve": {
+        "rate": 0.0,
+        "hits": 0,
+        "n": 180,
+        "n_clusters": 30,
+        "cluster_hits": 0,
+        "cluster_wilson_ci": [
+          0.0,
+          0.11351339317396876
+        ],
+        "cluster_bootstrap_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "confirmation_rate": 0.0,
+      "valid_fraction_mean": 0.3245209212376933,
+      "rmse_m_mean": 0.014747201426820842
+    },
+    "medium|dim|static|single_frame": {
+      "rows": 180,
+      "false_achieve": {
+        "rate": 0.0,
+        "hits": 0,
+        "n": 180,
+        "n_clusters": 30,
+        "cluster_hits": 0,
+        "cluster_wilson_ci": [
+          0.0,
+          0.11351339317396876
+        ],
+        "cluster_bootstrap_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "confirmation_rate": 0.0,
+      "valid_fraction_mean": 0.9398382559774965,
+      "rmse_m_mean": 0.014899463700228542
+    },
+    "medium|normal|spray|camera_only": {
+      "rows": 180,
+      "false_achieve": {
+        "rate": 0.0,
+        "hits": 0,
+        "n": 180,
+        "n_clusters": 30,
+        "cluster_hits": 0,
+        "cluster_wilson_ci": [
+          0.0,
+          0.11351339317396876
+        ],
+        "cluster_bootstrap_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "confirmation_rate": 0.0,
+      "valid_fraction_mean": 0.9737209915611814,
+      "rmse_m_mean": 0.010640885134722044
+    },
+    "medium|normal|spray|full": {
+      "rows": 180,
+      "false_achieve": {
+        "rate": 0.0,
+        "hits": 0,
+        "n": 180,
+        "n_clusters": 30,
+        "cluster_hits": 0,
+        "cluster_wilson_ci": [
+          0.0,
+          0.11351339317396876
+        ],
+        "cluster_bootstrap_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "confirmation_rate": 0.0,
+      "valid_fraction_mean": 0.9464003164556961,
+      "rmse_m_mean": 0.01061259896890862
+    },
+    "medium|normal|spray|lidar_only": {
+      "rows": 180,
+      "false_achieve": {
+        "rate": 0.0,
+        "hits": 0,
+        "n": 180,
+        "n_clusters": 30,
+        "cluster_hits": 0,
+        "cluster_wilson_ci": [
+          0.0,
+          0.11351339317396876
+        ],
+        "cluster_bootstrap_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "confirmation_rate": 0.0,
+      "valid_fraction_mean": 0.05853111814345991,
+      "rmse_m_mean": 0.04735103963669959
+    },
+    "medium|normal|spray|no_filter": {
+      "rows": 180,
+      "false_achieve": {
+        "rate": 0.0,
+        "hits": 0,
+        "n": 180,
+        "n_clusters": 30,
+        "cluster_hits": 0,
+        "cluster_wilson_ci": [
+          0.0,
+          0.11351339317396876
+        ],
+        "cluster_bootstrap_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "confirmation_rate": 0.0,
+      "valid_fraction_mean": 0.9104254571026723,
+      "rmse_m_mean": 0.010431914077152767
+    },
+    "medium|normal|spray|no_sigma": {
+      "rows": 180,
+      "false_achieve": {
+        "rate": 0.0,
+        "hits": 0,
+        "n": 180,
+        "n_clusters": 30,
+        "cluster_hits": 0,
+        "cluster_wilson_ci": [
+          0.0,
+          0.11351339317396876
+        ],
+        "cluster_bootstrap_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "confirmation_rate": 0.14444444444444443,
+      "valid_fraction_mean": 0.9464003164556961,
+      "rmse_m_mean": 0.01061259896890862
+    },
+    "medium|normal|spray|single_frame": {
+      "rows": 180,
+      "false_achieve": {
+        "rate": 0.0,
+        "hits": 0,
+        "n": 180,
+        "n_clusters": 30,
+        "cluster_hits": 0,
+        "cluster_wilson_ci": [
+          0.0,
+          0.11351339317396876
+        ],
+        "cluster_bootstrap_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "confirmation_rate": 0.0,
+      "valid_fraction_mean": 0.9806874120956397,
+      "rmse_m_mean": 0.010614727605963138
+    },
+    "medium|normal|static|camera_only": {
+      "rows": 180,
+      "false_achieve": {
+        "rate": 0.0,
+        "hits": 0,
+        "n": 180,
+        "n_clusters": 30,
+        "cluster_hits": 0,
+        "cluster_wilson_ci": [
+          0.0,
+          0.11351339317396876
+        ],
+        "cluster_bootstrap_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "confirmation_rate": 0.0,
+      "valid_fraction_mean": 0.975329641350211,
+      "rmse_m_mean": 0.010485623205430481
+    },
+    "medium|normal|static|full": {
+      "rows": 180,
+      "false_achieve": {
+        "rate": 0.0,
+        "hits": 0,
+        "n": 180,
+        "n_clusters": 30,
+        "cluster_hits": 0,
+        "cluster_wilson_ci": [
+          0.0,
+          0.11351339317396876
+        ],
+        "cluster_bootstrap_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "confirmation_rate": 0.0,
+      "valid_fraction_mean": 0.9489143811533053,
+      "rmse_m_mean": 0.010458032766572646
+    },
+    "medium|normal|static|lidar_only": {
+      "rows": 180,
+      "false_achieve": {
+        "rate": 0.0,
+        "hits": 0,
+        "n": 180,
+        "n_clusters": 30,
+        "cluster_hits": 0,
+        "cluster_wilson_ci": [
+          0.0,
+          0.11351339317396876
+        ],
+        "cluster_bootstrap_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "confirmation_rate": 0.0,
+      "valid_fraction_mean": 0.07341332630098453,
+      "rmse_m_mean": 0.04695693851041105
+    },
+    "medium|normal|static|no_filter": {
+      "rows": 180,
+      "false_achieve": {
+        "rate": 0.0,
+        "hits": 0,
+        "n": 180,
+        "n_clusters": 30,
+        "cluster_hits": 0,
+        "cluster_wilson_ci": [
+          0.0,
+          0.11351339317396876
+        ],
+        "cluster_bootstrap_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "confirmation_rate": 0.0,
+      "valid_fraction_mean": 0.9141438115330519,
+      "rmse_m_mean": 0.010314524358016127
+    },
+    "medium|normal|static|no_sigma": {
+      "rows": 180,
+      "false_achieve": {
+        "rate": 0.0,
+        "hits": 0,
+        "n": 180,
+        "n_clusters": 30,
+        "cluster_hits": 0,
+        "cluster_wilson_ci": [
+          0.0,
+          0.11351339317396876
+        ],
+        "cluster_bootstrap_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "confirmation_rate": 0.16666666666666666,
+      "valid_fraction_mean": 0.9489143811533053,
+      "rmse_m_mean": 0.010458032766572646
+    },
+    "medium|normal|static|single_frame": {
+      "rows": 180,
+      "false_achieve": {
+        "rate": 0.0,
+        "hits": 0,
+        "n": 180,
+        "n_clusters": 30,
+        "cluster_hits": 0,
+        "cluster_wilson_ci": [
+          0.0,
+          0.11351339317396876
+        ],
+        "cluster_bootstrap_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "confirmation_rate": 0.0,
+      "valid_fraction_mean": 0.9821993670886076,
+      "rmse_m_mean": 0.010401830671010717
+    }
+  },
+  "wall_time_s": 6855.234153004014
+}
