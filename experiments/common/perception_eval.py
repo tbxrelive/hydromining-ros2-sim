@@ -952,7 +952,8 @@ def run_sections_condition(env, scenario, sections, meta, cells_dir=None,
         reset_scenario(env, meta['seed'], scenario.name)
     records = []
     stage_of = {'s0': 0., 's50': .5, 's100': 1.}
-    tag = f"{meta['variant']}_{meta['level']}_{meta['noise_gear']:g}_{scenario.name}"
+    tag = (f"{meta['variant']}_{meta['level']}_{meta['lighting']}_"
+           f"{meta['noise_gear']:g}_{meta['fog_phase']}_{scenario.name}")
     for order, (label, phi, sprays) in enumerate(sections):
         if label != 's0':
             env.world_.restore(phi)
@@ -1007,7 +1008,8 @@ def run_variants_condition(env, scenario, sections, variants, meta, cells_dir=No
                  'stage': stage_of.get(label),
                  'sprays_applied': 0. if sprays is None else sprays},
                 cells_dir,
-                f"{variant}_{meta['level']}_{meta['noise_gear']:g}_"
+                f"{variant}_{meta['level']}_{meta['lighting']}_"
+                f"{meta['noise_gear']:g}_{meta['fog_phase']}_"
                 f"{scenario.name}_{label}"))
     return records
 
@@ -1105,7 +1107,7 @@ def _matrix_scenario(name):
 
 def run_sections_matrix(assets, split, levels, lighting, gears, output, cache_dir,
                         section_dir=None, phases=FOG_PHASES, workers=1, limit=None,
-                        progress=print):
+                        progress=print, write=True):
     """断面观测矩阵；返回 (records, summary)。长跑由用户启动。"""
     output = Path(output)
     section_dir = Path(section_dir) if section_dir is not None else Path(cache_dir)
@@ -1153,7 +1155,9 @@ def run_sections_matrix(assets, split, levels, lighting, gears, output, cache_di
                    records, keys=('level', 'lighting', 'fog_phase')),
                'wall_time_s': time.monotonic()-started}
     output.mkdir(parents=True, exist_ok=True)
-    (output/'rows.jsonl').write_text(
-        '\n'.join(json.dumps(row, ensure_ascii=False) for row in records) + '\n')
-    (output/'summary.json').write_text(json.dumps(summary, indent=2, ensure_ascii=False))
+    if write:
+        (output/'rows.jsonl').write_text(
+            '\n'.join(json.dumps(row, ensure_ascii=False) for row in records) + '\n')
+        (output/'summary.json').write_text(
+            json.dumps(summary, indent=2, ensure_ascii=False))
     return records, summary
