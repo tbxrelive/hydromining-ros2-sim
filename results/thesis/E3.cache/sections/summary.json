@@ -1,0 +1,31 @@
+{
+  "experiment": "E3-sections",
+  "splits": [
+    "val",
+    "test"
+  ],
+  "scenarios": 60,
+  "class_counts": {
+    "s0": 60,
+    "s50": 60,
+    "s100": 60,
+    "below": 60,
+    "above": 60,
+    "hard": 60
+  },
+  "supplement": {
+    "count": 0,
+    "start": 0,
+    "scenarios": []
+  },
+  "matches_s100_fraction": 0.25,
+  "missing_counts": {
+    "s0": 0,
+    "s50": 0,
+    "s100": 0,
+    "below": 0,
+    "above": 0,
+    "hard": 0
+  },
+  "wall_time_s": 7258.445083375991
+}

@@ -1,0 +1,10 @@
+{
+  "experiment": "E3-sections（E3-v2 第 4 节）",
+  "inputs": {
+    "legacy_cache": "/home/star/SCI/hydromining_ws/results/thesis/E3.cache",
+    "legacy_max_shots": 80,
+    "continuation_shots": null,
+    "hard_shots": 80
+  },
+  "note": "旧几何缓存由旧求解器生成；阶段三只用它构造状态，真值从同一 φ 读取。"
+}
