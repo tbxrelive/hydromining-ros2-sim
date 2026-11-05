@@ -1,0 +1,284 @@
+{
+  "experiment": "E2.6_speedup/sequence",
+  "mode": "formal",
+  "criterion": {
+    "metric": "真值高度图逐格差 RMS",
+    "threshold_m": 0.0005,
+    "scope": "全部发次（预喷 + 贪心）"
+  },
+  "scenarios": [
+    {
+      "scenario": "sc_test_000",
+      "wall": 20,
+      "mesh": "coal_20.obj",
+      "preset_shots": 0,
+      "greedy_shots": 10,
+      "total_shots": 10,
+      "stop_reason": "through_cut",
+      "construction_s": 38.2,
+      "initial_phi_identical": true,
+      "criterion_pass": false,
+      "max_rms_m": 0.00498528266325593,
+      "max_height_diff_m": 0.3521153926849365,
+      "max_rms_greedy_m": 0.00498528266325593,
+      "probe_k": 5,
+      "probe_arms": [
+        {
+          "arm": "f32_new",
+          "solver": "new",
+          "start_dtype": "float32",
+          "shots": 5,
+          "decision_matches": 3,
+          "matches_s100_style": false,
+          "final_phi_max_abs_diff_m": 0.054639555513858795,
+          "final_height_rms_m": 0.00497287604957819,
+          "final_height_max_m": 0.35211610794067383,
+          "start_quantization_m": 0.0
+        },
+        {
+          "arm": "f64_new",
+          "solver": "new",
+          "start_dtype": "float64",
+          "shots": 5,
+          "decision_matches": 3,
+          "matches_s100_style": false,
+          "final_phi_max_abs_diff_m": 0.054639555513858795,
+          "final_height_rms_m": 0.00497287604957819,
+          "final_height_max_m": 0.35211610794067383,
+          "start_quantization_m": 0.0
+        },
+        {
+          "arm": "f32_old",
+          "solver": "old",
+          "start_dtype": "float32",
+          "shots": 5,
+          "decision_matches": 5,
+          "matches_s100_style": true,
+          "final_phi_max_abs_diff_m": 0.0,
+          "final_height_rms_m": 0.0,
+          "final_height_max_m": 0.0,
+          "start_quantization_m": 0.0
+        }
+      ]
+    },
+    {
+      "scenario": "sc_test_006",
+      "wall": 20,
+      "mesh": "coal_20.obj",
+      "preset_shots": 1,
+      "greedy_shots": 9,
+      "total_shots": 10,
+      "stop_reason": "through_cut",
+      "construction_s": 39.8,
+      "initial_phi_identical": true,
+      "criterion_pass": false,
+      "max_rms_m": 0.0035527569707483053,
+      "max_height_diff_m": 0.3521156907081604,
+      "max_rms_greedy_m": 0.0035527569707483053,
+      "probe_k": 4,
+      "probe_arms": [
+        {
+          "arm": "f32_new",
+          "solver": "new",
+          "start_dtype": "float32",
+          "shots": 5,
+          "decision_matches": 2,
+          "matches_s100_style": false,
+          "final_phi_max_abs_diff_m": 0.05414826422929764,
+          "final_height_rms_m": 0.00353382364846766,
+          "final_height_max_m": 0.35211628675460815,
+          "start_quantization_m": 0.0
+        },
+        {
+          "arm": "f64_new",
+          "solver": "new",
+          "start_dtype": "float64",
+          "shots": 5,
+          "decision_matches": 2,
+          "matches_s100_style": false,
+          "final_phi_max_abs_diff_m": 0.05414826422929764,
+          "final_height_rms_m": 0.00353382364846766,
+          "final_height_max_m": 0.35211628675460815,
+          "start_quantization_m": 0.0
+        },
+        {
+          "arm": "f32_old",
+          "solver": "old",
+          "start_dtype": "float32",
+          "shots": 5,
+          "decision_matches": 5,
+          "matches_s100_style": true,
+          "final_phi_max_abs_diff_m": 0.0,
+          "final_height_rms_m": 0.0,
+          "final_height_max_m": 0.0,
+          "start_quantization_m": 0.0
+        }
+      ]
+    },
+    {
+      "scenario": "sc_test_012",
+      "wall": 20,
+      "mesh": "coal_20.obj",
+      "preset_shots": 2,
+      "greedy_shots": 3,
+      "total_shots": 5,
+      "stop_reason": "through_cut",
+      "construction_s": 39.8,
+      "initial_phi_identical": true,
+      "criterion_pass": false,
+      "max_rms_m": 0.0036390654277056456,
+      "max_height_diff_m": 0.3630927801132202,
+      "max_rms_greedy_m": 0.0036390654277056456,
+      "probe_k": 1,
+      "probe_arms": [
+        {
+          "arm": "f32_new",
+          "solver": "new",
+          "start_dtype": "float32",
+          "shots": 2,
+          "decision_matches": 1,
+          "matches_s100_style": false,
+          "final_phi_max_abs_diff_m": 0.05411284416913986,
+          "final_height_rms_m": 0.0036345915868878365,
+          "final_height_max_m": 0.36314988136291504,
+          "start_quantization_m": 0.0
+        },
+        {
+          "arm": "f64_new",
+          "solver": "new",
+          "start_dtype": "float64",
+          "shots": 2,
+          "decision_matches": 1,
+          "matches_s100_style": false,
+          "final_phi_max_abs_diff_m": 0.05411284416913986,
+          "final_height_rms_m": 0.0036345915868878365,
+          "final_height_max_m": 0.36314988136291504,
+          "start_quantization_m": 0.0
+        },
+        {
+          "arm": "f32_old",
+          "solver": "old",
+          "start_dtype": "float32",
+          "shots": 2,
+          "decision_matches": 2,
+          "matches_s100_style": true,
+          "final_phi_max_abs_diff_m": 0.0,
+          "final_height_rms_m": 0.0,
+          "final_height_max_m": 0.0,
+          "start_quantization_m": 0.0
+        }
+      ]
+    },
+    {
+      "scenario": "sc_test_018",
+      "wall": 20,
+      "mesh": "coal_20.obj",
+      "preset_shots": 3,
+      "greedy_shots": 6,
+      "total_shots": 9,
+      "stop_reason": "through_cut",
+      "construction_s": 39.7,
+      "initial_phi_identical": true,
+      "criterion_pass": false,
+      "max_rms_m": 0.005080611445009708,
+      "max_height_diff_m": 0.3658047914505005,
+      "max_rms_greedy_m": 0.005080611445009708,
+      "probe_k": 3,
+      "probe_arms": [
+        {
+          "arm": "f32_new",
+          "solver": "new",
+          "start_dtype": "float32",
+          "shots": 3,
+          "decision_matches": 2,
+          "matches_s100_style": false,
+          "final_phi_max_abs_diff_m": 0.054157279431819916,
+          "final_height_rms_m": 0.006163149606436491,
+          "final_height_max_m": 0.3659682869911194,
+          "start_quantization_m": 0.0
+        },
+        {
+          "arm": "f64_new",
+          "solver": "new",
+          "start_dtype": "float64",
+          "shots": 3,
+          "decision_matches": 2,
+          "matches_s100_style": false,
+          "final_phi_max_abs_diff_m": 0.054157279431819916,
+          "final_height_rms_m": 0.006163149606436491,
+          "final_height_max_m": 0.3659682869911194,
+          "start_quantization_m": 0.0
+        },
+        {
+          "arm": "f32_old",
+          "solver": "old",
+          "start_dtype": "float32",
+          "shots": 3,
+          "decision_matches": 3,
+          "matches_s100_style": true,
+          "final_phi_max_abs_diff_m": 0.0,
+          "final_height_rms_m": 0.0,
+          "final_height_max_m": 0.0,
+          "start_quantization_m": 0.0
+        }
+      ]
+    },
+    {
+      "scenario": "sc_test_024",
+      "wall": 20,
+      "mesh": "coal_20.obj",
+      "preset_shots": 2,
+      "greedy_shots": 6,
+      "total_shots": 8,
+      "stop_reason": "through_cut",
+      "construction_s": 38.2,
+      "initial_phi_identical": true,
+      "criterion_pass": false,
+      "max_rms_m": 0.003856500843539834,
+      "max_height_diff_m": 0.38314926624298096,
+      "max_rms_greedy_m": 0.003856500843539834,
+      "probe_k": 3,
+      "probe_arms": [
+        {
+          "arm": "f32_new",
+          "solver": "new",
+          "start_dtype": "float32",
+          "shots": 3,
+          "decision_matches": 1,
+          "matches_s100_style": false,
+          "final_phi_max_abs_diff_m": 0.054112598299980164,
+          "final_height_rms_m": 0.0038386427331715822,
+          "final_height_max_m": 0.3831499218940735,
+          "start_quantization_m": 0.0
+        },
+        {
+          "arm": "f64_new",
+          "solver": "new",
+          "start_dtype": "float64",
+          "shots": 3,
+          "decision_matches": 1,
+          "matches_s100_style": false,
+          "final_phi_max_abs_diff_m": 0.054112598299980164,
+          "final_height_rms_m": 0.0038386427331715822,
+          "final_height_max_m": 0.3831499218940735,
+          "start_quantization_m": 0.0
+        },
+        {
+          "arm": "f32_old",
+          "solver": "old",
+          "start_dtype": "float32",
+          "shots": 3,
+          "decision_matches": 3,
+          "matches_s100_style": true,
+          "final_phi_max_abs_diff_m": 0.0,
+          "final_height_rms_m": 0.0,
+          "final_height_max_m": 0.0,
+          "start_quantization_m": 0.0
+        }
+      ]
+    }
+  ],
+  "pass_all": false,
+  "probe_explanation": "S50 快照 float32 量化最大偏差 0.000e+00 m；同求解器 float32 续跑可复现（f32_old 匹配）、跨求解器不匹配（f32_new 不匹配）：差异主要来自求解器路径切换（活动子块 + 窄带重初始化），float32 量化单独不足以翻转决策；三臂共 18 处贪心决策与从头跑不一致（逐发记录见 probe_rows.jsonl）",
+  "wall_time_s": 2584.1
+}

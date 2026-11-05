@@ -1,0 +1,273 @@
+{
+  "experiment": "E3.0-v2",
+  "k": 1.96,
+  "target": 0.96,
+  "fit_split": "val",
+  "accept_split": "test",
+  "coverage_scales": [
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.45,
+    0.5,
+    0.55,
+    0.6,
+    0.65,
+    0.7,
+    0.75,
+    0.8,
+    0.85,
+    0.9,
+    0.95,
+    1.0,
+    1.05,
+    1.1,
+    1.15,
+    1.2,
+    1.25,
+    1.3,
+    1.35,
+    1.4,
+    1.45,
+    1.5,
+    1.55,
+    1.6,
+    1.65,
+    1.7,
+    1.75,
+    1.8,
+    1.85,
+    1.9,
+    1.95,
+    2.0,
+    2.05,
+    2.1,
+    2.15,
+    2.2,
+    2.25,
+    2.3,
+    2.35,
+    2.4,
+    2.45,
+    2.5,
+    2.55,
+    2.6,
+    2.65,
+    2.7,
+    2.75,
+    2.8,
+    2.85,
+    2.9,
+    2.95,
+    3.0,
+    3.05,
+    3.1,
+    3.15,
+    3.2,
+    3.25,
+    3.3,
+    3.35,
+    3.4,
+    3.45,
+    3.5,
+    3.55,
+    3.6,
+    3.65,
+    3.7,
+    3.75,
+    3.8,
+    3.85,
+    3.9,
+    3.95,
+    4.0
+  ],
+  "inputs": {
+    "val_rows": "/home/star/SCI/hydromining_ws/results/thesis/E3.0/v2.1/collect"
+  },
+  "scales": {
+    "high|dim|1|static": 0.478,
+    "high|dim|2|static": 1.0912,
+    "high|normal|1|static": 0.3841,
+    "high|normal|2|static": 0.4157,
+    "low|dim|1|static": 0.1848,
+    "low|dim|2|static": 0.2306,
+    "low|normal|1|static": 0.1509,
+    "low|normal|2|static": 0.1468,
+    "medium|dim|1|static": 0.1995,
+    "medium|dim|2|static": 0.24,
+    "medium|normal|1|spray": 0.2223,
+    "medium|normal|1|static": 0.1955,
+    "medium|normal|1|stop_0": 0.222,
+    "medium|normal|1|stop_10": 0.2037,
+    "medium|normal|1|stop_2": 0.2174,
+    "medium|normal|1|stop_20": 0.198,
+    "medium|normal|1|stop_5": 0.212,
+    "medium|normal|2|static": 0.1746,
+    "none|dim|1|static": 0.1803,
+    "none|dim|2|static": 0.2274,
+    "none|normal|1|static": 0.1431,
+    "none|normal|2|static": 0.145
+  },
+  "fit": {
+    "high|dim|1|static": {
+      "sigma_scale": 0.478,
+      "coverage_before": 0.9981,
+      "coverage_after": 0.96,
+      "status": "ok",
+      "cells": 64618
+    },
+    "high|dim|2|static": {
+      "sigma_scale": 1.0912,
+      "coverage_before": 0.9514,
+      "coverage_after": 0.96,
+      "status": "ok",
+      "cells": 1647
+    },
+    "high|normal|1|static": {
+      "sigma_scale": 0.3841,
+      "coverage_before": 0.9999,
+      "coverage_after": 0.96,
+      "status": "ok",
+      "cells": 188193
+    },
+    "high|normal|2|static": {
+      "sigma_scale": 0.4157,
+      "coverage_before": 0.9994,
+      "coverage_after": 0.96,
+      "status": "ok",
+      "cells": 140838
+    },
+    "low|dim|1|static": {
+      "sigma_scale": 0.1848,
+      "coverage_before": 1.0,
+      "coverage_after": 0.96,
+      "status": "ok",
+      "cells": 181285
+    },
+    "low|dim|2|static": {
+      "sigma_scale": 0.2306,
+      "coverage_before": 1.0,
+      "coverage_after": 0.96,
+      "status": "ok",
+      "cells": 6215
+    },
+    "low|normal|1|static": {
+      "sigma_scale": 0.1509,
+      "coverage_before": 1.0,
+      "coverage_after": 0.96,
+      "status": "ok",
+      "cells": 249386
+    },
+    "low|normal|2|static": {
+      "sigma_scale": 0.1468,
+      "coverage_before": 1.0,
+      "coverage_after": 0.96,
+      "status": "ok",
+      "cells": 177487
+    },
+    "medium|dim|1|static": {
+      "sigma_scale": 0.1995,
+      "coverage_before": 1.0,
+      "coverage_after": 0.96,
+      "status": "ok",
+      "cells": 133943
+    },
+    "medium|dim|2|static": {
+      "sigma_scale": 0.24,
+      "coverage_before": 1.0,
+      "coverage_after": 0.96,
+      "status": "ok",
+      "cells": 3208
+    },
+    "medium|normal|1|spray": {
+      "sigma_scale": 0.2223,
+      "coverage_before": 1.0,
+      "coverage_after": 0.96,
+      "status": "ok",
+      "cells": 241063
+    },
+    "medium|normal|1|static": {
+      "sigma_scale": 0.1955,
+      "coverage_before": 1.0,
+      "coverage_after": 0.96,
+      "status": "ok",
+      "cells": 242918
+    },
+    "medium|normal|1|stop_0": {
+      "sigma_scale": 0.222,
+      "coverage_before": 1.0,
+      "coverage_after": 0.96,
+      "status": "ok",
+      "cells": 241034
+    },
+    "medium|normal|1|stop_10": {
+      "sigma_scale": 0.2037,
+      "coverage_before": 1.0,
+      "coverage_after": 0.96,
+      "status": "ok",
+      "cells": 242538
+    },
+    "medium|normal|1|stop_2": {
+      "sigma_scale": 0.2174,
+      "coverage_before": 1.0,
+      "coverage_after": 0.96,
+      "status": "ok",
+      "cells": 241486
+    },
+    "medium|normal|1|stop_20": {
+      "sigma_scale": 0.198,
+      "coverage_before": 1.0,
+      "coverage_after": 0.96,
+      "status": "ok",
+      "cells": 242766
+    },
+    "medium|normal|1|stop_5": {
+      "sigma_scale": 0.212,
+      "coverage_before": 1.0,
+      "coverage_after": 0.96,
+      "status": "ok",
+      "cells": 242065
+    },
+    "medium|normal|2|static": {
+      "sigma_scale": 0.1746,
+      "coverage_before": 1.0,
+      "coverage_after": 0.96,
+      "status": "ok",
+      "cells": 167444
+    },
+    "none|dim|1|static": {
+      "sigma_scale": 0.1803,
+      "coverage_before": 1.0,
+      "coverage_after": 0.96,
+      "status": "ok",
+      "cells": 197654
+    },
+    "none|dim|2|static": {
+      "sigma_scale": 0.2274,
+      "coverage_before": 1.0,
+      "coverage_after": 0.96,
+      "status": "ok",
+      "cells": 7773
+    },
+    "none|normal|1|static": {
+      "sigma_scale": 0.1431,
+      "coverage_before": 1.0,
+      "coverage_after": 0.96,
+      "status": "ok",
+      "cells": 250185
+    },
+    "none|normal|2|static": {
+      "sigma_scale": 0.145,
+      "coverage_before": 1.0,
+      "coverage_after": 0.96,
+      "status": "ok",
+      "cells": 183774
+    }
+  },
+  "note": "按 背景等级×光照×噪声档×动态阶段 查表；未启用连续退化模型时，将「假设干扰等级已知」写入局限。"
+}

@@ -1,0 +1,3288 @@
+{
+  "experiment": "E3.3-v2",
+  "inputs": {
+    "rows": "/home/star/SCI/hydromining_ws/results/thesis/E3.1/v2.1/collect",
+    "val_rows": "/home/star/SCI/hydromining_ws/results/thesis/E3.0/v2.1/collect",
+    "calibration": "/home/star/SCI/hydromining_ws/results/thesis/E3.0/v2.1/calibration.json"
+  },
+  "rule": {
+    "required_depth_m": 0.05,
+    "required_fraction": 0.9,
+    "confidence_k": 1.645,
+    "margin_c": -0.04158377540781599,
+    "c_plus": 0.0,
+    "effective_threshold_main": 0.9,
+    "effective_threshold_sensitivity": 0.858416224592184,
+    "achieved_rule": "fraction_lower > 0.90 + c⁺（严格大于，D5；敏感性用原始 c）",
+    "not_achieved_rule": "fraction_upper < 0.90"
+  },
+  "conformal": {
+    "margin_c": -0.04158377540781599,
+    "effective_threshold": 0.858416224592184,
+    "k": 30,
+    "n": 30,
+    "alpha": 0.05,
+    "feasible": true
+  },
+  "consistency": {
+    "checked_rows": 4620,
+    "mismatches": 0,
+    "skipped_unfitted_rows": {},
+    "val_skipped_unfitted_rows": {},
+    "pass": true
+  },
+  "overall": {
+    "rows": 4620,
+    "unknown_truth_rows": 0,
+    "verdict_counts": {
+      "achieved": 181,
+      "not_achieved": 994,
+      "insufficient_evidence": 3445
+    },
+    "verdict_counts_sensitivity": {
+      "achieved": 288,
+      "not_achieved": 994,
+      "insufficient_evidence": 3338
+    },
+    "insufficient_rows": 3445,
+    "insufficient_fraction": 0.7456709956709957,
+    "false_achieve_given_negative": {
+      "rate": 0.0,
+      "hits": 0,
+      "n": 2601,
+      "n_clusters": 30,
+      "cluster_hits": 0,
+      "cluster_wilson_ci": [
+        0.0,
+        0.11351339317396876
+      ],
+      "cluster_bootstrap_ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "false_achieve": {
+      "rate": 0.0,
+      "hits": 0,
+      "n": 4620,
+      "n_clusters": 30,
+      "cluster_hits": 0,
+      "cluster_wilson_ci": [
+        0.0,
+        0.11351339317396876
+      ],
+      "cluster_bootstrap_ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "confirmation": {
+      "rate": 0.08964834076275384,
+      "hits": 181,
+      "denominator": 2019
+    },
+    "confirmation_sensitivity": {
+      "rate": 0.1426448736998514,
+      "hits": 288,
+      "denominator": 2019
+    },
+    "confirmation_online": {
+      "rate": 0.0,
+      "hits": 0,
+      "denominator": 2019
+    }
+  },
+  "groups": {
+    "level": {
+      "high": {
+        "rows": 840,
+        "unknown_truth_rows": 0,
+        "verdict_counts": {
+          "achieved": 0,
+          "not_achieved": 117,
+          "insufficient_evidence": 723
+        },
+        "verdict_counts_sensitivity": {
+          "achieved": 0,
+          "not_achieved": 117,
+          "insufficient_evidence": 723
+        },
+        "insufficient_rows": 723,
+        "insufficient_fraction": 0.8607142857142858,
+        "false_achieve_given_negative": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 472,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "false_achieve": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 840,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "confirmation": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 368
+        },
+        "confirmation_sensitivity": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 368
+        },
+        "confirmation_online": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 368
+        }
+      },
+      "low": {
+        "rows": 840,
+        "unknown_truth_rows": 0,
+        "verdict_counts": {
+          "achieved": 38,
+          "not_achieved": 174,
+          "insufficient_evidence": 628
+        },
+        "verdict_counts_sensitivity": {
+          "achieved": 48,
+          "not_achieved": 174,
+          "insufficient_evidence": 618
+        },
+        "insufficient_rows": 628,
+        "insufficient_fraction": 0.7476190476190476,
+        "false_achieve_given_negative": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 471,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "false_achieve": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 840,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "confirmation": {
+          "rate": 0.10298102981029811,
+          "hits": 38,
+          "denominator": 369
+        },
+        "confirmation_sensitivity": {
+          "rate": 0.13008130081300814,
+          "hits": 48,
+          "denominator": 369
+        },
+        "confirmation_online": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 369
+        }
+      },
+      "medium": {
+        "rows": 2100,
+        "unknown_truth_rows": 0,
+        "verdict_counts": {
+          "achieved": 105,
+          "not_achieved": 525,
+          "insufficient_evidence": 1470
+        },
+        "verdict_counts_sensitivity": {
+          "achieved": 190,
+          "not_achieved": 525,
+          "insufficient_evidence": 1385
+        },
+        "insufficient_rows": 1470,
+        "insufficient_fraction": 0.7,
+        "false_achieve_given_negative": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 1186,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "false_achieve": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 2100,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "confirmation": {
+          "rate": 0.11487964989059081,
+          "hits": 105,
+          "denominator": 914
+        },
+        "confirmation_sensitivity": {
+          "rate": 0.20787746170678337,
+          "hits": 190,
+          "denominator": 914
+        },
+        "confirmation_online": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 914
+        }
+      },
+      "none": {
+        "rows": 840,
+        "unknown_truth_rows": 0,
+        "verdict_counts": {
+          "achieved": 38,
+          "not_achieved": 178,
+          "insufficient_evidence": 624
+        },
+        "verdict_counts_sensitivity": {
+          "achieved": 50,
+          "not_achieved": 178,
+          "insufficient_evidence": 612
+        },
+        "insufficient_rows": 624,
+        "insufficient_fraction": 0.7428571428571429,
+        "false_achieve_given_negative": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 472,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "false_achieve": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 840,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "confirmation": {
+          "rate": 0.10326086956521739,
+          "hits": 38,
+          "denominator": 368
+        },
+        "confirmation_sensitivity": {
+          "rate": 0.1358695652173913,
+          "hits": 50,
+          "denominator": 368
+        },
+        "confirmation_online": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 368
+        }
+      }
+    },
+    "lighting": {
+      "dim": {
+        "rows": 1680,
+        "unknown_truth_rows": 0,
+        "verdict_counts": {
+          "achieved": 0,
+          "not_achieved": 174,
+          "insufficient_evidence": 1506
+        },
+        "verdict_counts_sensitivity": {
+          "achieved": 0,
+          "not_achieved": 174,
+          "insufficient_evidence": 1506
+        },
+        "insufficient_rows": 1506,
+        "insufficient_fraction": 0.8964285714285715,
+        "false_achieve_given_negative": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 938,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "false_achieve": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 1680,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "confirmation": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 742
+        },
+        "confirmation_sensitivity": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 742
+        },
+        "confirmation_online": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 742
+        }
+      },
+      "normal": {
+        "rows": 2940,
+        "unknown_truth_rows": 0,
+        "verdict_counts": {
+          "achieved": 181,
+          "not_achieved": 820,
+          "insufficient_evidence": 1939
+        },
+        "verdict_counts_sensitivity": {
+          "achieved": 288,
+          "not_achieved": 820,
+          "insufficient_evidence": 1832
+        },
+        "insufficient_rows": 1939,
+        "insufficient_fraction": 0.6595238095238095,
+        "false_achieve_given_negative": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 1663,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "false_achieve": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 2940,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "confirmation": {
+          "rate": 0.1417384494909945,
+          "hits": 181,
+          "denominator": 1277
+        },
+        "confirmation_sensitivity": {
+          "rate": 0.2255285826155051,
+          "hits": 288,
+          "denominator": 1277
+        },
+        "confirmation_online": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 1277
+        }
+      }
+    },
+    "noise_gear": {
+      "1": {
+        "rows": 2940,
+        "unknown_truth_rows": 0,
+        "verdict_counts": {
+          "achieved": 181,
+          "not_achieved": 774,
+          "insufficient_evidence": 1985
+        },
+        "verdict_counts_sensitivity": {
+          "achieved": 288,
+          "not_achieved": 774,
+          "insufficient_evidence": 1878
+        },
+        "insufficient_rows": 1985,
+        "insufficient_fraction": 0.6751700680272109,
+        "false_achieve_given_negative": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 1660,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "false_achieve": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 2940,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "confirmation": {
+          "rate": 0.14140625,
+          "hits": 181,
+          "denominator": 1280
+        },
+        "confirmation_sensitivity": {
+          "rate": 0.225,
+          "hits": 288,
+          "denominator": 1280
+        },
+        "confirmation_online": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 1280
+        }
+      },
+      "2": {
+        "rows": 1680,
+        "unknown_truth_rows": 0,
+        "verdict_counts": {
+          "achieved": 0,
+          "not_achieved": 220,
+          "insufficient_evidence": 1460
+        },
+        "verdict_counts_sensitivity": {
+          "achieved": 0,
+          "not_achieved": 220,
+          "insufficient_evidence": 1460
+        },
+        "insufficient_rows": 1460,
+        "insufficient_fraction": 0.8690476190476191,
+        "false_achieve_given_negative": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 941,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "false_achieve": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 1680,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "confirmation": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 739
+        },
+        "confirmation_sensitivity": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 739
+        },
+        "confirmation_online": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 739
+        }
+      }
+    },
+    "fog_phase": {
+      "spray": {
+        "rows": 210,
+        "unknown_truth_rows": 0,
+        "verdict_counts": {
+          "achieved": 15,
+          "not_achieved": 60,
+          "insufficient_evidence": 135
+        },
+        "verdict_counts_sensitivity": {
+          "achieved": 20,
+          "not_achieved": 60,
+          "insufficient_evidence": 130
+        },
+        "insufficient_rows": 135,
+        "insufficient_fraction": 0.6428571428571429,
+        "false_achieve_given_negative": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 119,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "false_achieve": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 210,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "confirmation": {
+          "rate": 0.16483516483516483,
+          "hits": 15,
+          "denominator": 91
+        },
+        "confirmation_sensitivity": {
+          "rate": 0.21978021978021978,
+          "hits": 20,
+          "denominator": 91
+        },
+        "confirmation_online": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 91
+        }
+      },
+      "static": {
+        "rows": 3360,
+        "unknown_truth_rows": 0,
+        "verdict_counts": {
+          "achieved": 91,
+          "not_achieved": 634,
+          "insufficient_evidence": 2635
+        },
+        "verdict_counts_sensitivity": {
+          "achieved": 136,
+          "not_achieved": 634,
+          "insufficient_evidence": 2590
+        },
+        "insufficient_rows": 2635,
+        "insufficient_fraction": 0.7842261904761905,
+        "false_achieve_given_negative": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 1887,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "false_achieve": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 3360,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "confirmation": {
+          "rate": 0.06177868295994569,
+          "hits": 91,
+          "denominator": 1473
+        },
+        "confirmation_sensitivity": {
+          "rate": 0.0923285811269518,
+          "hits": 136,
+          "denominator": 1473
+        },
+        "confirmation_online": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 1473
+        }
+      },
+      "stop_0": {
+        "rows": 210,
+        "unknown_truth_rows": 0,
+        "verdict_counts": {
+          "achieved": 14,
+          "not_achieved": 60,
+          "insufficient_evidence": 136
+        },
+        "verdict_counts_sensitivity": {
+          "achieved": 19,
+          "not_achieved": 60,
+          "insufficient_evidence": 131
+        },
+        "insufficient_rows": 136,
+        "insufficient_fraction": 0.6476190476190476,
+        "false_achieve_given_negative": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 119,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "false_achieve": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 210,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "confirmation": {
+          "rate": 0.15384615384615385,
+          "hits": 14,
+          "denominator": 91
+        },
+        "confirmation_sensitivity": {
+          "rate": 0.2087912087912088,
+          "hits": 19,
+          "denominator": 91
+        },
+        "confirmation_online": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 91
+        }
+      },
+      "stop_10": {
+        "rows": 210,
+        "unknown_truth_rows": 0,
+        "verdict_counts": {
+          "achieved": 15,
+          "not_achieved": 60,
+          "insufficient_evidence": 135
+        },
+        "verdict_counts_sensitivity": {
+          "achieved": 33,
+          "not_achieved": 60,
+          "insufficient_evidence": 117
+        },
+        "insufficient_rows": 135,
+        "insufficient_fraction": 0.6428571428571429,
+        "false_achieve_given_negative": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 119,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "false_achieve": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 210,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "confirmation": {
+          "rate": 0.16483516483516483,
+          "hits": 15,
+          "denominator": 91
+        },
+        "confirmation_sensitivity": {
+          "rate": 0.3626373626373626,
+          "hits": 33,
+          "denominator": 91
+        },
+        "confirmation_online": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 91
+        }
+      },
+      "stop_2": {
+        "rows": 210,
+        "unknown_truth_rows": 0,
+        "verdict_counts": {
+          "achieved": 15,
+          "not_achieved": 60,
+          "insufficient_evidence": 135
+        },
+        "verdict_counts_sensitivity": {
+          "achieved": 21,
+          "not_achieved": 60,
+          "insufficient_evidence": 129
+        },
+        "insufficient_rows": 135,
+        "insufficient_fraction": 0.6428571428571429,
+        "false_achieve_given_negative": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 119,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "false_achieve": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 210,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "confirmation": {
+          "rate": 0.16483516483516483,
+          "hits": 15,
+          "denominator": 91
+        },
+        "confirmation_sensitivity": {
+          "rate": 0.23076923076923078,
+          "hits": 21,
+          "denominator": 91
+        },
+        "confirmation_online": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 91
+        }
+      },
+      "stop_20": {
+        "rows": 210,
+        "unknown_truth_rows": 0,
+        "verdict_counts": {
+          "achieved": 16,
+          "not_achieved": 60,
+          "insufficient_evidence": 134
+        },
+        "verdict_counts_sensitivity": {
+          "achieved": 37,
+          "not_achieved": 60,
+          "insufficient_evidence": 113
+        },
+        "insufficient_rows": 134,
+        "insufficient_fraction": 0.638095238095238,
+        "false_achieve_given_negative": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 119,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "false_achieve": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 210,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "confirmation": {
+          "rate": 0.17582417582417584,
+          "hits": 16,
+          "denominator": 91
+        },
+        "confirmation_sensitivity": {
+          "rate": 0.4065934065934066,
+          "hits": 37,
+          "denominator": 91
+        },
+        "confirmation_online": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 91
+        }
+      },
+      "stop_5": {
+        "rows": 210,
+        "unknown_truth_rows": 0,
+        "verdict_counts": {
+          "achieved": 15,
+          "not_achieved": 60,
+          "insufficient_evidence": 135
+        },
+        "verdict_counts_sensitivity": {
+          "achieved": 22,
+          "not_achieved": 60,
+          "insufficient_evidence": 128
+        },
+        "insufficient_rows": 135,
+        "insufficient_fraction": 0.6428571428571429,
+        "false_achieve_given_negative": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 119,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "false_achieve": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 210,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "confirmation": {
+          "rate": 0.16483516483516483,
+          "hits": 15,
+          "denominator": 91
+        },
+        "confirmation_sensitivity": {
+          "rate": 0.24175824175824176,
+          "hits": 22,
+          "denominator": 91
+        },
+        "confirmation_online": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 91
+        }
+      }
+    },
+    "section": {
+      "above": {
+        "rows": 660,
+        "unknown_truth_rows": 0,
+        "verdict_counts": {
+          "achieved": 0,
+          "not_achieved": 0,
+          "insufficient_evidence": 660
+        },
+        "verdict_counts_sensitivity": {
+          "achieved": 8,
+          "not_achieved": 0,
+          "insufficient_evidence": 652
+        },
+        "insufficient_rows": 660,
+        "insufficient_fraction": 1.0,
+        "false_achieve_given_negative": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 12,
+          "n_clusters": 1,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.7934506856227626
+          ],
+          "cluster_bootstrap_ci": null
+        },
+        "false_achieve": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 660,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "confirmation": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 648
+        },
+        "confirmation_sensitivity": {
+          "rate": 0.012345679012345678,
+          "hits": 8,
+          "denominator": 648
+        },
+        "confirmation_online": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 648
+        }
+      },
+      "below": {
+        "rows": 660,
+        "unknown_truth_rows": 0,
+        "verdict_counts": {
+          "achieved": 0,
+          "not_achieved": 0,
+          "insufficient_evidence": 660
+        },
+        "verdict_counts_sensitivity": {
+          "achieved": 0,
+          "not_achieved": 0,
+          "insufficient_evidence": 660
+        },
+        "insufficient_rows": 660,
+        "insufficient_fraction": 1.0,
+        "false_achieve_given_negative": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 631,
+          "n_clusters": 29,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11696979849974075
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "false_achieve": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 660,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "confirmation": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 29
+        },
+        "confirmation_sensitivity": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 29
+        },
+        "confirmation_online": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 29
+        }
+      },
+      "hard": {
+        "rows": 660,
+        "unknown_truth_rows": 0,
+        "verdict_counts": {
+          "achieved": 0,
+          "not_achieved": 0,
+          "insufficient_evidence": 660
+        },
+        "verdict_counts_sensitivity": {
+          "achieved": 0,
+          "not_achieved": 0,
+          "insufficient_evidence": 660
+        },
+        "insufficient_rows": 660,
+        "insufficient_fraction": 1.0,
+        "false_achieve_given_negative": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 638,
+          "n_clusters": 29,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11696979849974075
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "false_achieve": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 660,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "confirmation": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 22
+        },
+        "confirmation_sensitivity": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 22
+        },
+        "confirmation_online": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 22
+        }
+      },
+      "near_above": {
+        "rows": 660,
+        "unknown_truth_rows": 0,
+        "verdict_counts": {
+          "achieved": 17,
+          "not_achieved": 0,
+          "insufficient_evidence": 643
+        },
+        "verdict_counts_sensitivity": {
+          "achieved": 77,
+          "not_achieved": 0,
+          "insufficient_evidence": 583
+        },
+        "insufficient_rows": 643,
+        "insufficient_fraction": 0.9742424242424242,
+        "false_achieve_given_negative": {
+          "rate": null,
+          "hits": 0,
+          "n": 0,
+          "n_clusters": 0,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": null,
+          "cluster_bootstrap_ci": null
+        },
+        "false_achieve": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 660,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "confirmation": {
+          "rate": 0.025757575757575757,
+          "hits": 17,
+          "denominator": 660
+        },
+        "confirmation_sensitivity": {
+          "rate": 0.11666666666666667,
+          "hits": 77,
+          "denominator": 660
+        },
+        "confirmation_online": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 660
+        }
+      },
+      "s0": {
+        "rows": 660,
+        "unknown_truth_rows": 0,
+        "verdict_counts": {
+          "achieved": 0,
+          "not_achieved": 527,
+          "insufficient_evidence": 133
+        },
+        "verdict_counts_sensitivity": {
+          "achieved": 0,
+          "not_achieved": 527,
+          "insufficient_evidence": 133
+        },
+        "insufficient_rows": 133,
+        "insufficient_fraction": 0.2015151515151515,
+        "false_achieve_given_negative": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 660,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "false_achieve": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 660,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "confirmation": {
+          "rate": null,
+          "hits": 0,
+          "denominator": 0
+        },
+        "confirmation_sensitivity": {
+          "rate": null,
+          "hits": 0,
+          "denominator": 0
+        },
+        "confirmation_online": {
+          "rate": null,
+          "hits": 0,
+          "denominator": 0
+        }
+      },
+      "s100": {
+        "rows": 660,
+        "unknown_truth_rows": 0,
+        "verdict_counts": {
+          "achieved": 164,
+          "not_achieved": 0,
+          "insufficient_evidence": 496
+        },
+        "verdict_counts_sensitivity": {
+          "achieved": 203,
+          "not_achieved": 0,
+          "insufficient_evidence": 457
+        },
+        "insufficient_rows": 496,
+        "insufficient_fraction": 0.7515151515151515,
+        "false_achieve_given_negative": {
+          "rate": null,
+          "hits": 0,
+          "n": 0,
+          "n_clusters": 0,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": null,
+          "cluster_bootstrap_ci": null
+        },
+        "false_achieve": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 660,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "confirmation": {
+          "rate": 0.24848484848484848,
+          "hits": 164,
+          "denominator": 660
+        },
+        "confirmation_sensitivity": {
+          "rate": 0.30757575757575756,
+          "hits": 203,
+          "denominator": 660
+        },
+        "confirmation_online": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 660
+        }
+      },
+      "s50": {
+        "rows": 660,
+        "unknown_truth_rows": 0,
+        "verdict_counts": {
+          "achieved": 0,
+          "not_achieved": 467,
+          "insufficient_evidence": 193
+        },
+        "verdict_counts_sensitivity": {
+          "achieved": 0,
+          "not_achieved": 467,
+          "insufficient_evidence": 193
+        },
+        "insufficient_rows": 193,
+        "insufficient_fraction": 0.2924242424242424,
+        "false_achieve_given_negative": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 660,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "false_achieve": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 660,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "confirmation": {
+          "rate": null,
+          "hits": 0,
+          "denominator": 0
+        },
+        "confirmation_sensitivity": {
+          "rate": null,
+          "hits": 0,
+          "denominator": 0
+        },
+        "confirmation_online": {
+          "rate": null,
+          "hits": 0,
+          "denominator": 0
+        }
+      }
+    },
+    "level_lighting": {
+      "high|dim": {
+        "rows": 420,
+        "unknown_truth_rows": 0,
+        "verdict_counts": {
+          "achieved": 0,
+          "not_achieved": 17,
+          "insufficient_evidence": 403
+        },
+        "verdict_counts_sensitivity": {
+          "achieved": 0,
+          "not_achieved": 17,
+          "insufficient_evidence": 403
+        },
+        "insufficient_rows": 403,
+        "insufficient_fraction": 0.9595238095238096,
+        "false_achieve_given_negative": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 234,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "false_achieve": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 420,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "confirmation": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 186
+        },
+        "confirmation_sensitivity": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 186
+        },
+        "confirmation_online": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 186
+        }
+      },
+      "high|normal": {
+        "rows": 420,
+        "unknown_truth_rows": 0,
+        "verdict_counts": {
+          "achieved": 0,
+          "not_achieved": 100,
+          "insufficient_evidence": 320
+        },
+        "verdict_counts_sensitivity": {
+          "achieved": 0,
+          "not_achieved": 100,
+          "insufficient_evidence": 320
+        },
+        "insufficient_rows": 320,
+        "insufficient_fraction": 0.7619047619047619,
+        "false_achieve_given_negative": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 238,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "false_achieve": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 420,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "confirmation": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 182
+        },
+        "confirmation_sensitivity": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 182
+        },
+        "confirmation_online": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 182
+        }
+      },
+      "low|dim": {
+        "rows": 420,
+        "unknown_truth_rows": 0,
+        "verdict_counts": {
+          "achieved": 0,
+          "not_achieved": 54,
+          "insufficient_evidence": 366
+        },
+        "verdict_counts_sensitivity": {
+          "achieved": 0,
+          "not_achieved": 54,
+          "insufficient_evidence": 366
+        },
+        "insufficient_rows": 366,
+        "insufficient_fraction": 0.8714285714285714,
+        "false_achieve_given_negative": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 234,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "false_achieve": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 420,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "confirmation": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 186
+        },
+        "confirmation_sensitivity": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 186
+        },
+        "confirmation_online": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 186
+        }
+      },
+      "low|normal": {
+        "rows": 420,
+        "unknown_truth_rows": 0,
+        "verdict_counts": {
+          "achieved": 38,
+          "not_achieved": 120,
+          "insufficient_evidence": 262
+        },
+        "verdict_counts_sensitivity": {
+          "achieved": 48,
+          "not_achieved": 120,
+          "insufficient_evidence": 252
+        },
+        "insufficient_rows": 262,
+        "insufficient_fraction": 0.6238095238095238,
+        "false_achieve_given_negative": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 237,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "false_achieve": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 420,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "confirmation": {
+          "rate": 0.20765027322404372,
+          "hits": 38,
+          "denominator": 183
+        },
+        "confirmation_sensitivity": {
+          "rate": 0.26229508196721313,
+          "hits": 48,
+          "denominator": 183
+        },
+        "confirmation_online": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 183
+        }
+      },
+      "medium|dim": {
+        "rows": 420,
+        "unknown_truth_rows": 0,
+        "verdict_counts": {
+          "achieved": 0,
+          "not_achieved": 45,
+          "insufficient_evidence": 375
+        },
+        "verdict_counts_sensitivity": {
+          "achieved": 0,
+          "not_achieved": 45,
+          "insufficient_evidence": 375
+        },
+        "insufficient_rows": 375,
+        "insufficient_fraction": 0.8928571428571429,
+        "false_achieve_given_negative": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 235,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "false_achieve": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 420,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "confirmation": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 185
+        },
+        "confirmation_sensitivity": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 185
+        },
+        "confirmation_online": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 185
+        }
+      },
+      "medium|normal": {
+        "rows": 1680,
+        "unknown_truth_rows": 0,
+        "verdict_counts": {
+          "achieved": 105,
+          "not_achieved": 480,
+          "insufficient_evidence": 1095
+        },
+        "verdict_counts_sensitivity": {
+          "achieved": 190,
+          "not_achieved": 480,
+          "insufficient_evidence": 1010
+        },
+        "insufficient_rows": 1095,
+        "insufficient_fraction": 0.6517857142857143,
+        "false_achieve_given_negative": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 951,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "false_achieve": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 1680,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "confirmation": {
+          "rate": 0.1440329218106996,
+          "hits": 105,
+          "denominator": 729
+        },
+        "confirmation_sensitivity": {
+          "rate": 0.2606310013717421,
+          "hits": 190,
+          "denominator": 729
+        },
+        "confirmation_online": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 729
+        }
+      },
+      "none|dim": {
+        "rows": 420,
+        "unknown_truth_rows": 0,
+        "verdict_counts": {
+          "achieved": 0,
+          "not_achieved": 58,
+          "insufficient_evidence": 362
+        },
+        "verdict_counts_sensitivity": {
+          "achieved": 0,
+          "not_achieved": 58,
+          "insufficient_evidence": 362
+        },
+        "insufficient_rows": 362,
+        "insufficient_fraction": 0.861904761904762,
+        "false_achieve_given_negative": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 235,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "false_achieve": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 420,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "confirmation": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 185
+        },
+        "confirmation_sensitivity": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 185
+        },
+        "confirmation_online": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 185
+        }
+      },
+      "none|normal": {
+        "rows": 420,
+        "unknown_truth_rows": 0,
+        "verdict_counts": {
+          "achieved": 38,
+          "not_achieved": 120,
+          "insufficient_evidence": 262
+        },
+        "verdict_counts_sensitivity": {
+          "achieved": 50,
+          "not_achieved": 120,
+          "insufficient_evidence": 250
+        },
+        "insufficient_rows": 262,
+        "insufficient_fraction": 0.6238095238095238,
+        "false_achieve_given_negative": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 237,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "false_achieve": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 420,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "confirmation": {
+          "rate": 0.20765027322404372,
+          "hits": 38,
+          "denominator": 183
+        },
+        "confirmation_sensitivity": {
+          "rate": 0.273224043715847,
+          "hits": 50,
+          "denominator": 183
+        },
+        "confirmation_online": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 183
+        }
+      }
+    },
+    "condition": {
+      "high|dim|1|static": {
+        "rows": 210,
+        "unknown_truth_rows": 0,
+        "verdict_counts": {
+          "achieved": 0,
+          "not_achieved": 17,
+          "insufficient_evidence": 193
+        },
+        "verdict_counts_sensitivity": {
+          "achieved": 0,
+          "not_achieved": 17,
+          "insufficient_evidence": 193
+        },
+        "insufficient_rows": 193,
+        "insufficient_fraction": 0.919047619047619,
+        "false_achieve_given_negative": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 117,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "false_achieve": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 210,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "confirmation": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 93
+        },
+        "confirmation_sensitivity": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 93
+        },
+        "confirmation_online": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 93
+        }
+      },
+      "high|dim|2|static": {
+        "rows": 210,
+        "unknown_truth_rows": 0,
+        "verdict_counts": {
+          "achieved": 0,
+          "not_achieved": 0,
+          "insufficient_evidence": 210
+        },
+        "verdict_counts_sensitivity": {
+          "achieved": 0,
+          "not_achieved": 0,
+          "insufficient_evidence": 210
+        },
+        "insufficient_rows": 210,
+        "insufficient_fraction": 1.0,
+        "false_achieve_given_negative": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 117,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "false_achieve": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 210,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "confirmation": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 93
+        },
+        "confirmation_sensitivity": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 93
+        },
+        "confirmation_online": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 93
+        }
+      },
+      "high|normal|1|static": {
+        "rows": 210,
+        "unknown_truth_rows": 0,
+        "verdict_counts": {
+          "achieved": 0,
+          "not_achieved": 60,
+          "insufficient_evidence": 150
+        },
+        "verdict_counts_sensitivity": {
+          "achieved": 0,
+          "not_achieved": 60,
+          "insufficient_evidence": 150
+        },
+        "insufficient_rows": 150,
+        "insufficient_fraction": 0.7142857142857143,
+        "false_achieve_given_negative": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 119,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "false_achieve": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 210,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "confirmation": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 91
+        },
+        "confirmation_sensitivity": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 91
+        },
+        "confirmation_online": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 91
+        }
+      },
+      "high|normal|2|static": {
+        "rows": 210,
+        "unknown_truth_rows": 0,
+        "verdict_counts": {
+          "achieved": 0,
+          "not_achieved": 40,
+          "insufficient_evidence": 170
+        },
+        "verdict_counts_sensitivity": {
+          "achieved": 0,
+          "not_achieved": 40,
+          "insufficient_evidence": 170
+        },
+        "insufficient_rows": 170,
+        "insufficient_fraction": 0.8095238095238095,
+        "false_achieve_given_negative": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 119,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "false_achieve": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 210,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "confirmation": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 91
+        },
+        "confirmation_sensitivity": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 91
+        },
+        "confirmation_online": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 91
+        }
+      },
+      "low|dim|1|static": {
+        "rows": 210,
+        "unknown_truth_rows": 0,
+        "verdict_counts": {
+          "achieved": 0,
+          "not_achieved": 54,
+          "insufficient_evidence": 156
+        },
+        "verdict_counts_sensitivity": {
+          "achieved": 0,
+          "not_achieved": 54,
+          "insufficient_evidence": 156
+        },
+        "insufficient_rows": 156,
+        "insufficient_fraction": 0.7428571428571429,
+        "false_achieve_given_negative": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 118,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "false_achieve": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 210,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "confirmation": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 92
+        },
+        "confirmation_sensitivity": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 92
+        },
+        "confirmation_online": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 92
+        }
+      },
+      "low|dim|2|static": {
+        "rows": 210,
+        "unknown_truth_rows": 0,
+        "verdict_counts": {
+          "achieved": 0,
+          "not_achieved": 0,
+          "insufficient_evidence": 210
+        },
+        "verdict_counts_sensitivity": {
+          "achieved": 0,
+          "not_achieved": 0,
+          "insufficient_evidence": 210
+        },
+        "insufficient_rows": 210,
+        "insufficient_fraction": 1.0,
+        "false_achieve_given_negative": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 116,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "false_achieve": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 210,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "confirmation": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 94
+        },
+        "confirmation_sensitivity": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 94
+        },
+        "confirmation_online": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 94
+        }
+      },
+      "low|normal|1|static": {
+        "rows": 210,
+        "unknown_truth_rows": 0,
+        "verdict_counts": {
+          "achieved": 38,
+          "not_achieved": 60,
+          "insufficient_evidence": 112
+        },
+        "verdict_counts_sensitivity": {
+          "achieved": 48,
+          "not_achieved": 60,
+          "insufficient_evidence": 102
+        },
+        "insufficient_rows": 112,
+        "insufficient_fraction": 0.5333333333333333,
+        "false_achieve_given_negative": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 119,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "false_achieve": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 210,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "confirmation": {
+          "rate": 0.4175824175824176,
+          "hits": 38,
+          "denominator": 91
+        },
+        "confirmation_sensitivity": {
+          "rate": 0.5274725274725275,
+          "hits": 48,
+          "denominator": 91
+        },
+        "confirmation_online": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 91
+        }
+      },
+      "low|normal|2|static": {
+        "rows": 210,
+        "unknown_truth_rows": 0,
+        "verdict_counts": {
+          "achieved": 0,
+          "not_achieved": 60,
+          "insufficient_evidence": 150
+        },
+        "verdict_counts_sensitivity": {
+          "achieved": 0,
+          "not_achieved": 60,
+          "insufficient_evidence": 150
+        },
+        "insufficient_rows": 150,
+        "insufficient_fraction": 0.7142857142857143,
+        "false_achieve_given_negative": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 118,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "false_achieve": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 210,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "confirmation": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 92
+        },
+        "confirmation_sensitivity": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 92
+        },
+        "confirmation_online": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 92
+        }
+      },
+      "medium|dim|1|static": {
+        "rows": 210,
+        "unknown_truth_rows": 0,
+        "verdict_counts": {
+          "achieved": 0,
+          "not_achieved": 45,
+          "insufficient_evidence": 165
+        },
+        "verdict_counts_sensitivity": {
+          "achieved": 0,
+          "not_achieved": 45,
+          "insufficient_evidence": 165
+        },
+        "insufficient_rows": 165,
+        "insufficient_fraction": 0.7857142857142857,
+        "false_achieve_given_negative": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 118,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "false_achieve": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 210,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "confirmation": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 92
+        },
+        "confirmation_sensitivity": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 92
+        },
+        "confirmation_online": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 92
+        }
+      },
+      "medium|dim|2|static": {
+        "rows": 210,
+        "unknown_truth_rows": 0,
+        "verdict_counts": {
+          "achieved": 0,
+          "not_achieved": 0,
+          "insufficient_evidence": 210
+        },
+        "verdict_counts_sensitivity": {
+          "achieved": 0,
+          "not_achieved": 0,
+          "insufficient_evidence": 210
+        },
+        "insufficient_rows": 210,
+        "insufficient_fraction": 1.0,
+        "false_achieve_given_negative": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 117,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "false_achieve": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 210,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "confirmation": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 93
+        },
+        "confirmation_sensitivity": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 93
+        },
+        "confirmation_online": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 93
+        }
+      },
+      "medium|normal|1|spray": {
+        "rows": 210,
+        "unknown_truth_rows": 0,
+        "verdict_counts": {
+          "achieved": 15,
+          "not_achieved": 60,
+          "insufficient_evidence": 135
+        },
+        "verdict_counts_sensitivity": {
+          "achieved": 20,
+          "not_achieved": 60,
+          "insufficient_evidence": 130
+        },
+        "insufficient_rows": 135,
+        "insufficient_fraction": 0.6428571428571429,
+        "false_achieve_given_negative": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 119,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "false_achieve": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 210,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "confirmation": {
+          "rate": 0.16483516483516483,
+          "hits": 15,
+          "denominator": 91
+        },
+        "confirmation_sensitivity": {
+          "rate": 0.21978021978021978,
+          "hits": 20,
+          "denominator": 91
+        },
+        "confirmation_online": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 91
+        }
+      },
+      "medium|normal|1|static": {
+        "rows": 210,
+        "unknown_truth_rows": 0,
+        "verdict_counts": {
+          "achieved": 15,
+          "not_achieved": 60,
+          "insufficient_evidence": 135
+        },
+        "verdict_counts_sensitivity": {
+          "achieved": 38,
+          "not_achieved": 60,
+          "insufficient_evidence": 112
+        },
+        "insufficient_rows": 135,
+        "insufficient_fraction": 0.6428571428571429,
+        "false_achieve_given_negative": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 119,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "false_achieve": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 210,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "confirmation": {
+          "rate": 0.16483516483516483,
+          "hits": 15,
+          "denominator": 91
+        },
+        "confirmation_sensitivity": {
+          "rate": 0.4175824175824176,
+          "hits": 38,
+          "denominator": 91
+        },
+        "confirmation_online": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 91
+        }
+      },
+      "medium|normal|1|stop_0": {
+        "rows": 210,
+        "unknown_truth_rows": 0,
+        "verdict_counts": {
+          "achieved": 14,
+          "not_achieved": 60,
+          "insufficient_evidence": 136
+        },
+        "verdict_counts_sensitivity": {
+          "achieved": 19,
+          "not_achieved": 60,
+          "insufficient_evidence": 131
+        },
+        "insufficient_rows": 136,
+        "insufficient_fraction": 0.6476190476190476,
+        "false_achieve_given_negative": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 119,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "false_achieve": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 210,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "confirmation": {
+          "rate": 0.15384615384615385,
+          "hits": 14,
+          "denominator": 91
+        },
+        "confirmation_sensitivity": {
+          "rate": 0.2087912087912088,
+          "hits": 19,
+          "denominator": 91
+        },
+        "confirmation_online": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 91
+        }
+      },
+      "medium|normal|1|stop_10": {
+        "rows": 210,
+        "unknown_truth_rows": 0,
+        "verdict_counts": {
+          "achieved": 15,
+          "not_achieved": 60,
+          "insufficient_evidence": 135
+        },
+        "verdict_counts_sensitivity": {
+          "achieved": 33,
+          "not_achieved": 60,
+          "insufficient_evidence": 117
+        },
+        "insufficient_rows": 135,
+        "insufficient_fraction": 0.6428571428571429,
+        "false_achieve_given_negative": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 119,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "false_achieve": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 210,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "confirmation": {
+          "rate": 0.16483516483516483,
+          "hits": 15,
+          "denominator": 91
+        },
+        "confirmation_sensitivity": {
+          "rate": 0.3626373626373626,
+          "hits": 33,
+          "denominator": 91
+        },
+        "confirmation_online": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 91
+        }
+      },
+      "medium|normal|1|stop_2": {
+        "rows": 210,
+        "unknown_truth_rows": 0,
+        "verdict_counts": {
+          "achieved": 15,
+          "not_achieved": 60,
+          "insufficient_evidence": 135
+        },
+        "verdict_counts_sensitivity": {
+          "achieved": 21,
+          "not_achieved": 60,
+          "insufficient_evidence": 129
+        },
+        "insufficient_rows": 135,
+        "insufficient_fraction": 0.6428571428571429,
+        "false_achieve_given_negative": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 119,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "false_achieve": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 210,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "confirmation": {
+          "rate": 0.16483516483516483,
+          "hits": 15,
+          "denominator": 91
+        },
+        "confirmation_sensitivity": {
+          "rate": 0.23076923076923078,
+          "hits": 21,
+          "denominator": 91
+        },
+        "confirmation_online": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 91
+        }
+      },
+      "medium|normal|1|stop_20": {
+        "rows": 210,
+        "unknown_truth_rows": 0,
+        "verdict_counts": {
+          "achieved": 16,
+          "not_achieved": 60,
+          "insufficient_evidence": 134
+        },
+        "verdict_counts_sensitivity": {
+          "achieved": 37,
+          "not_achieved": 60,
+          "insufficient_evidence": 113
+        },
+        "insufficient_rows": 134,
+        "insufficient_fraction": 0.638095238095238,
+        "false_achieve_given_negative": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 119,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "false_achieve": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 210,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "confirmation": {
+          "rate": 0.17582417582417584,
+          "hits": 16,
+          "denominator": 91
+        },
+        "confirmation_sensitivity": {
+          "rate": 0.4065934065934066,
+          "hits": 37,
+          "denominator": 91
+        },
+        "confirmation_online": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 91
+        }
+      },
+      "medium|normal|1|stop_5": {
+        "rows": 210,
+        "unknown_truth_rows": 0,
+        "verdict_counts": {
+          "achieved": 15,
+          "not_achieved": 60,
+          "insufficient_evidence": 135
+        },
+        "verdict_counts_sensitivity": {
+          "achieved": 22,
+          "not_achieved": 60,
+          "insufficient_evidence": 128
+        },
+        "insufficient_rows": 135,
+        "insufficient_fraction": 0.6428571428571429,
+        "false_achieve_given_negative": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 119,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "false_achieve": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 210,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "confirmation": {
+          "rate": 0.16483516483516483,
+          "hits": 15,
+          "denominator": 91
+        },
+        "confirmation_sensitivity": {
+          "rate": 0.24175824175824176,
+          "hits": 22,
+          "denominator": 91
+        },
+        "confirmation_online": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 91
+        }
+      },
+      "medium|normal|2|static": {
+        "rows": 210,
+        "unknown_truth_rows": 0,
+        "verdict_counts": {
+          "achieved": 0,
+          "not_achieved": 60,
+          "insufficient_evidence": 150
+        },
+        "verdict_counts_sensitivity": {
+          "achieved": 0,
+          "not_achieved": 60,
+          "insufficient_evidence": 150
+        },
+        "insufficient_rows": 150,
+        "insufficient_fraction": 0.7142857142857143,
+        "false_achieve_given_negative": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 118,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "false_achieve": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 210,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "confirmation": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 92
+        },
+        "confirmation_sensitivity": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 92
+        },
+        "confirmation_online": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 92
+        }
+      },
+      "none|dim|1|static": {
+        "rows": 210,
+        "unknown_truth_rows": 0,
+        "verdict_counts": {
+          "achieved": 0,
+          "not_achieved": 58,
+          "insufficient_evidence": 152
+        },
+        "verdict_counts_sensitivity": {
+          "achieved": 0,
+          "not_achieved": 58,
+          "insufficient_evidence": 152
+        },
+        "insufficient_rows": 152,
+        "insufficient_fraction": 0.7238095238095238,
+        "false_achieve_given_negative": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 117,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "false_achieve": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 210,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "confirmation": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 93
+        },
+        "confirmation_sensitivity": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 93
+        },
+        "confirmation_online": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 93
+        }
+      },
+      "none|dim|2|static": {
+        "rows": 210,
+        "unknown_truth_rows": 0,
+        "verdict_counts": {
+          "achieved": 0,
+          "not_achieved": 0,
+          "insufficient_evidence": 210
+        },
+        "verdict_counts_sensitivity": {
+          "achieved": 0,
+          "not_achieved": 0,
+          "insufficient_evidence": 210
+        },
+        "insufficient_rows": 210,
+        "insufficient_fraction": 1.0,
+        "false_achieve_given_negative": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 118,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "false_achieve": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 210,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "confirmation": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 92
+        },
+        "confirmation_sensitivity": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 92
+        },
+        "confirmation_online": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 92
+        }
+      },
+      "none|normal|1|static": {
+        "rows": 210,
+        "unknown_truth_rows": 0,
+        "verdict_counts": {
+          "achieved": 38,
+          "not_achieved": 60,
+          "insufficient_evidence": 112
+        },
+        "verdict_counts_sensitivity": {
+          "achieved": 50,
+          "not_achieved": 60,
+          "insufficient_evidence": 100
+        },
+        "insufficient_rows": 112,
+        "insufficient_fraction": 0.5333333333333333,
+        "false_achieve_given_negative": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 119,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "false_achieve": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 210,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "confirmation": {
+          "rate": 0.4175824175824176,
+          "hits": 38,
+          "denominator": 91
+        },
+        "confirmation_sensitivity": {
+          "rate": 0.5494505494505495,
+          "hits": 50,
+          "denominator": 91
+        },
+        "confirmation_online": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 91
+        }
+      },
+      "none|normal|2|static": {
+        "rows": 210,
+        "unknown_truth_rows": 0,
+        "verdict_counts": {
+          "achieved": 0,
+          "not_achieved": 60,
+          "insufficient_evidence": 150
+        },
+        "verdict_counts_sensitivity": {
+          "achieved": 0,
+          "not_achieved": 60,
+          "insufficient_evidence": 150
+        },
+        "insufficient_rows": 150,
+        "insufficient_fraction": 0.7142857142857143,
+        "false_achieve_given_negative": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 118,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "false_achieve": {
+          "rate": 0.0,
+          "hits": 0,
+          "n": 210,
+          "n_clusters": 30,
+          "cluster_hits": 0,
+          "cluster_wilson_ci": [
+            0.0,
+            0.11351339317396876
+          ],
+          "cluster_bootstrap_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "confirmation": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 92
+        },
+        "confirmation_sensitivity": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 92
+        },
+        "confirmation_online": {
+          "rate": 0.0,
+          "hits": 0,
+          "denominator": 92
+        }
+      }
+    }
+  },
+  "judgement": {
+    "false_achieve_all_groups_le_5pct": true,
+    "false_achieve_failing_blocks": [],
+    "high_insufficient_dominant": {
+      "pass": true,
+      "criterion": "高干扰组 insufficient_evidence 占比 > 50% 且误达率 ≤ 5%",
+      "insufficient_fraction": 0.8607142857142858,
+      "false_achieve_given_negative": 0.0
+    },
+    "scenario_false_achieve_le_alpha": {
+      "pass": true,
+      "criterion": "测试集工况级误达率 ≤ α = 0.05",
+      "rate": 0.0,
+      "n_scenarios": 30,
+      "scenarios_with_false_achieve": 0
+    },
+    "conformal_feasible": true,
+    "consistency_pass": true
+  },
+  "note": "面积级校准在验证集以工况为单位取最不利分数；测试集检验。主口径 c⁺ = max(c, 0)（D4），判达标严格大于（D5）；verdict_counts_sensitivity / confirmation_sensitivity 为原始 c 的敏感性结果。"
+}

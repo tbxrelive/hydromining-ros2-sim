@@ -32,8 +32,12 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT/'src/hydromining_sim/scripts'))
 
 from algorithms.perception.config import PerceptionConfig  # noqa: E402
+from algorithms.perception.frames import (  # noqa: E402
+    backproject_depth, transform_points)
 from algorithms.perception.metrics import block_mean  # noqa: E402
 from algorithms.perception.pipeline import PerceptionSession  # noqa: E402
+from algorithms.perception.sensor_model import (  # noqa: E402
+    camera_image_quality, extinction)
 from algorithms.planning.surrogate import spray_target_tcp  # noqa: E402
 from experiments.common.large_env import make_reference_env  # noqa: E402
 from experiments.common.scenarios import as_shots, episode_seed  # noqa: E402
@@ -72,6 +76,8 @@ ORACLE_GOAL_FRACTION = .97
 # 阈值下方/上方区间（按真值达标比例）；下方半开、上方闭区间。
 SECTION_INTERVALS = {'below': (.80, .90), 'above': (.90, .95)}
 SECTION_LABELS = ('s0', 's50', 's100', 'below', 'above', 'hard')
+# v2.1 七类：near_above（5.E：旧 hard 类改名，接近阈值的达标样本，用于确认率）。
+SECTION_LABELS_V21 = SECTION_LABELS + ('near_above',)
 # 旧三断面沿用 stage 字段（0 / 0.5 / 1）；新断面无 stage，按 SECTION_LABELS 排序。
 SECTION_STAGE = {'s0': 0., 's50': .5, 's100': 1.}
 # 难判负样本：目标深度 0.96×required（5 cm 阈下 4.8 cm），推到 97% 面积。
@@ -336,9 +342,9 @@ def run_condition(env, scenario, stage_phis, counts, meta, cells_dir=None,
 def build_wall_envs(assets, split, walls, fidelity='L2', seed=0):
     """按墙面各建一个 L2 环境，供多个工况/干扰条件下复用。"""
     library = scenario_dict(split_scenarios(split))
-    return {wall: make_reference_env(assets, 0, fidelity, seed=seed, wall_seed=wall,
-                                     scenarios=library,
-                                     local_patch_extent=LOCAL_PATCH_EXTENT)
+    return {wall: install_observation_meta(make_reference_env(
+                assets, 0, fidelity, seed=seed, wall_seed=wall, scenarios=library,
+                local_patch_extent=LOCAL_PATCH_EXTENT))
             for wall in walls}
 
 
@@ -350,6 +356,86 @@ def _config_for(env, overrides):
     config.update(E3_PERCEPTION)
     config.update(overrides)
     return PerceptionConfig.from_dict(config)
+
+
+# ---- 在线退化元数据（E3-v2.1 5.D：sigma_source=degradation） ----
+# 快照元数据由实验层写入、感知管线只读：相机亮度/对比度用 camera_image_quality
+# 代替真实图像统计（局限：仿真无 RGB 通道）；喷射状态与停喷时间来自条件表。
+# 管线不访问仿真器内部状态，见 perception/degradation.py。
+_META_RAY_STRIDE = 16  # t_mean 估算的像素抽样步长（性能取舍，非精度口径）
+
+
+def set_spray_state(env, mist, mist_t_on, mist_t_off=None):
+    """记录喷射状态与停喷后时间（只写环境属性，供快照元数据读取）。
+
+    约定与 frame_degradation_features 一致：喷射中或从未喷射 t_off=inf。
+    mist_t_off 为 None 表示仍在喷射（或从未喷射）；有限值表示停喷后秒数。
+    """
+    active = bool(mist is not None and mist_t_on > 0 and mist_t_off is None)
+    stopped = bool(mist is not None and mist_t_on > 0 and mist_t_off is not None)
+    env.spray_active_ = active
+    env.spray_t_off_ = float(mist_t_off) if stopped else float('inf')
+
+
+def observation_meta(env, snapshot):
+    """单帧快照的退化元数据：亮度/对比度/喷射状态/停喷后时间。
+
+    t_mean 按 environment.degrade_snapshot 的约定：平均单程透过率
+    exp(−(β·r + od))，β=extinction(visibility)，od 为雾团光学厚度（world 系
+    射线，与 surrogate.render_depth 的雾口径一致）；只对抽样射线计算以控成本。
+    """
+    lighting = getattr(env, 'lighting_', 'normal')
+    depth = np.asarray(snapshot['depth'], float)
+    points = backproject_depth(depth, snapshot['K'])
+    ranges = np.linalg.norm(points, axis=-1)
+    sample_range = ranges[::_META_RAY_STRIDE, ::_META_RAY_STRIDE]
+    valid = np.isfinite(sample_range) & (sample_range > 0)
+    if valid.any():
+        beta = extinction(getattr(env, 'visibility_', np.inf))
+        rr = sample_range[valid]
+        od = 0.0
+        mist = getattr(env, 'mist_', None)
+        amplitude = float(getattr(env, 'mist_amplitude_', 0.))
+        if mist is not None and amplitude > 0.:
+            # 传感器系命中点 → world 射线（原点为相机位置），雾光学厚度同渲染口径。
+            sub = points[::_META_RAY_STRIDE, ::_META_RAY_STRIDE][valid]
+            pose = np.asarray(snapshot['tf_depth'], float)
+            world = transform_points(sub, pose)
+            origin = np.broadcast_to(pose[:3], world.shape)
+            directions = (world - origin) / rr[:, None]
+            t_on = float(getattr(env, 'mist_t_on_', 0.))
+            od = mist.optical_depth(origin, directions, rr,
+                                    amplitude=amplitude, t_on=t_on)
+        t_mean = float(np.mean(np.exp(-(beta * rr + od))))
+    else:
+        t_mean = 1.0
+    brightness, contrast = camera_image_quality(lighting, t_mean)
+    return {'brightness': brightness, 'contrast': contrast,
+            'spray_active': bool(getattr(env, 'spray_active_', False)),
+            't_off': float(getattr(env, 'spray_t_off_', np.inf))}
+
+
+def install_observation_meta(env):
+    """给环境挂观测元数据钩子：`_observe_snapshots` 产出的快照追加 `meta` 键。
+
+    基线快照在 env.reset 内部生成（rl_env 不可改），不经实验层显式调用点，
+    故统一在观测入口挂钩写入。挂钩只做纯计算（不耗随机数），fixed σ 路径
+    输出与不挂钩逐位一致。
+    """
+    if getattr(env, 'observation_meta_installed_', False):
+        return env
+    original = env._observe_snapshots
+
+    def annotated(names, frames=3, stamp=0):
+        groups = original(names, frames=frames, stamp=stamp)
+        for group in groups:
+            for snapshot in group:
+                snapshot['meta'] = observation_meta(env, snapshot)
+        return groups
+
+    env._observe_snapshots = annotated
+    env.observation_meta_installed_ = True
+    return env
 
 
 # ---- 工况级并行与断面几何缓存 ----
@@ -396,9 +482,9 @@ def _worker_env(wall):
     if env is None:
         if len(envs) >= 2:
             envs.pop(next(iter(envs)))
-        env = make_reference_env(_WORKER['assets'], 0, 'L2', seed=_WORKER['seed'],
-                                 wall_seed=wall, scenarios=_WORKER['library'],
-                                 local_patch_extent=LOCAL_PATCH_EXTENT)
+        env = install_observation_meta(make_reference_env(
+            _WORKER['assets'], 0, 'L2', seed=_WORKER['seed'], wall_seed=wall,
+            scenarios=_WORKER['library'], local_patch_extent=LOCAL_PATCH_EXTENT))
         envs[wall] = env
     return env
 
@@ -644,11 +730,13 @@ def select_interval_sections(truth_fractions):
             'above': min(above, key=lambda i: truth_fractions[i]) if above else None}
 
 
-def assemble_sections(legacy, shots, hard, legacy_counts=None):
-    """装配六类断面（缺失如实记录），返回 (sections, missing)。
+def assemble_sections(legacy, shots, hard, legacy_counts=None, near_above=None):
+    """装配断面（缺失如实记录），返回 (sections, missing)。
 
     sections[label] 含 phi、累计发数与来源；legacy 断面的 truth_fraction 由
     生成 worker 在恢复几何后精确计算。
+    near_above（5.E：旧 hard 类改名，接近阈值的达标样本，用于确认率）为可选
+    参数：传入轨迹时装配 near_above 断面，缺省（None）时保持旧六类行为不变。
     """
     sections, missing = {}, {}
     for label, index in (('s0', 0), ('s50', 1), ('s100', 2)):
@@ -678,6 +766,17 @@ def assemble_sections(legacy, shots, hard, legacy_counts=None):
             'source': 'hard'}
     else:
         missing['hard'] = '难判负轨迹为空'
+    if near_above is not None:
+        # near_above：接近阈值的达标样本（决策 D6）。轨迹约定同 hard：
+        # phis[-1] 为选中快照（生成端在末尾追加选中发的副本）。
+        if near_above['phis']:
+            sections['near_above'] = {
+                'phi': near_above['phis'][-1],
+                'sprays_applied': float(near_above['counts'][-1]),
+                'truth_fraction': float(near_above['truth_fractions'][-1]),
+                'source': 'near_above'}
+        else:
+            missing['near_above'] = 'near_above 轨迹为空'
     return sections, missing
 
 
@@ -746,9 +845,10 @@ def _section_env(split, wall):
     if env is None:
         if len(envs) >= 2:
             envs.pop(next(iter(envs)))
-        env = make_reference_env(_SECTION['assets'], 0, 'L2', wall_seed=wall,
-                                 scenarios=scenario_dict(split_scenarios(split)),
-                                 local_patch_extent=LOCAL_PATCH_EXTENT)
+        env = install_observation_meta(make_reference_env(
+            _SECTION['assets'], 0, 'L2', wall_seed=wall,
+            scenarios=scenario_dict(split_scenarios(split)),
+            local_patch_extent=LOCAL_PATCH_EXTENT))
         envs[key] = env
     return env
 
@@ -905,13 +1005,30 @@ def run_section_generation(assets, output, splits=('val', 'test'), supplement_co
     return rows, summary
 
 
+def _selected_shot_index(path):
+    """读取 hard 轨迹的选中发下标；无该字段（旧缓存）按 0 处理（视为有效）。"""
+    try:
+        with np.load(path) as data:
+            if 'selected_index' in data:
+                return int(data['selected_index'])
+    except Exception:  # noqa: BLE001
+        pass
+    return 0
+
+
 def load_scenario_sections(cache_dir, split, scenario_name, shape, section_dir=None):
-    """只读装配六类断面（缺失跳过），按 SECTION_LABELS 顺序返回列表与缺失表。
+    """只读装配断面（缺失跳过），按 SECTION_LABELS_V21 顺序返回列表与缺失表。
 
     cache_dir 读旧 S0/S50/S100；section_dir 读新轨迹（默认同 cache_dir）。
+    v2.1（section_dir 与 cache_dir 不同，如 sections_v2.1）时：
+    hard 只认 section_dir 的新难判负轨迹，**不**回落旧 hard（旧 hard 的语义是
+    near_above，回落会把达标样本混进难判负类别，F2）；near_above 优先读
+    section_dir 的补生成缓存，缺失时用旧 hard 缓存（决策 D6：旧 hard 改名
+    near_above，旧文件不删不改）。
     """
-    section_dir = Path(section_dir) if section_dir is not None else Path(cache_dir)
-    legacy_path = Path(cache_dir)/split/f'{scenario_name}.npz'
+    cache_dir = Path(cache_dir)
+    section_dir = Path(section_dir) if section_dir is not None else cache_dir
+    legacy_path = cache_dir/split/f'{scenario_name}.npz'
     legacy, counts = None, None
     if legacy_path.exists():
         try:
@@ -923,39 +1040,73 @@ def load_scenario_sections(cache_dir, split, scenario_name, shape, section_dir=N
                 legacy, counts = None, None
         except Exception:  # noqa: BLE001
             legacy, counts = None, None
-    shots = load_section_cache(
-        section_cache_path(scenario_name, split, section_dir, 'shots'), 'shots', shape)
-    hard = load_section_cache(
-        section_cache_path(scenario_name, split, section_dir, 'hard'), 'hard', shape)
-    sections, missing = assemble_sections(legacy, shots, hard, counts)
+    def _load_kind(kind, fallback=True, require_selected=False):
+        # section_dir 优先（如 sections_v2.1 的新 hard）；fallback=True 时缺失
+        # 回落 cache_dir 旧缓存（shots 的旧续跑轨迹仍可复用）。section_dir 与
+        # cache_dir 相同时行为与旧版一致。require_selected=True 时，
+        # selected_index<0 的轨迹（条件凑不上、未选中任何一发）按缺失处理，
+        # 不能把末发几何当成难判负断面消费。
+        directories = (section_dir, cache_dir) if fallback else (section_dir,)
+        for directory in directories:
+            path = section_cache_path(scenario_name, split, directory, kind)
+            trajectory = load_section_cache(path, kind, shape)
+            if trajectory is not None:
+                if require_selected and _selected_shot_index(path) < 0:
+                    continue
+                return trajectory
+        return None
+    shots = _load_kind('shots')
+    hard = _load_kind('hard', fallback=section_dir == cache_dir,
+                      require_selected=True)
+    near_above = _load_kind('near_above', fallback=False)
+    if near_above is None and section_dir != cache_dir:
+        # 旧 hard 轨迹（目标 4.8 cm、97% 面积）是 near_above 的来源（5.E 缓存契约）。
+        near_above = load_section_cache(
+            section_cache_path(scenario_name, split, cache_dir, 'hard'), 'hard', shape)
+    if near_above is None:
+        # 显式传空轨迹：装配层如实记录 missing，不静默丢类别。
+        near_above = {'phis': [], 'counts': [], 'truth_fractions': [],
+                      'through_cut': False, 'shots': 0}
+    sections, missing = assemble_sections(legacy, shots, hard, counts, near_above)
     ordered = [(label, sections[label]['phi'], sections[label]['sprays_applied'])
-               for label in SECTION_LABELS if label in sections]
+               for label in SECTION_LABELS_V21 if label in sections]
     return ordered, missing
 
 
 def run_sections_condition(env, scenario, sections, meta, cells_dir=None,
                            lighting='normal', mist=None, mist_amplitude=1.0,
-                           mist_t_on=0.0, lidar_false_return_gain=1.0, reset=True):
-    """一个条件：六类断面逐个恢复几何并观测（s0 用 reset 状态）。
+                           mist_t_on=0.0, mist_t_off=None,
+                           lidar_false_return_gain=1.0, reset=True,
+                           baseline_phi=None):
+    """一个条件：七类断面逐个恢复几何并观测（s0 用喷射前基线几何）。
 
     观测条件（光照、动态水雾阶段、双回波折减）通过环境属性透传给快照；
-    默认值与改动前一致。reset=False 时复用当前会话基线（同一"等级×光照×
+    默认值与改动前一致。mist_t_off 为停喷后秒数（None=仍在喷射/从未喷射），
+    与 mist_t_on 一起进快照元数据（喷射状态、停喷时间，D2 第 4 条）。
+    reset=False 时复用当前会话基线（同一"等级×光照×
     噪声档"下不同动态阶段共享喷射前基线，动态阶段只改变当前观测）。
+    此时 s0 行必须显式恢复 baseline_phi（调用方在 reset 后取得的喷射前几何），
+    否则会沿用上一阶段末断面的几何，污染 fog 设计后续阶段的 s0 行。
     """
     env.lighting_ = lighting
     env.mist_ = mist
     env.mist_amplitude_ = float(mist_amplitude)
     env.mist_t_on_ = float(mist_t_on)
+    set_spray_state(env, mist, float(mist_t_on), mist_t_off)
     env.lidar_false_return_gain_ = float(lidar_false_return_gain)
     meta = {**meta, 'lighting': lighting, 'mist_amplitude': float(mist_amplitude)}
     if reset:
         reset_scenario(env, meta['seed'], scenario.name)
+        baseline_phi = env.world_.snapshot_phi()
     records = []
     stage_of = {'s0': 0., 's50': .5, 's100': 1.}
     tag = (f"{meta['variant']}_{meta['level']}_{meta['lighting']}_"
            f"{meta['noise_gear']:g}_{meta['fog_phase']}_{scenario.name}")
     for order, (label, phi, sprays) in enumerate(sections):
-        if label != 's0':
+        if label == 's0':
+            if baseline_phi is not None:
+                env.world_.restore(baseline_phi)
+        else:
             env.world_.restore(phi)
         evaluated = env.session_.evaluate(
             env._observe_snapshots(OBSERVE_SET, stamp=200 + 100*order))
@@ -971,17 +1122,20 @@ def run_sections_condition(env, scenario, sections, meta, cells_dir=None,
 
 def run_variants_condition(env, scenario, sections, variants, meta, cells_dir=None,
                            lighting='normal', mist=None, mist_amplitude=1.0,
-                           mist_t_on=0.0, lidar_false_return_gain=1.0):
+                           mist_t_on=0.0, mist_t_off=None,
+                           lidar_false_return_gain=1.0):
     """同一批渲染快照喂给多个变体（第 5 节第 6 条：后处理变体不重新渲染）。
 
     每个断面只渲染一次；每个变体建独立的 PerceptionSession，共用同一份
-    基线快照与断面快照流。观测条件与单变体路径一致。
+    基线快照与断面快照流。观测条件与单变体路径一致（mist_t_off 语义同
+    run_sections_condition，进快照元数据）。
     """
     env.lighting_ = lighting
     # 基线为喷射前、无雾；动态水雾只作用于断面的当前观测（与单变体路径一致）。
     env.mist_ = None
     env.mist_amplitude_ = 0.
     env.mist_t_on_ = 0.
+    set_spray_state(env, None, 0., None)
     env.lidar_false_return_gain_ = float(lidar_false_return_gain)
     meta = {**meta, 'lighting': lighting, 'mist_amplitude': float(mist_amplitude)}
     reset_scenario(env, meta['seed'], scenario.name)
@@ -990,6 +1144,7 @@ def run_variants_condition(env, scenario, sections, variants, meta, cells_dir=No
     env.mist_ = mist
     env.mist_amplitude_ = float(mist_amplitude)
     env.mist_t_on_ = float(mist_t_on)
+    set_spray_state(env, mist, float(mist_t_on), mist_t_off)
     frames = {}
     for order, (label, phi, _) in enumerate(sections):
         if label != 's0':
@@ -1028,7 +1183,7 @@ _SECTION_MATRIX = {}
 
 
 def _matrix_bootstrap(assets, split, level_names, lighting_names, gears, phases,
-                      cache_dir, section_dir, output):
+                      cache_dir, section_dir, output, overrides=None, variant='full'):
     from experiments.common.interference import load_levels
     levels_all = load_levels()
     scenario_list = split_scenarios(split)
@@ -1043,6 +1198,7 @@ def _matrix_bootstrap(assets, split, level_names, lighting_names, gears, phases,
         'lighting': tuple(lighting_names), 'gears': tuple(gears),
         'phases': tuple(phases), 'cache_dir': Path(cache_dir),
         'section_dir': Path(section_dir), 'cells_dir': Path(output)/'cells',
+        'overrides': dict(overrides or {}), 'variant': variant,
         'envs': {}})
     Path(output, 'cells').mkdir(parents=True, exist_ok=True)
     return _SECTION_MATRIX['names']
@@ -1054,9 +1210,10 @@ def _matrix_env(wall):
     if env is None:
         if len(envs) >= 2:
             envs.pop(next(iter(envs)))
-        env = make_reference_env(_SECTION_MATRIX['assets'], 0, 'L2', wall_seed=wall,
-                                 scenarios=_SECTION_MATRIX['library'],
-                                 local_patch_extent=LOCAL_PATCH_EXTENT)
+        env = install_observation_meta(make_reference_env(
+            _SECTION_MATRIX['assets'], 0, 'L2', wall_seed=wall,
+            scenarios=_SECTION_MATRIX['library'],
+            local_patch_extent=LOCAL_PATCH_EXTENT))
         envs[wall] = env
     return env
 
@@ -1068,7 +1225,7 @@ def _matrix_scenario(name):
     index = scenario_index(name)
     wall = state['walls'][index % len(state['walls'])]
     env = _matrix_env(wall)
-    env.perception_ = _config_for(env, {})
+    env.perception_ = _config_for(env, state.get('overrides') or {})
     # 先 reset 一次建立会话参考系（frame_），再读缓存与锚定雾团；
     # 每个条件内部还会 reset 一次以重建该条件下的基线。
     env.noise_scale_ = 0.
@@ -1094,30 +1251,41 @@ def _matrix_scenario(name):
                 env.mist_ = None
                 env.mist_amplitude_ = 0.
                 env.mist_t_on_ = 0.
+                set_spray_state(env, None, 0., None)
                 reset_scenario(env, episode_seed(state['split'], name, 0), name)
+                # 记录喷射前几何：后续动态阶段的 s0 行显式恢复它，
+                # 避免沿用上一阶段末断面的几何（fog 设计 s0 污染）。
+                baseline_phi = env.world_.snapshot_phi()
                 for phase, t_on, t_off in state['phases']:
                     amplitude = 0. if t_on is None else mist.amplitude(t_on, t_off)
                     meta = {'level': level_name, 'noise_gear': gear,
-                            'variant': 'full', 'wall': wall, 'fog_phase': phase,
+                            'variant': state.get('variant', 'full'), 'wall': wall,
+                            'fog_phase': phase,
                             'seed': episode_seed(state['split'], name, 0)}
                     records.extend(run_sections_condition(
                         env, scenario, sections, meta, state['cells_dir'],
                         lighting=lighting,
                         mist=None if t_on is None else mist,
                         mist_amplitude=amplitude,
-                        mist_t_on=0. if t_on is None else t_on, reset=False))
+                        mist_t_on=0. if t_on is None else t_on,
+                        mist_t_off=t_off, reset=False,
+                        baseline_phi=baseline_phi))
     return name, records, {'missing': missing}
 
 
 def run_sections_matrix(assets, split, levels, lighting, gears, output, cache_dir,
                         section_dir=None, phases=FOG_PHASES, workers=1, limit=None,
-                        progress=print, write=True):
-    """断面观测矩阵；返回 (records, summary)。长跑由用户启动。"""
+                        progress=print, write=True, overrides=None, variant='full'):
+    """断面观测矩阵；返回 (records, summary)。长跑由用户启动。
+
+    overrides 为 PerceptionConfig 覆盖（如 {'sigma_source': 'degradation'}），
+    只影响感知配置，不改变几何与渲染；variant 写入记录的变体名。
+    """
     output = Path(output)
     section_dir = Path(section_dir) if section_dir is not None else Path(cache_dir)
     init_args = (str(assets), split, list(levels), list(lighting),
                  [float(gear) for gear in gears], tuple(phases), str(cache_dir),
-                 str(section_dir), str(output))
+                 str(section_dir), str(output), dict(overrides or {}), variant)
     names = [scenario.name for scenario in split_scenarios(split)]
     if limit is not None:
         names = names[:limit]

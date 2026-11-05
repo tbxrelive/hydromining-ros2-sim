@@ -320,6 +320,46 @@ def confirmation_rate(verdicts, truths):
             'hits': hits, 'denominator': denominator}
 
 
+def confusion_matrix_3class(truths, verdicts, clusters):
+    """三分类混淆矩阵（真值 2 类 × 判决 3 类），每格给行数与按工况聚类的 Wilson 区间。
+
+    聚类区间沿用 clustered_rate 的口径：每个工况一票（该工况是否有样本落入
+    本格），分母是工况数而不是样本数。真值为 'unknown'（贯穿终止、真值缺失）
+    的样本不进矩阵，调用方需先剔除并单独报数。
+
+    Returns:
+        字典：'rows' 样本数、'truth_classes'/'verdict_classes' 固定类别顺序、
+        'matrix'：{真值: {判决: {rows, rate, n_clusters, cluster_wilson_ci}}}。
+        'rate' 为该格占本组全部样本的比例；无样本时为 None。
+    """
+    truth = np.asarray(truths, object)
+    verdict = np.asarray(verdicts, object)
+    label = np.asarray(clusters)
+    if truth.shape != verdict.shape or truth.shape != label.shape or truth.ndim != 1:
+        raise ValueError('truths, verdicts and clusters must be aligned 1-D arrays')
+    truth_classes = ('achieved', 'not_achieved')
+    verdict_classes = ('achieved', 'not_achieved', 'insufficient_evidence')
+    if not np.isin(truth, truth_classes).all():
+        raise ValueError('truths must be achieved or not_achieved; drop unknown rows first')
+    if not np.isin(verdict, verdict_classes).all():
+        raise ValueError('unexpected verdict label')
+    keys = np.unique(label) if label.size else np.array([])
+    matrix = {}
+    for name in truth_classes:
+        matrix[name] = {}
+        for status in verdict_classes:
+            hit = (truth == name) & (verdict == status)
+            cluster_hits = int(sum(hit[label == key].any() for key in keys))
+            matrix[name][status] = {
+                'rows': int(hit.sum()),
+                'rate': float(hit.mean()) if truth.size else None,
+                'n_clusters': int(len(keys)),
+                'cluster_wilson_ci': wilson_ci(cluster_hits, len(keys)) if len(keys) else None,
+            }
+    return {'rows': int(truth.size), 'truth_classes': list(truth_classes),
+            'verdict_classes': list(verdict_classes), 'matrix': matrix}
+
+
 def mcnemar_test(left, right):
     """McNemar 精确检验（第 5 节第 5 条）：同一批样本的配对 0/1 结果。
 
@@ -371,20 +411,23 @@ def cluster_permutation_test(values_a, values_b, clusters, resamples=4000, seed=
             'n': int(a.size), 'n_clusters': int(len(unique)), 'resamples': resamples}
 
 
-def conformal_margin(scores, alpha=0.05):
+def conformal_margin(scores, alpha=0.05, required_fraction=0.9):
     """面积级保形校准（第 5 节第 7 条）：选面积裕量 c 控制工况级误达率。
 
     Args:
         scores: 每个工况一个"最不利分数"——该工况真值未达标断面中
             (fraction_lower − required_fraction) 的最大值（无未达标断面时
-            传 −inf 或 −1）。误达发生当且仅当某断面分数 > c。
+            传 −inf 或 −1）。判达标与误达的语义统一为**分数 > c**（D5）：
+            分数恰等于 c 的断面（含最大验证分数本身）不判达标。
         alpha: 工况级误达率上限。
+        required_fraction: 任务定义的达标面积比例（默认 0.90）。
 
     Returns:
-        字典：'margin_c' 裕量（判 achieved 需 fraction_lower ≥ required_fraction + c，
-        即分数 > c 才判达标）、'k' 用第 k 小的分数、'n' 工况数、'feasible'：
-        k = ceil((n+1)(1−α)) ≤ n 才可行（α=0.05 时需 n ≥ 19，与修订计划 3.5
-        节一致）；不可行时 margin_c 为 inf。ceil 里减 1e-9 抵消浮点误差，
+        字典：'margin_c' 裕量（判 achieved 需 fraction_lower >
+        required_fraction + c）、'effective_threshold' = required_fraction + margin_c
+        （判达标用的 fraction_lower 门槛）、'k' 用第 k 小的分数、'n' 工况数、
+        'feasible'：k = ceil((n+1)(1−α)) ≤ n 才可行（α=0.05 时需 n ≥ 19，与修订
+        计划 3.5 节一致）；不可行时 margin_c 为 inf。ceil 里减 1e-9 抵消浮点误差，
         保证 (n+1)(1−α) 恰为整数时（如 n=19, α=0.05）不被抬高一档。
     """
     data = np.asarray(scores, float)
@@ -392,9 +435,13 @@ def conformal_margin(scores, alpha=0.05):
         raise ValueError('scores must be a non-empty 1-D array')
     if not 0 < alpha < 1:
         raise ValueError('invalid alpha')
+    if not 0 < required_fraction <= 1:
+        raise ValueError('invalid required fraction')
     n = int(data.size)
     k = int(np.ceil((n + 1)*(1 - alpha) - 1e-9))
     order = np.sort(data)
     feasible = k <= n
-    return {'margin_c': float(order[k-1]) if feasible else float('inf'),
+    margin_c = float(order[k-1]) if feasible else float('inf')
+    return {'margin_c': margin_c,
+            'effective_threshold': float(required_fraction + margin_c),
             'k': k, 'n': n, 'alpha': float(alpha), 'feasible': bool(feasible)}

@@ -1,15 +1,38 @@
-# E3.1 重建精度（E3-v2）：背景等级 × 光照 × 噪声档 × 六类断面 + 动态水雾阶段
+# E3.1 重建精度（E3-v2 / v2.1）：背景等级 × 光照 × 噪声档 × 七类断面 + 动态水雾阶段
 # 修订原因：第一版样本过于容易，传感器模型没有体现不同的退化机制。
+# v2.1（补正计划 D6/5.E）：hard 类重定义为难判负样本，旧 hard 改名 near_above。
 experiment: E3.1
-revision: E3-v2
+revision: E3-v2.1
 split: test             # 墙面 20–25；验证 30–32（≥30 工况）、训练 10–19 互不重叠
 factors:
   background_levels: [none, low, medium, high]   # 能见度 inf/120/30/8 m
-  lighting: [normal, dark]
+  lighting: [normal, dim]
   noise_gears: [1.0, 2.0]
-  sections: [s0, s50, s100, below, above, hard]
+  sections: [s0, s50, s100, below, above, hard, near_above]
   fog_phases_s: [spraying, 0, 2, 5, 10, 20]      # 喷射中 + 停喷后 5 个时刻
 metrics: [rmse_m, p95_m, valid_fraction, coverage_raw, confirmation_rate]
 truth_alignment: 0.005 m 真值经 block_mean 2x2 降到 0.01 m 感知网格后逐格比较
 criterion: 每组（背景 × 光照 × 噪声档 × 动态阶段）≥30 个样本；RMSE、P95、有效覆盖、确认率的表格完整
 min_samples_per_group: 30
+
+# ---- v2.1 断面定义（补正计划 5.E，修正 F2）----
+sections_v2_1:
+  hard:                       # 新难判负样本（必须真值未达标）
+    truth_fraction: [0.70, 0.90)   # 任务区内真值退缩 ≥5 cm 的面积比例，半开区间
+    near_band_cm: [4.5, 5.0)       # 近阈值带：真值退缩量在此区间
+    near_basis: deficit            # 近阈值面积占「未达标面积」的比例 ≥ 30%
+    near_threshold: 0.30
+    # 口径说明（主代理裁决，2026-11-04）：5.E.1 两条字面条件（近阈值面积占
+    # 任务区 ≥30% 与达标 ≥70%）联合不可满足——近阈值带与达标区互斥、相加
+    # ≥100%，只在零测度边界成立。deficit 口径保留"每格都接近阈值"的语义
+    # （未达标格子中至少三成贴近阈值），region 字面口径保留为对照
+    # （--near-basis region，预计 hard 类为空，属 5.E.3 的如实报告）。
+    generation: 从 S50 出发贪心喷射，目标深度 4.6 cm（target_factor=0.92），
+      逐发保存快照，取同时满足两个条件且达标比例最大的一发；
+      选中快照追加到轨迹末尾（消费端读 phis[-1]）。
+  near_above:                 # 旧 hard 类改名（决策 D6），接近阈值的达标样本，用于确认率
+    source: 旧 hard 轨迹缓存（不删不改；旧缓存缺失时按旧定义补生成）
+    generation: 从 S50 出发贪心喷射，目标深度 4.8 cm（target_factor=0.96），
+      停止口径 97% 面积（goal_fraction=0.97）
+  cache: results/thesis/E3.cache/sections_v2.1/（R1 生成；R3/R4 经
+    --section-dir 消费；v2.1 模式下 hard 不回落旧 hard 缓存）

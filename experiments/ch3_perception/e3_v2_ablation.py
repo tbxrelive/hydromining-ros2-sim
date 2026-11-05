@@ -1,8 +1,10 @@
 """E3.2-v2 消融与基线（P4）：同一批渲染快照喂多个变体。
 
-变体（可用）：full / camera_only / lidar_only / no_filter / single_frame /
-no_sigma（修正后的单变量"去 σ"）。固定权重融合与逐格判决尚未实现，按计划
-在 02 总结中记录为待补项，不在此脚本伪造。
+变体（v2.1）：full（sigma_source=degradation + model_variance_mode=noise_aware，
+退化感知 σ 与模型方差语义修正）/ fixed_weight（sigma_source=fixed，旧完整方法，
+逐位等于旧管线）/ camera_only / lidar_only / no_filter / single_frame / no_sigma
+（修正后的单变量"去 σ"）。除 fixed_weight 外都基于新的 full；逐格判决变体
+（cellwise）由离线分析脚本在 cells/*.npz 上补，不在采集层伪造。
 
 条件（代表性组合，不全交叉）：
     medium|normal|1|static、medium|normal|1|spray、
@@ -10,8 +12,11 @@ no_sigma（修正后的单变量"去 σ"）。固定权重融合与逐格判决�
     high|normal|1|static、high|dim|1|static
 
 命令：
+    # 冒烟（≤ 2 个工况，输出 /tmp）
+    python experiments/ch3_perception/e3_v2_ablation.py --smoke
+    # 正式（长跑，由用户启动）
     python experiments/ch3_perception/e3_v2_ablation.py --workers 10 \
-        --output results/thesis/E3.2/v2/collect
+        --output results/thesis/E3.2/v2.1/collect
 """
 import argparse
 import json
@@ -34,12 +39,22 @@ from experiments.common.stats import (  # noqa: E402
 ASSETS = ROOT/'results/thesis/E2.5/assets'
 CACHE_DIR = ROOT/'results/thesis/E3.cache'
 VARIANTS = {
-    'full': {},
-    'camera_only': {'sensors': 'camera'},
-    'lidar_only': {'sensors': 'lidar'},
-    'no_filter': {'filter_mode': 'none'},
-    'single_frame': {'filter_mode': 'single_frame'},
-    'no_sigma': {'assessment_mode': 'fixed'},
+    # 完整方法：退化感知 σ（σ_基础 × g(可观测特征)，5.D）+ 模型方差语义修正
+    # （noise_aware：不把测量噪声当模型不确定性，代理 C 诊断 2，消除 F8 反转伪象）。
+    'full': {'sigma_source': 'degradation', 'model_variance_mode': 'noise_aware'},
+    # 旧完整方法（固定权重融合 + legacy 模型方差），消融基线
+    # （D1：旧 v2 数据即此基线，不浪费）。
+    'fixed_weight': {},
+    'camera_only': {'sigma_source': 'degradation', 'model_variance_mode': 'noise_aware',
+                    'sensors': 'camera'},
+    'lidar_only': {'sigma_source': 'degradation', 'model_variance_mode': 'noise_aware',
+                   'sensors': 'lidar'},
+    'no_filter': {'sigma_source': 'degradation', 'model_variance_mode': 'noise_aware',
+                  'filter_mode': 'none'},
+    'single_frame': {'sigma_source': 'degradation', 'model_variance_mode': 'noise_aware',
+                     'filter_mode': 'single_frame'},
+    'no_sigma': {'sigma_source': 'degradation', 'model_variance_mode': 'noise_aware',
+                 'assessment_mode': 'fixed'},
 }
 CONDITIONS = (('medium', 'normal', 'static'), ('medium', 'normal', 'spray'),
               ('medium', 'dim', 'static'), ('medium', 'dim', 'spray'),
@@ -47,9 +62,10 @@ CONDITIONS = (('medium', 'normal', 'static'), ('medium', 'normal', 'spray'),
 _WORK = {}
 
 
-def _bootstrap(assets, split, cache_dir, output):
+def _bootstrap(assets, split, cache_dir, output, section_dir=None):
     _WORK.clear()
     _WORK.update({'assets': assets, 'split': split, 'cache_dir': Path(cache_dir),
+                  'section_dir': Path(section_dir) if section_dir else Path(cache_dir),
                   'cells_dir': Path(output)/'cells', 'envs': {},
                   'levels': load_levels(),
                   'scenarios': {s.name: s for s in pe.split_scenarios(split)},
@@ -68,6 +84,7 @@ def _env(wall):
                                     scenarios=pe.scenario_dict(
                                         list(_WORK['scenarios'].values())),
                                     local_patch_extent=pe.LOCAL_PATCH_EXTENT)
+        pe.install_observation_meta(env)
         envs[wall] = env
     return env
 
@@ -84,7 +101,7 @@ def _scenario(name):
     pe.reset_scenario(env, pe.episode_seed(state['split'], name, 0), name)
     shape = env.world_.simulation_.grid.phi.shape
     sections, missing = pe.load_scenario_sections(
-        state['cache_dir'], state['split'], name, shape, state['cache_dir'])
+        state['cache_dir'], state['split'], name, shape, state['section_dir'])
     if not sections:
         return name, []
     mist = WaterMist(impact=env.frame_.origin, normal=env.normal_,
@@ -135,9 +152,19 @@ def main():
     parser.add_argument('--workers', type=int, default=1)
     parser.add_argument('--limit', type=int, default=None)
     parser.add_argument('--cache-dir', default=str(CACHE_DIR))
-    parser.add_argument('--output', default=str(ROOT/'results/thesis/E3.2/v2/collect'))
+    parser.add_argument('--section-dir', default=None,
+                        help='新断面缓存目录（如 sections_v2.1）；默认同 --cache-dir')
+    parser.add_argument('--output', default=None)
+    parser.add_argument('--smoke', action='store_true',
+                        help='冒烟：1 个工况、1 进程、输出 /tmp')
     args = parser.parse_args()
-    init_args = (str(ASSETS), args.split, args.cache_dir, args.output)
+    if args.smoke:
+        args.limit = 1
+        args.workers = 1
+    output = Path(args.output or (
+        '/tmp/e3v2_ablation_smoke' if args.smoke
+        else ROOT/'results/thesis/E3.2/v2.1/collect'))
+    init_args = (str(ASSETS), args.split, args.cache_dir, str(output), args.section_dir)
     names = [s.name for s in pe.split_scenarios(args.split)]
     if args.limit is not None:
         names = names[:args.limit]
@@ -162,11 +189,10 @@ def main():
             records.extend(rows)
             print(f'[{name}] 完成（{index}/{len(serial)}），'
                   f'累计 {time.monotonic()-started:.0f} s', flush=True)
-    output = Path(args.output)
     output.mkdir(parents=True, exist_ok=True)
     (output/'rows.jsonl').write_text(
         '\n'.join(json.dumps(r, ensure_ascii=False) for r in records) + '\n')
-    summary = {'experiment': 'E3.2-v2', 'split': args.split,
+    summary = {'experiment': 'E3.2-v2', 'split': args.split, 'smoke': args.smoke,
                'variants': VARIANTS, 'conditions': CONDITIONS,
                'records': len(records), 'groups': summarize(records),
                'wall_time_s': time.monotonic()-started}

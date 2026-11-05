@@ -1,0 +1,7946 @@
+{
+  "experiment": "E3.1",
+  "inputs": {
+    "rows": "/home/star/SCI/hydromining_ws/results/thesis/E3.1/v2.1/collect",
+    "val_rows": "/home/star/SCI/hydromining_ws/results/thesis/E3.0/v2.1/collect",
+    "calibration": "/home/star/SCI/hydromining_ws/results/thesis/E3.0/v2.1/calibration.json"
+  },
+  "rule": {
+    "required_depth_m": 0.05,
+    "required_fraction": 0.9,
+    "confidence_k": 1.645,
+    "margin_c": -0.04158377540781599,
+    "c_plus": 0.0,
+    "effective_threshold_main": 0.9,
+    "effective_threshold_sensitivity": 0.858416224592184,
+    "achieved_rule": "fraction_lower > 0.90 + c⁺（严格大于，D5；敏感性用原始 c）",
+    "not_achieved_rule": "fraction_upper < 0.90"
+  },
+  "min_samples_per_group": 30,
+  "by_condition": {
+    "high|dim|1|static": {
+      "rows": 210,
+      "rmse_m": {
+        "mean": 0.023640822510496432,
+        "std": 0.005917723172629885,
+        "n": 210
+      },
+      "p95_m": {
+        "mean": 0.04588518915013125,
+        "std": 0.011462474666999484,
+        "n": 210
+      },
+      "valid_fraction": {
+        "mean": 0.1535375226039783,
+        "std": 0.07021195195853455,
+        "n": 210
+      },
+      "coverage_raw": {
+        "mean": 0.9914226348837937,
+        "std": 0.010805920640100261,
+        "n": 210
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 93
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 93
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 17,
+        "insufficient_evidence": 193
+      },
+      "truth_counts": {
+        "achieved": 93,
+        "not_achieved": 117,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "high|dim|2|static": {
+      "rows": 210,
+      "rmse_m": {
+        "mean": 0.04500355483936216,
+        "std": 0.018004787762737635,
+        "n": 200
+      },
+      "p95_m": {
+        "mean": 0.06633049334016732,
+        "std": 0.029154630220771867,
+        "n": 200
+      },
+      "valid_fraction": {
+        "mean": 0.004249547920433996,
+        "std": 0.0026216446876793633,
+        "n": 210
+      },
+      "coverage_raw": {
+        "mean": 0.910739676989677,
+        "std": 0.1352752362182605,
+        "n": 200
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 93
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 93
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 210
+      },
+      "truth_counts": {
+        "achieved": 93,
+        "not_achieved": 117,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "high|normal|1|static": {
+      "rows": 210,
+      "rmse_m": {
+        "mean": 0.007482565613541599,
+        "std": 0.001674815507035582,
+        "n": 210
+      },
+      "p95_m": {
+        "mean": 0.014739814432049608,
+        "std": 0.0033296883162737536,
+        "n": 210
+      },
+      "valid_fraction": {
+        "mean": 0.6919190777576855,
+        "std": 0.055698877948466875,
+        "n": 210
+      },
+      "coverage_raw": {
+        "mean": 0.9998288978421659,
+        "std": 0.00046598674055221855,
+        "n": 210
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 91
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 91
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 60,
+        "insufficient_evidence": 150
+      },
+      "truth_counts": {
+        "achieved": 91,
+        "not_achieved": 119,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "high|normal|2|static": {
+      "rows": 210,
+      "rmse_m": {
+        "mean": 0.014446803450280179,
+        "std": 0.003296359473621803,
+        "n": 210
+      },
+      "p95_m": {
+        "mean": 0.028287587052300722,
+        "std": 0.006567065832752112,
+        "n": 210
+      },
+      "valid_fraction": {
+        "mean": 0.48380801687763714,
+        "std": 0.09068295051326612,
+        "n": 210
+      },
+      "coverage_raw": {
+        "mean": 0.99816906281921,
+        "std": 0.002424558885510328,
+        "n": 210
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 91
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 91
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 40,
+        "insufficient_evidence": 170
+      },
+      "truth_counts": {
+        "achieved": 91,
+        "not_achieved": 119,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "low|dim|1|static": {
+      "rows": 210,
+      "rmse_m": {
+        "mean": 0.007738739191660949,
+        "std": 0.0012063475350770295,
+        "n": 210
+      },
+      "p95_m": {
+        "mean": 0.015146555930231917,
+        "std": 0.0023656936604757642,
+        "n": 210
+      },
+      "valid_fraction": {
+        "mean": 0.6049766425557564,
+        "std": 0.20462026132063604,
+        "n": 210
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 210
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 92
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 92
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 54,
+        "insufficient_evidence": 156
+      },
+      "truth_counts": {
+        "achieved": 92,
+        "not_achieved": 118,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "low|dim|2|static": {
+      "rows": 210,
+      "rmse_m": {
+        "mean": 0.01150979920543414,
+        "std": 0.008499659488341553,
+        "n": 62
+      },
+      "p95_m": {
+        "mean": 0.01434110339736611,
+        "std": 0.010022010153823566,
+        "n": 62
+      },
+      "valid_fraction": {
+        "mean": 0.0008062085593731164,
+        "std": 0.0023100657886243716,
+        "n": 210
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 62
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 94
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 94
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 210
+      },
+      "truth_counts": {
+        "achieved": 94,
+        "not_achieved": 116,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "low|normal|1|static": {
+      "rows": 210,
+      "rmse_m": {
+        "mean": 0.002213358032396464,
+        "std": 0.00037287651205250225,
+        "n": 210
+      },
+      "p95_m": {
+        "mean": 0.004340161589002707,
+        "std": 0.0007423790067090157,
+        "n": 210
+      },
+      "valid_fraction": {
+        "mean": 0.9861550632911391,
+        "std": 0.005826140671400267,
+        "n": 210
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 210
+      },
+      "confirmation_rate": {
+        "rate": 0.4175824175824176,
+        "hits": 38,
+        "denominator": 91
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 91
+      },
+      "verdict_counts": {
+        "achieved": 38,
+        "not_achieved": 60,
+        "insufficient_evidence": 112
+      },
+      "truth_counts": {
+        "achieved": 91,
+        "not_achieved": 119,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "low|normal|2|static": {
+      "rows": 210,
+      "rmse_m": {
+        "mean": 0.004824564096891693,
+        "std": 0.0007914211110884252,
+        "n": 210
+      },
+      "p95_m": {
+        "mean": 0.009462269208881826,
+        "std": 0.0015571525056620322,
+        "n": 210
+      },
+      "valid_fraction": {
+        "mean": 0.7311972573839663,
+        "std": 0.03204063997474523,
+        "n": 210
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 210
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 92
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 92
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 60,
+        "insufficient_evidence": 150
+      },
+      "truth_counts": {
+        "achieved": 92,
+        "not_achieved": 118,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|dim|1|static": {
+      "rows": 210,
+      "rmse_m": {
+        "mean": 0.009323724773548675,
+        "std": 0.0016066035063422113,
+        "n": 210
+      },
+      "p95_m": {
+        "mean": 0.01823749176833579,
+        "std": 0.0031512077935812815,
+        "n": 210
+      },
+      "valid_fraction": {
+        "mean": 0.40177817962628093,
+        "std": 0.20012670161387505,
+        "n": 210
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 210
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 92
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 92
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 45,
+        "insufficient_evidence": 165
+      },
+      "truth_counts": {
+        "achieved": 92,
+        "not_achieved": 118,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|dim|2|static": {
+      "rows": 210,
+      "rmse_m": {
+        "mean": 0.01197017200834138,
+        "std": 0.009594404459544207,
+        "n": 35
+      },
+      "p95_m": {
+        "mean": 0.013446800031441464,
+        "std": 0.009970361802290436,
+        "n": 35
+      },
+      "valid_fraction": {
+        "mean": 0.00024864376130198917,
+        "std": 0.0007528456107420984,
+        "n": 210
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 35
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 93
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 93
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 210
+      },
+      "truth_counts": {
+        "achieved": 93,
+        "not_achieved": 117,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|normal|1|spray": {
+      "rows": 210,
+      "rmse_m": {
+        "mean": 0.0030971524760223415,
+        "std": 0.000593580438891172,
+        "n": 210
+      },
+      "p95_m": {
+        "mean": 0.006075130795084293,
+        "std": 0.0011821977419923576,
+        "n": 210
+      },
+      "valid_fraction": {
+        "mean": 0.9487793851717903,
+        "std": 0.01879760822451502,
+        "n": 210
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 210
+      },
+      "confirmation_rate": {
+        "rate": 0.16483516483516483,
+        "hits": 15,
+        "denominator": 91
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 91
+      },
+      "verdict_counts": {
+        "achieved": 15,
+        "not_achieved": 60,
+        "insufficient_evidence": 135
+      },
+      "truth_counts": {
+        "achieved": 91,
+        "not_achieved": 119,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|normal|1|static": {
+      "rows": 210,
+      "rmse_m": {
+        "mean": 0.002738158610302814,
+        "std": 0.0004924652701909059,
+        "n": 210
+      },
+      "p95_m": {
+        "mean": 0.005372041572624029,
+        "std": 0.0009842944759986167,
+        "n": 210
+      },
+      "valid_fraction": {
+        "mean": 0.9560352622061483,
+        "std": 0.015520806030019645,
+        "n": 210
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 210
+      },
+      "confirmation_rate": {
+        "rate": 0.16483516483516483,
+        "hits": 15,
+        "denominator": 91
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 91
+      },
+      "verdict_counts": {
+        "achieved": 15,
+        "not_achieved": 60,
+        "insufficient_evidence": 135
+      },
+      "truth_counts": {
+        "achieved": 91,
+        "not_achieved": 119,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|normal|1|stop_0": {
+      "rows": 210,
+      "rmse_m": {
+        "mean": 0.00309586304296366,
+        "std": 0.0005905876081838216,
+        "n": 210
+      },
+      "p95_m": {
+        "mean": 0.006065189681193303,
+        "std": 0.0011729594617058043,
+        "n": 210
+      },
+      "valid_fraction": {
+        "mean": 0.9490732368896927,
+        "std": 0.018702648710309987,
+        "n": 210
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 210
+      },
+      "confirmation_rate": {
+        "rate": 0.15384615384615385,
+        "hits": 14,
+        "denominator": 91
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 91
+      },
+      "verdict_counts": {
+        "achieved": 14,
+        "not_achieved": 60,
+        "insufficient_evidence": 136
+      },
+      "truth_counts": {
+        "achieved": 91,
+        "not_achieved": 119,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|normal|1|stop_10": {
+      "rows": 210,
+      "rmse_m": {
+        "mean": 0.0028388398489104703,
+        "std": 0.0005160847722344657,
+        "n": 210
+      },
+      "p95_m": {
+        "mean": 0.0055780986231374775,
+        "std": 0.0010131651871720631,
+        "n": 210
+      },
+      "valid_fraction": {
+        "mean": 0.9546074442435202,
+        "std": 0.01652230747461313,
+        "n": 210
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 210
+      },
+      "confirmation_rate": {
+        "rate": 0.16483516483516483,
+        "hits": 15,
+        "denominator": 91
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 91
+      },
+      "verdict_counts": {
+        "achieved": 15,
+        "not_achieved": 60,
+        "insufficient_evidence": 135
+      },
+      "truth_counts": {
+        "achieved": 91,
+        "not_achieved": 119,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|normal|1|stop_2": {
+      "rows": 210,
+      "rmse_m": {
+        "mean": 0.0030084382900223135,
+        "std": 0.0005574082987541373,
+        "n": 210
+      },
+      "p95_m": {
+        "mean": 0.005906822085602297,
+        "std": 0.001103727969560002,
+        "n": 210
+      },
+      "valid_fraction": {
+        "mean": 0.9508476491862567,
+        "std": 0.017938999054430436,
+        "n": 210
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 210
+      },
+      "confirmation_rate": {
+        "rate": 0.16483516483516483,
+        "hits": 15,
+        "denominator": 91
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 91
+      },
+      "verdict_counts": {
+        "achieved": 15,
+        "not_achieved": 60,
+        "insufficient_evidence": 135
+      },
+      "truth_counts": {
+        "achieved": 91,
+        "not_achieved": 119,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|normal|1|stop_20": {
+      "rows": 210,
+      "rmse_m": {
+        "mean": 0.002765068413347251,
+        "std": 0.0004967255197670801,
+        "n": 210
+      },
+      "p95_m": {
+        "mean": 0.005432116766789389,
+        "std": 0.0009946890837934064,
+        "n": 210
+      },
+      "valid_fraction": {
+        "mean": 0.9555944846292949,
+        "std": 0.015801338405666165,
+        "n": 210
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 210
+      },
+      "confirmation_rate": {
+        "rate": 0.17582417582417584,
+        "hits": 16,
+        "denominator": 91
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 91
+      },
+      "verdict_counts": {
+        "achieved": 16,
+        "not_achieved": 60,
+        "insufficient_evidence": 134
+      },
+      "truth_counts": {
+        "achieved": 91,
+        "not_achieved": 119,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|normal|1|stop_5": {
+      "rows": 210,
+      "rmse_m": {
+        "mean": 0.0029094144165803587,
+        "std": 0.0005318822869572545,
+        "n": 210
+      },
+      "p95_m": {
+        "mean": 0.005712212300970263,
+        "std": 0.0010577461711778887,
+        "n": 210
+      },
+      "valid_fraction": {
+        "mean": 0.9526522001205546,
+        "std": 0.017199363206574232,
+        "n": 210
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 210
+      },
+      "confirmation_rate": {
+        "rate": 0.16483516483516483,
+        "hits": 15,
+        "denominator": 91
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 91
+      },
+      "verdict_counts": {
+        "achieved": 15,
+        "not_achieved": 60,
+        "insufficient_evidence": 135
+      },
+      "truth_counts": {
+        "achieved": 91,
+        "not_achieved": 119,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|normal|2|static": {
+      "rows": 210,
+      "rmse_m": {
+        "mean": 0.005750863723083212,
+        "std": 0.0010412387067250703,
+        "n": 210
+      },
+      "p95_m": {
+        "mean": 0.011280908396778005,
+        "std": 0.0020604132752668077,
+        "n": 210
+      },
+      "valid_fraction": {
+        "mean": 0.668090717299578,
+        "std": 0.05579893681362758,
+        "n": 210
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 210
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 92
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 92
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 60,
+        "insufficient_evidence": 150
+      },
+      "truth_counts": {
+        "achieved": 92,
+        "not_achieved": 118,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "none|dim|1|static": {
+      "rows": 210,
+      "rmse_m": {
+        "mean": 0.0073986451542827954,
+        "std": 0.0011693940968739113,
+        "n": 210
+      },
+      "p95_m": {
+        "mean": 0.014503953789715607,
+        "std": 0.002338989704197598,
+        "n": 210
+      },
+      "valid_fraction": {
+        "mean": 0.6803194695599759,
+        "std": 0.18578844116846432,
+        "n": 210
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 210
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 93
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 93
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 58,
+        "insufficient_evidence": 152
+      },
+      "truth_counts": {
+        "achieved": 93,
+        "not_achieved": 117,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "none|dim|2|static": {
+      "rows": 210,
+      "rmse_m": {
+        "mean": 0.011999870973750973,
+        "std": 0.0075106879981006675,
+        "n": 68
+      },
+      "p95_m": {
+        "mean": 0.015337438519482553,
+        "std": 0.008632879441215937,
+        "n": 68
+      },
+      "valid_fraction": {
+        "mean": 0.0013863773357444243,
+        "std": 0.003963306458687566,
+        "n": 210
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 68
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 92
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 92
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 210
+      },
+      "truth_counts": {
+        "achieved": 92,
+        "not_achieved": 118,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "none|normal|1|static": {
+      "rows": 210,
+      "rmse_m": {
+        "mean": 0.002089214440833422,
+        "std": 0.0003446000773107901,
+        "n": 210
+      },
+      "p95_m": {
+        "mean": 0.004092643033918215,
+        "std": 0.0006715289884359572,
+        "n": 210
+      },
+      "valid_fraction": {
+        "mean": 0.9889843279083785,
+        "std": 0.0085441322196802,
+        "n": 210
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 210
+      },
+      "confirmation_rate": {
+        "rate": 0.4175824175824176,
+        "hits": 38,
+        "denominator": 91
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 91
+      },
+      "verdict_counts": {
+        "achieved": 38,
+        "not_achieved": 60,
+        "insufficient_evidence": 112
+      },
+      "truth_counts": {
+        "achieved": 91,
+        "not_achieved": 119,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "none|normal|2|static": {
+      "rows": 210,
+      "rmse_m": {
+        "mean": 0.004661644477256741,
+        "std": 0.0007677889658358762,
+        "n": 210
+      },
+      "p95_m": {
+        "mean": 0.009139072963319318,
+        "std": 0.0015529031917753035,
+        "n": 210
+      },
+      "valid_fraction": {
+        "mean": 0.7536204038577456,
+        "std": 0.023853951569712584,
+        "n": 210
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 210
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 92
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 92
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 60,
+        "insufficient_evidence": 150
+      },
+      "truth_counts": {
+        "achieved": 92,
+        "not_achieved": 118,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    }
+  },
+  "by_section": {
+    "high|dim|1|static|above": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.024281313533684894,
+        "std": 0.00535896827004926,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.04770472548902034,
+        "std": 0.010889738451082782,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.13934599156118146,
+        "std": 0.05282083534967505,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 0.990520355400405,
+        "std": 0.012264106992417843,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 30,
+        "not_achieved": 0,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "high|dim|1|static|below": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.024824099829023567,
+        "std": 0.006074103188138071,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.047972850179600436,
+        "std": 0.011614840527391769,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.13823839662447257,
+        "std": 0.05428309222443313,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 0.990315619458315,
+        "std": 0.011521813852042597,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 2
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 2
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 2,
+        "not_achieved": 28,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "high|dim|1|static|hard": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.024594796782184326,
+        "std": 0.006138881848111095,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.04733055162752861,
+        "std": 0.011513657934792976,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.14156118143459917,
+        "std": 0.05399806193392835,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 0.9899210337362558,
+        "std": 0.010441824442827664,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 1,
+        "not_achieved": 29,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "high|dim|1|static|near_above": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.0243499252085499,
+        "std": 0.005148362223889794,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.047763435046460155,
+        "std": 0.010058544665153235,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.13971518987341772,
+        "std": 0.05163769707780544,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 0.9931587929652262,
+        "std": 0.008686147596750238,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 30,
+        "not_achieved": 0,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "high|dim|1|static|s0": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.018422221418801264,
+        "std": 0.0044847755220455525,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.03603136188971499,
+        "std": 0.00927937482312274,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.2261339662447258,
+        "std": 0.10413692419517319,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 0.9968538245572139,
+        "std": 0.005409414332101351,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "confirmation_rate_online": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 17,
+        "insufficient_evidence": 13
+      },
+      "truth_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "high|dim|1|static|s100": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.025251088285007738,
+        "std": 0.005790719771586334,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.04855754545618158,
+        "std": 0.01085451147201564,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.13433544303797468,
+        "std": 0.04607542698439013,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 0.9892391531795507,
+        "std": 0.01267383356436685,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 30,
+        "not_achieved": 0,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "high|dim|1|static|s50": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.023762312516223384,
+        "std": 0.005892891398057478,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.04583585436241264,
+        "std": 0.01158295528985811,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.1554324894514768,
+        "std": 0.06788195765662704,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 0.9899496648895885,
+        "std": 0.01177934774582758,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "confirmation_rate_online": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "high|dim|2|static|above": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.044328066153433994,
+        "std": 0.017386207051066273,
+        "n": 29
+      },
+      "p95_m": {
+        "mean": 0.06276856273802092,
+        "std": 0.028761147157477344,
+        "n": 29
+      },
+      "valid_fraction": {
+        "mean": 0.0034018987341772147,
+        "std": 0.002333525506922884,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 0.9314932194242538,
+        "std": 0.12252986696580385,
+        "n": 29
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 30,
+        "not_achieved": 0,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "high|dim|2|static|below": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.049371800795093325,
+        "std": 0.01922345750061997,
+        "n": 26
+      },
+      "p95_m": {
+        "mean": 0.06918944515055045,
+        "std": 0.02900717761452755,
+        "n": 26
+      },
+      "valid_fraction": {
+        "mean": 0.0036656118143459917,
+        "std": 0.0028523669899781384,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 0.8829476079476078,
+        "std": 0.1676383671997078,
+        "n": 26
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 2
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 2
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 2,
+        "not_achieved": 28,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "high|dim|2|static|hard": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.047874365026777575,
+        "std": 0.017089248135448157,
+        "n": 29
+      },
+      "p95_m": {
+        "mean": 0.07100571039121044,
+        "std": 0.028682724924545187,
+        "n": 29
+      },
+      "valid_fraction": {
+        "mean": 0.004140295358649789,
+        "std": 0.002524844686338949,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 0.8706635318704284,
+        "std": 0.16530619674391536,
+        "n": 29
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 1,
+        "not_achieved": 29,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "high|dim|2|static|near_above": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.048182840627072274,
+        "std": 0.014644540878414375,
+        "n": 29
+      },
+      "p95_m": {
+        "mean": 0.06974283129554884,
+        "std": 0.024777688862572086,
+        "n": 29
+      },
+      "valid_fraction": {
+        "mean": 0.004694092827004221,
+        "std": 0.002952384605077533,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 0.8717644424540978,
+        "std": 0.14874828237758345,
+        "n": 29
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 30,
+        "not_achieved": 0,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "high|dim|2|static|s0": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.028206025494486846,
+        "std": 0.010832732243456945,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.04782649561840419,
+        "std": 0.020246579257813594,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.0060917721518987345,
+        "std": 0.0019506532841526724,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 0.9732539682539681,
+        "std": 0.050683163563288655,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "confirmation_rate_online": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "high|dim|2|static|s100": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.05136872966308797,
+        "std": 0.01960552233694009,
+        "n": 27
+      },
+      "p95_m": {
+        "mean": 0.0746029328373778,
+        "std": 0.030782775275619345,
+        "n": 27
+      },
+      "valid_fraction": {
+        "mean": 0.003771097046413503,
+        "std": 0.0025076900678981167,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 0.9070105820105822,
+        "std": 0.13821965049602467,
+        "n": 27
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 30,
+        "not_achieved": 0,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "high|dim|2|static|s50": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.04709115996835976,
+        "std": 0.017118297051783152,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.07053676702130664,
+        "std": 0.034239727278280355,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.003982067510548523,
+        "std": 0.0023732661574381456,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 0.932022607022607,
+        "std": 0.10311481992067746,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "confirmation_rate_online": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "high|normal|1|static|above": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.0077127549367154175,
+        "std": 0.00157740734254375,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.015158000330751134,
+        "std": 0.0031420757404785923,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.6870253164556961,
+        "std": 0.055181646683413,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 0.9998334857675719,
+        "std": 0.0004317925704327629,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 29
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 29
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 29,
+        "not_achieved": 1,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "high|normal|1|static|below": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.007711753736982917,
+        "std": 0.0016276657004340603,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.01517939273578425,
+        "std": 0.003277716460793814,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.6854694092827004,
+        "std": 0.0526542504154229,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 0.999850961870615,
+        "std": 0.00048217739024955427,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 1,
+        "not_achieved": 29,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "high|normal|1|static|hard": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.007727106347567041,
+        "std": 0.0017428108664352237,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.015310962870717043,
+        "std": 0.0035314823015152154,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.6880274261603375,
+        "std": 0.0552093051753396,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 0.9997957750066551,
+        "std": 0.00046526158571029327,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 1,
+        "not_achieved": 29,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "high|normal|1|static|near_above": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.007709317353844601,
+        "std": 0.0017238146737840114,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.015206334535032505,
+        "std": 0.003441916557259325,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.6841772151898734,
+        "std": 0.05621424943516822,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 0.9997984954853572,
+        "std": 0.00045955984429030527,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 30,
+        "not_achieved": 0,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "high|normal|1|static|s0": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.006405225838847369,
+        "std": 0.0015126262964680905,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.012633530395881581,
+        "std": 0.0030204755086960518,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.7204377637130802,
+        "std": 0.054611922970404805,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 0.9998399550874729,
+        "std": 0.000523536138594669,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "confirmation_rate_online": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0
+      },
+      "truth_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "high|normal|1|static|s100": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.0077371336031828875,
+        "std": 0.0016702423749321749,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.015282112788408988,
+        "std": 0.0032339021150324812,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.6802478902953585,
+        "std": 0.05526000466358591,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 0.9998768337408314,
+        "std": 0.0004942904143653186,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 30,
+        "not_achieved": 0,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "high|normal|1|static|s50": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.007374667477650949,
+        "std": 0.0015770985617008777,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.014408367367771761,
+        "std": 0.003071690883739686,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.698048523206751,
+        "std": 0.05594713603722701,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 0.9998067779366586,
+        "std": 0.0004407822268883615,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "confirmation_rate_online": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0
+      },
+      "truth_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "high|normal|2|static|above": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.014769148388820237,
+        "std": 0.00305467235903693,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.029160184112067018,
+        "std": 0.006242892400984268,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.4703322784810126,
+        "std": 0.08654378255048245,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 0.9981491145131215,
+        "std": 0.002755477530893101,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 29
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 29
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 29,
+        "not_achieved": 1,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "high|normal|2|static|below": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.014832275814083033,
+        "std": 0.0032429258212539665,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.029119691977587837,
+        "std": 0.006171806498164464,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.473285864978903,
+        "std": 0.08398566424471979,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 0.9977463604306506,
+        "std": 0.0029299708637521354,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 1,
+        "not_achieved": 29,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "high|normal|2|static|hard": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.015218536428369372,
+        "std": 0.0034481455988888713,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.029501504674553862,
+        "std": 0.00664328621741636,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.4728639240506329,
+        "std": 0.08916246837504938,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 0.9976851380633183,
+        "std": 0.0026909533688972815,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 1,
+        "not_achieved": 29,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "high|normal|2|static|near_above": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.015035621248667329,
+        "std": 0.003287963311631474,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.029588025587921334,
+        "std": 0.007031321528383821,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.46882911392405063,
+        "std": 0.09051989211985315,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 0.9979818730915273,
+        "std": 0.0020401900621002528,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 30,
+        "not_achieved": 0,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "high|normal|2|static|s0": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.012134861986922313,
+        "std": 0.0028379424618409175,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.023416706404726324,
+        "std": 0.005687289062635016,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.5493143459915611,
+        "std": 0.08429543726452776,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 0.999053528798312,
+        "std": 0.0015874610230106163,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "confirmation_rate_online": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0
+      },
+      "truth_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "high|normal|2|static|s100": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.015054351520967757,
+        "std": 0.0032949715328282046,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.02945340114024778,
+        "std": 0.00638980434754182,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.4679588607594936,
+        "std": 0.08651509841275677,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 0.9977096903668646,
+        "std": 0.002797112190667554,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 30,
+        "not_achieved": 0,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "high|normal|2|static|s50": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.0140828287641312,
+        "std": 0.0030930618358544866,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.027773595469000913,
+        "std": 0.005999497659880286,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.48407172995780595,
+        "std": 0.09289780360913738,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 0.998857734470676,
+        "std": 0.0015680701485493072,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "confirmation_rate_online": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 10,
+        "insufficient_evidence": 20
+      },
+      "truth_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "low|dim|1|static|above": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.007940907481514598,
+        "std": 0.001108552107952422,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.015417153825983401,
+        "std": 0.0021766204028740655,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.5708597046413502,
+        "std": 0.19993858785548338,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 30,
+        "not_achieved": 0,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "low|dim|1|static|below": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.007953714786253292,
+        "std": 0.0012034702025748823,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.015498401162525014,
+        "std": 0.0023207393152781053,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.5764767932489451,
+        "std": 0.20311938728676737,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 1,
+        "not_achieved": 29,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "low|dim|1|static|hard": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.007959753010838412,
+        "std": 0.0011643125731117957,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.015611461705217758,
+        "std": 0.0022352172556414376,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.5763976793248945,
+        "std": 0.2071220979182931,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 1,
+        "not_achieved": 29,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "low|dim|1|static|near_above": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.007972350293188187,
+        "std": 0.0011732530532096396,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.015650083577881252,
+        "std": 0.0023878995177886446,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.57584388185654,
+        "std": 0.2033598527037123,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 30,
+        "not_achieved": 0,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "low|dim|1|static|s0": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.006600568021609053,
+        "std": 0.0009234481136300391,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.012985986166556053,
+        "std": 0.0018008300928207181,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.7681962025316457,
+        "std": 0.15423878193974544,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "confirmation_rate_online": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0
+      },
+      "truth_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "low|dim|1|static|s100": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.008056578613650889,
+        "std": 0.0011740791751684054,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.01579770953704913,
+        "std": 0.0023791654678569263,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.5651898734177215,
+        "std": 0.1997032234577189,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 30,
+        "not_achieved": 0,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "low|dim|1|static|s50": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.007687302134572215,
+        "std": 0.0010968115538979469,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.015065095536410807,
+        "std": 0.002155007517873742,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.6018723628691982,
+        "std": 0.19903779056211365,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "confirmation_rate_online": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 24,
+        "insufficient_evidence": 6
+      },
+      "truth_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "low|dim|2|static|above": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.0091584629068772,
+        "std": 0.006554100296381347,
+        "n": 6
+      },
+      "p95_m": {
+        "mean": 0.0091584629068772,
+        "std": 0.006554100296381347,
+        "n": 6
+      },
+      "valid_fraction": {
+        "mean": 0.00015822784810126583,
+        "std": 0.00032186558716177705,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 6
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 30,
+        "not_achieved": 0,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "low|dim|2|static|below": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.014841483802846004,
+        "std": 0.011562320336859746,
+        "n": 8
+      },
+      "p95_m": {
+        "mean": 0.015552573651075364,
+        "std": 0.011698658874914024,
+        "n": 8
+      },
+      "valid_fraction": {
+        "mean": 0.0002637130801687764,
+        "std": 0.0005228596141228377,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 8
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 3
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 3
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 3,
+        "not_achieved": 27,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "low|dim|2|static|hard": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.016591133223908802,
+        "std": 0.013122825700215187,
+        "n": 6
+      },
+      "p95_m": {
+        "mean": 0.018035536011060078,
+        "std": 0.013468849109468106,
+        "n": 6
+      },
+      "valid_fraction": {
+        "mean": 0.0002109704641350211,
+        "std": 0.0005060789793904208,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 6
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 1,
+        "not_achieved": 29,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "low|dim|2|static|near_above": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.013141316728821968,
+        "std": 0.012437734412662136,
+        "n": 4
+      },
+      "p95_m": {
+        "mean": 0.014767702296376228,
+        "std": 0.014086324808502797,
+        "n": 4
+      },
+      "valid_fraction": {
+        "mean": 0.0001318565400843882,
+        "std": 0.00036482044096314406,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 4
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 30,
+        "not_achieved": 0,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "low|dim|2|static|s0": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.011093835767392654,
+        "std": 0.007029867416874578,
+        "n": 21
+      },
+      "p95_m": {
+        "mean": 0.017323134455641372,
+        "std": 0.009922465615763116,
+        "n": 21
+      },
+      "valid_fraction": {
+        "mean": 0.004061181434599157,
+        "std": 0.004826791565450847,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 21
+      },
+      "confirmation_rate": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "confirmation_rate_online": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "low|dim|2|static|s100": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.00796366060190575,
+        "std": 0.007210410612434207,
+        "n": 5
+      },
+      "p95_m": {
+        "mean": 0.008025462403893471,
+        "std": 0.007152843801711204,
+        "n": 5
+      },
+      "valid_fraction": {
+        "mean": 0.00015822784810126583,
+        "std": 0.00038309667572112525,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 5
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 30,
+        "not_achieved": 0,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "low|dim|2|static|s50": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.009585331874114185,
+        "std": 0.0055295648901830165,
+        "n": 12
+      },
+      "p95_m": {
+        "mean": 0.011548323595585922,
+        "std": 0.007024066598350828,
+        "n": 12
+      },
+      "valid_fraction": {
+        "mean": 0.000659282700421941,
+        "std": 0.001120446218983161,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 12
+      },
+      "confirmation_rate": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "confirmation_rate_online": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "low|normal|1|static|above": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.0022809739156002184,
+        "std": 0.00036914384254222295,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.004489900146921476,
+        "std": 0.0007527937272773947,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.9864187763713079,
+        "std": 0.00572418489016803,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 29
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 29
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 29,
+        "not_achieved": 1,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "low|normal|1|static|below": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.0022556764476638807,
+        "std": 0.00035813207373756585,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.004419271455456812,
+        "std": 0.0007086603543910645,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.9856012658227848,
+        "std": 0.006203049399817545,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 1,
+        "not_achieved": 29,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "low|normal|1|static|hard": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.002246749181401982,
+        "std": 0.0003771986100823275,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.0044116916445394345,
+        "std": 0.0007369375978928481,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.9862341772151898,
+        "std": 0.0051381013115784175,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 1,
+        "not_achieved": 29,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "low|normal|1|static|near_above": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.0022587636007599873,
+        "std": 0.00037692369675392044,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.004404966173072655,
+        "std": 0.0007208209408927216,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.9865242616033755,
+        "std": 0.0049055179477923,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.26666666666666666,
+        "hits": 8,
+        "denominator": 30
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "verdict_counts": {
+        "achieved": 8,
+        "not_achieved": 0,
+        "insufficient_evidence": 22
+      },
+      "truth_counts": {
+        "achieved": 30,
+        "not_achieved": 0,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "low|normal|1|static|s0": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.0019428579266379522,
+        "std": 0.00032290656505777284,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.0038103742724100204,
+        "std": 0.0006496491073545777,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.9871044303797467,
+        "std": 0.005442249633306535,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "confirmation_rate_online": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0
+      },
+      "truth_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "low|normal|1|static|s100": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.002283695200611675,
+        "std": 0.0003762716830589136,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.004480086273203293,
+        "std": 0.000768780366741751,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.9872362869198312,
+        "std": 0.00474562281421678,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 1.0,
+        "hits": 30,
+        "denominator": 30
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "verdict_counts": {
+        "achieved": 30,
+        "not_achieved": 0,
+        "insufficient_evidence": 0
+      },
+      "truth_counts": {
+        "achieved": 30,
+        "not_achieved": 0,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "low|normal|1|static|s50": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.0022247899540995533,
+        "std": 0.0003412983855781501,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.00436484115741526,
+        "std": 0.000690466351687844,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.9839662447257382,
+        "std": 0.007946597068401099,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "confirmation_rate_online": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0
+      },
+      "truth_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "low|normal|2|static|above": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.0049997824557124265,
+        "std": 0.0007445751407186274,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.009824661364157992,
+        "std": 0.001516708952525236,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.723259493670886,
+        "std": 0.026742136662260486,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 29
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 29
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 29,
+        "not_achieved": 1,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "low|normal|2|static|below": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.004939183091335651,
+        "std": 0.0007563248309501827,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.00968285573646426,
+        "std": 0.0014655423181458296,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.7232067510548522,
+        "std": 0.026565070937613556,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 2
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 2
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 2,
+        "not_achieved": 28,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "low|normal|2|static|hard": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.004937015985065616,
+        "std": 0.0007740630818827913,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.009658274507770933,
+        "std": 0.0015451988690235246,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.7259757383966244,
+        "std": 0.027184849658025163,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 1,
+        "not_achieved": 29,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "low|normal|2|static|near_above": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.004952894653230474,
+        "std": 0.0007893307393080448,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.009709769574304418,
+        "std": 0.0015938655562507283,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.7241824894514769,
+        "std": 0.02710374806260147,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 30,
+        "not_achieved": 0,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "low|normal|2|static|s0": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.004124507792456517,
+        "std": 0.0006260790840746024,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.00810824644596626,
+        "std": 0.0012426283029244572,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.7732067510548521,
+        "std": 0.030708471690837038,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "confirmation_rate_online": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0
+      },
+      "truth_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "low|normal|2|static|s100": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.005018676081105633,
+        "std": 0.0007743056196765454,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.00978378121430675,
+        "std": 0.001434313689534972,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.7228639240506329,
+        "std": 0.028800638432871048,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 30,
+        "not_achieved": 0,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "low|normal|2|static|s50": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.004799888619335535,
+        "std": 0.0007428357586114383,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.009468295619202155,
+        "std": 0.0014846589804882275,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.7256856540084387,
+        "std": 0.024339307905611028,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "confirmation_rate_online": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0
+      },
+      "truth_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|dim|1|static|above": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.009491530047464107,
+        "std": 0.0014110779599417467,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.018768459639201554,
+        "std": 0.002935112113844235,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.3661392405063291,
+        "std": 0.18318829865011185,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 30,
+        "not_achieved": 0,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|dim|1|static|below": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.009562382403879166,
+        "std": 0.0014358081430133744,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.018534827893599868,
+        "std": 0.0027952813428823446,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.3732067510548523,
+        "std": 0.1870051218274878,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 1,
+        "not_achieved": 29,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|dim|1|static|hard": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.009599019867416991,
+        "std": 0.001674525504509133,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.018730216814825933,
+        "std": 0.0032863121532634475,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.3739978902953586,
+        "std": 0.1941724830456367,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 1,
+        "not_achieved": 29,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|dim|1|static|near_above": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.009701252924589366,
+        "std": 0.001488399420016234,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.0190839290805161,
+        "std": 0.0031796176036467945,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.3690400843881856,
+        "std": 0.18054296610724896,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 30,
+        "not_achieved": 0,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|dim|1|static|s0": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.007810860860733927,
+        "std": 0.0012088348810295499,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.0154118457690735,
+        "std": 0.0025100393655165905,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.5669567510548524,
+        "std": 0.21512000385135538,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "confirmation_rate_online": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0
+      },
+      "truth_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|dim|1|static|s100": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.009803796005546008,
+        "std": 0.0016475351107803514,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.01893355996658404,
+        "std": 0.002954409852254945,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.3620516877637131,
+        "std": 0.17326260579777095,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 30,
+        "not_achieved": 0,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|dim|1|static|s50": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.009297231305211172,
+        "std": 0.0015600756544823721,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.018199603214549515,
+        "std": 0.0030100552128004654,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.401054852320675,
+        "std": 0.19898153158860368,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "confirmation_rate_online": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 15,
+        "insufficient_evidence": 15
+      },
+      "truth_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|dim|2|static|above": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.014106778427958488,
+        "std": 0.017122469780667938,
+        "n": 3
+      },
+      "p95_m": {
+        "mean": 0.014106778427958488,
+        "std": 0.017122469780667938,
+        "n": 3
+      },
+      "valid_fraction": {
+        "mean": 7.911392405063291e-05,
+        "std": 0.00024139919037133287,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 30,
+        "not_achieved": 0,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|dim|2|static|below": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.005582273006439209,
+        "std": 0.0,
+        "n": 1
+      },
+      "p95_m": {
+        "mean": 0.005582273006439209,
+        "std": 0.0,
+        "n": 1
+      },
+      "valid_fraction": {
+        "mean": 2.6371308016877638e-05,
+        "std": 0.0001444416027176071,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 1
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 2
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 2
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 2,
+        "not_achieved": 28,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|dim|2|static|hard": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.011842340230941772,
+        "std": 0.009364077135132903,
+        "n": 3
+      },
+      "p95_m": {
+        "mean": 0.011842340230941772,
+        "std": 0.009364077135132903,
+        "n": 3
+      },
+      "valid_fraction": {
+        "mean": 7.911392405063291e-05,
+        "std": 0.00024139919037133284,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 1,
+        "not_achieved": 29,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|dim|2|static|near_above": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.019539919681847095,
+        "std": 0.015425327098629676,
+        "n": 4
+      },
+      "p95_m": {
+        "mean": 0.019539919681847095,
+        "std": 0.015425327098629676,
+        "n": 4
+      },
+      "valid_fraction": {
+        "mean": 0.00010548523206751055,
+        "std": 0.0002735331516153168,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 4
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 30,
+        "not_achieved": 0,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|dim|2|static|s0": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.010541383405441218,
+        "std": 0.007330797294321526,
+        "n": 18
+      },
+      "p95_m": {
+        "mean": 0.013301855555699956,
+        "std": 0.008627969803468723,
+        "n": 18
+      },
+      "valid_fraction": {
+        "mean": 0.0012658227848101266,
+        "std": 0.00156306536716361,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 18
+      },
+      "confirmation_rate": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "confirmation_rate_online": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|dim|2|static|s100": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.010349921882152557,
+        "std": 0.0,
+        "n": 1
+      },
+      "p95_m": {
+        "mean": 0.010349921882152557,
+        "std": 0.0,
+        "n": 1
+      },
+      "valid_fraction": {
+        "mean": 2.6371308016877638e-05,
+        "std": 0.0001444416027176071,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 1
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 30,
+        "not_achieved": 0,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|dim|2|static|s50": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.011454377880265093,
+        "std": 0.010200381880196494,
+        "n": 5
+      },
+      "p95_m": {
+        "mean": 0.011853074301034213,
+        "std": 0.009959402906621912,
+        "n": 5
+      },
+      "valid_fraction": {
+        "mean": 0.00015822784810126583,
+        "std": 0.0003830966757211253,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 5
+      },
+      "confirmation_rate": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "confirmation_rate_online": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|normal|1|spray|above": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.0031840347431292947,
+        "std": 0.0005820085699603856,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.0061834808811545355,
+        "std": 0.001161345318143902,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.9455959915611817,
+        "std": 0.019668159511783124,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 29
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 29
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 29,
+        "not_achieved": 1,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|normal|1|spray|below": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.0031703061981967844,
+        "std": 0.0005693155714893025,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.006220791805535554,
+        "std": 0.0011501521477056142,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.946571729957806,
+        "std": 0.018101342768082323,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 1,
+        "not_achieved": 29,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|normal|1|spray|hard": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.0031615261275343212,
+        "std": 0.0005890079934376931,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.006177237480878828,
+        "std": 0.0011647714052921078,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.9472837552742616,
+        "std": 0.01691515607119314,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 1,
+        "not_achieved": 29,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|normal|1|spray|near_above": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.003185155155837846,
+        "std": 0.0006245454763692659,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.006252124545474845,
+        "std": 0.0012198227334349976,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.9464398734177215,
+        "std": 0.01811018373524501,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 30,
+        "not_achieved": 0,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|normal|1|spray|s0": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.0026554359772809123,
+        "std": 0.000487654401068852,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.0052300080315520366,
+        "std": 0.0009941500618282613,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.9615770042194093,
+        "std": 0.01680660767259285,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "confirmation_rate_online": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0
+      },
+      "truth_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|normal|1|spray|s100": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.003232481775247781,
+        "std": 0.0005881647586817891,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.006352980751544236,
+        "std": 0.0011884582476607466,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.9437763713080167,
+        "std": 0.020093984369170512,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.5,
+        "hits": 15,
+        "denominator": 30
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "verdict_counts": {
+        "achieved": 15,
+        "not_achieved": 0,
+        "insufficient_evidence": 15
+      },
+      "truth_counts": {
+        "achieved": 30,
+        "not_achieved": 0,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|normal|1|spray|s50": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.0030911273549294486,
+        "std": 0.0005560643383887496,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.006109292069450021,
+        "std": 0.0011216418524739292,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.9502109704641349,
+        "std": 0.01762922263997678,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "confirmation_rate_online": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0
+      },
+      "truth_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|normal|1|static|above": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.0027960925920963854,
+        "std": 0.00047955516203753947,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.0054916305405398195,
+        "std": 0.0009854796983719998,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.9545886075949368,
+        "std": 0.014678741180741988,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 29
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 29
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 29,
+        "not_achieved": 1,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|normal|1|static|below": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.0028004375635433186,
+        "std": 0.0004837352539016704,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.0055131919061144185,
+        "std": 0.0009514997762460516,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.9539820675105484,
+        "std": 0.015593442851220765,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 1,
+        "not_achieved": 29,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|normal|1|static|hard": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.0027916129620155616,
+        "std": 0.0004803030123669278,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.005459322364379961,
+        "std": 0.0009677456823565775,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.9557753164556965,
+        "std": 0.015248116798988917,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 1,
+        "not_achieved": 29,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|normal|1|static|near_above": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.002793159403772568,
+        "std": 0.0004992804895435179,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.005481783617287874,
+        "std": 0.0009992494020431173,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.9551951476793248,
+        "std": 0.015988983286864013,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 30,
+        "not_achieved": 0,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|normal|1|static|s0": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.0024106923007077286,
+        "std": 0.0004328227302552857,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.00474023714433618,
+        "std": 0.0008739704416526502,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.9625527426160337,
+        "std": 0.01585730266633941,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "confirmation_rate_online": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0
+      },
+      "truth_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|normal|1|static|s100": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.002834665693127537,
+        "std": 0.0005084356584732485,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.005549932656188805,
+        "std": 0.0010113070959603785,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.9537183544303798,
+        "std": 0.016154518470269615,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.5,
+        "hits": 15,
+        "denominator": 30
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "verdict_counts": {
+        "achieved": 15,
+        "not_achieved": 0,
+        "insufficient_evidence": 15
+      },
+      "truth_counts": {
+        "achieved": 30,
+        "not_achieved": 0,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|normal|1|static|s50": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.0027404497568566037,
+        "std": 0.00047318292343052546,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.005368192779521146,
+        "std": 0.000939542911053245,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.9564345991561182,
+        "std": 0.014829898471736092,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "confirmation_rate_online": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0
+      },
+      "truth_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|normal|1|stop_0|above": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.003178184015133096,
+        "std": 0.000578982261067416,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.006235932745039463,
+        "std": 0.0011580136455539452,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.9456487341772151,
+        "std": 0.017777004299225973,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 29
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 29
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 29,
+        "not_achieved": 1,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|normal|1|stop_0|below": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.003195924047354634,
+        "std": 0.0005836656446735928,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.006255624555051326,
+        "std": 0.0011729019378914445,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.9477320675105485,
+        "std": 0.018094425923152656,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 1,
+        "not_achieved": 29,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|normal|1|stop_0|hard": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.0031721257608404276,
+        "std": 0.0005936578077177897,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.006210005531708398,
+        "std": 0.0011722407551448166,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.9470991561181437,
+        "std": 0.019193929841989407,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 1,
+        "not_achieved": 29,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|normal|1|stop_0|near_above": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.003194460616676129,
+        "std": 0.0005836861262374647,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.0062661647486189995,
+        "std": 0.0011476399914220037,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.9463080168776372,
+        "std": 0.018555876002305717,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 30,
+        "not_achieved": 0,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|normal|1|stop_0|s0": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.002646455138305313,
+        "std": 0.000497340355862016,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.005179756875149905,
+        "std": 0.0010014901323845647,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.9610232067510548,
+        "std": 0.017270537482443653,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "confirmation_rate_online": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0
+      },
+      "truth_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|normal|1|stop_0|s100": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.0032121619050909773,
+        "std": 0.0006038021533434877,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.006320678448925416,
+        "std": 0.001204812975250836,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.9444620253164557,
+        "std": 0.018658721410591737,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.4666666666666667,
+        "hits": 14,
+        "denominator": 30
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "verdict_counts": {
+        "achieved": 14,
+        "not_achieved": 0,
+        "insufficient_evidence": 16
+      },
+      "truth_counts": {
+        "achieved": 30,
+        "not_achieved": 0,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|normal|1|stop_0|s50": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.0030717298173450432,
+        "std": 0.0005251888885986801,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.005988164863859614,
+        "std": 0.0010184174436829582,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.9512394514767932,
+        "std": 0.017827115870690198,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "confirmation_rate_online": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0
+      },
+      "truth_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|normal|1|stop_10|above": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.002915083261840632,
+        "std": 0.0005193678149145062,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.005733304762591917,
+        "std": 0.0010356718866899668,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.9534810126582278,
+        "std": 0.017432817837623193,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 29
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 29
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 29,
+        "not_achieved": 1,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|normal|1|stop_10|below": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.002909713676019853,
+        "std": 0.0005150309134483409,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.005685590878129005,
+        "std": 0.0010007328071849986,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.9527689873417723,
+        "std": 0.015006713339488397,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 1,
+        "not_achieved": 29,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|normal|1|stop_10|hard": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.0028851479346273306,
+        "std": 0.0004996321337027331,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.005653884193549552,
+        "std": 0.0009700626266410364,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.954113924050633,
+        "std": 0.01569954185765017,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 1,
+        "not_achieved": 29,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|normal|1|stop_10|near_above": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.00290644141974698,
+        "std": 0.0005150108845443158,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.005719377876569827,
+        "std": 0.0009967146978528514,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.9532700421940928,
+        "std": 0.01831847562337352,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 30,
+        "not_achieved": 0,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|normal|1|stop_10|s0": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.0024825800245610015,
+        "std": 0.000458601788594831,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.004895156785302485,
+        "std": 0.0009294419228835047,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.9618934599156119,
+        "std": 0.016497355778730332,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "confirmation_rate_online": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0
+      },
+      "truth_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|normal|1|stop_10|s100": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.0029362195454867212,
+        "std": 0.0005169432067477359,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.005774493776261807,
+        "std": 0.0010190523929533106,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.9522679324894514,
+        "std": 0.016009016078692914,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.5,
+        "hits": 15,
+        "denominator": 30
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "verdict_counts": {
+        "achieved": 15,
+        "not_achieved": 0,
+        "insufficient_evidence": 15
+      },
+      "truth_counts": {
+        "achieved": 30,
+        "not_achieved": 0,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|normal|1|stop_10|s50": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.0028366930800907742,
+        "std": 0.00048252242310143733,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.005584882089557746,
+        "std": 0.0009492777420550573,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.9544567510548523,
+        "std": 0.016133038758745114,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "confirmation_rate_online": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0
+      },
+      "truth_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|normal|1|stop_20|above": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.0028400100204315657,
+        "std": 0.0004942509246598485,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.005563359366108974,
+        "std": 0.0009749435227301115,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.9539556962025316,
+        "std": 0.015478578219684033,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 29
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 29
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 29,
+        "not_achieved": 1,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|normal|1|stop_20|below": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.0028298538384304373,
+        "std": 0.00047786300135320344,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.0055319432852168875,
+        "std": 0.0009164775258506093,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.9540084388185653,
+        "std": 0.015608176500352986,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 1,
+        "not_achieved": 29,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|normal|1|stop_20|hard": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.0028057853721914125,
+        "std": 0.000491414721872582,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.005537967476993797,
+        "std": 0.001015229883895696,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.9548786919831224,
+        "std": 0.016587900433702504,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 1,
+        "not_achieved": 29,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|normal|1|stop_20|near_above": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.0028316961737405873,
+        "std": 0.0005058762365991549,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.0055916691757738595,
+        "std": 0.0010396710985334714,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.9549314345991561,
+        "std": 0.01664505114126746,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.03333333333333333,
+        "hits": 1,
+        "denominator": 30
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "verdict_counts": {
+        "achieved": 1,
+        "not_achieved": 0,
+        "insufficient_evidence": 29
+      },
+      "truth_counts": {
+        "achieved": 30,
+        "not_achieved": 0,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|normal|1|stop_20|s0": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.002418907761978743,
+        "std": 0.0004347125657619886,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.004736783126500085,
+        "std": 0.000863990927433764,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.9619725738396625,
+        "std": 0.01612935938506582,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "confirmation_rate_online": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0
+      },
+      "truth_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|normal|1|stop_20|s100": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.0028607965253050417,
+        "std": 0.0005145356659142773,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.005619898121803999,
+        "std": 0.00105428256070108,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.9531118143459915,
+        "std": 0.015693950248614755,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.5,
+        "hits": 15,
+        "denominator": 30
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "verdict_counts": {
+        "achieved": 15,
+        "not_achieved": 0,
+        "insufficient_evidence": 15
+      },
+      "truth_counts": {
+        "achieved": 30,
+        "not_achieved": 0,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|normal|1|stop_20|s50": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.002768429201352969,
+        "std": 0.0004522549071584804,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.005443196815128126,
+        "std": 0.0008761763353630195,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.9563027426160338,
+        "std": 0.014220309367696079,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "confirmation_rate_online": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0
+      },
+      "truth_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|normal|1|stop_2|above": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.003089285125765734,
+        "std": 0.0005473863049933116,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.006044702331225076,
+        "std": 0.0010724162350788926,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.94831223628692,
+        "std": 0.01840826992196164,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 29
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 29
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 29,
+        "not_achieved": 1,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|normal|1|stop_2|below": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.003093310662846286,
+        "std": 0.0005580019026177169,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.00606174956386288,
+        "std": 0.0011236204824457093,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.9485232067510547,
+        "std": 0.016832592343342008,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 1,
+        "not_achieved": 29,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|normal|1|stop_2|hard": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.00305401699269308,
+        "std": 0.0005632691845713553,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.005996973427633443,
+        "std": 0.0011083951468673148,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.949604430379747,
+        "std": 0.018147090365498535,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 1,
+        "not_achieved": 29,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|normal|1|stop_2|near_above": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.0030782074656006604,
+        "std": 0.0005579951090071101,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.006035449715952078,
+        "std": 0.001106353899383273,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.9485759493670887,
+        "std": 0.017548317256976923,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 30,
+        "not_achieved": 0,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|normal|1|stop_2|s0": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.002607158783856621,
+        "std": 0.00047365973368025004,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.005141338032359877,
+        "std": 0.0009291329454103979,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.9613132911392405,
+        "std": 0.01668243911054118,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "confirmation_rate_online": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0
+      },
+      "truth_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|normal|1|stop_2|s100": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.0031301184731428186,
+        "std": 0.0005439148397676396,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.0061640059637526655,
+        "std": 0.0011102201114135766,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.9470200421940927,
+        "std": 0.018397890800308188,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.5,
+        "hits": 15,
+        "denominator": 30
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "verdict_counts": {
+        "achieved": 15,
+        "not_achieved": 0,
+        "insufficient_evidence": 15
+      },
+      "truth_counts": {
+        "achieved": 30,
+        "not_achieved": 0,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|normal|1|stop_2|s50": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.003006970526250997,
+        "std": 0.0005254441254893071,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.005903535564430056,
+        "std": 0.0010362869491966954,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.9525843881856539,
+        "std": 0.017094685723567715,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "confirmation_rate_online": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0
+      },
+      "truth_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|normal|1|stop_5|above": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.002987405352919729,
+        "std": 0.0005207436687143758,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.005828733947128057,
+        "std": 0.0010492627945058411,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.9512130801687764,
+        "std": 0.017307239345745736,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 29
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 29
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 29,
+        "not_achieved": 1,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|normal|1|stop_5|below": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.0029701333432469853,
+        "std": 0.0005196291454219528,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.005867875789602596,
+        "std": 0.0010338815922712613,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.9504219409282698,
+        "std": 0.01676630011925285,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 1,
+        "not_achieved": 29,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|normal|1|stop_5|hard": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.0029737906839862843,
+        "std": 0.0005298726580086986,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.0058506545921166745,
+        "std": 0.0010159481445813198,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.9510021097046413,
+        "std": 0.016291790515350364,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 1,
+        "not_achieved": 29,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|normal|1|stop_5|near_above": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.0029792156823782523,
+        "std": 0.0005309474304150695,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.005847447315851848,
+        "std": 0.0010819580395219526,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.9499472573839661,
+        "std": 0.017004808787761463,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 30,
+        "not_achieved": 0,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|normal|1|stop_5|s0": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.0025241220415871822,
+        "std": 0.0004680359722040441,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.004958123256607601,
+        "std": 0.0009249257672652552,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.9616824894514768,
+        "std": 0.01645097824480574,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "confirmation_rate_online": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0
+      },
+      "truth_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|normal|1|stop_5|s100": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.0030054583486938766,
+        "std": 0.0005364846798934964,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.0058836650103330605,
+        "std": 0.0010337398332352853,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.9491824894514769,
+        "std": 0.01793237578168543,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.5,
+        "hits": 15,
+        "denominator": 30
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "verdict_counts": {
+        "achieved": 15,
+        "not_achieved": 0,
+        "insufficient_evidence": 15
+      },
+      "truth_counts": {
+        "achieved": 30,
+        "not_achieved": 0,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|normal|1|stop_5|s50": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.0029257754632502006,
+        "std": 0.0004952451263838622,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.005748986195152004,
+        "std": 0.001033726771958348,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.9551160337552744,
+        "std": 0.01684412821899317,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "confirmation_rate_online": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0
+      },
+      "truth_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|normal|2|static|above": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.005869219695784024,
+        "std": 0.0010090494233916214,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.011503305751830338,
+        "std": 0.001996335047162251,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.6594409282700422,
+        "std": 0.05079026953797371,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 30,
+        "not_achieved": 0,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|normal|2|static|below": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.005906475171889563,
+        "std": 0.0010205245415816691,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.011583612024163203,
+        "std": 0.0021103712347022487,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.657753164556962,
+        "std": 0.05492643553607907,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 1,
+        "not_achieved": 29,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|normal|2|static|hard": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.005904581172412664,
+        "std": 0.0010152630541426376,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.011591912601143119,
+        "std": 0.001959447739538692,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.6607594936708862,
+        "std": 0.055237861516749684,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 1,
+        "not_achieved": 29,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|normal|2|static|near_above": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.005887402596326605,
+        "std": 0.001039423073835445,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.011529568719367184,
+        "std": 0.0020282299638875135,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.6623945147679324,
+        "std": 0.052598167174218724,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 30,
+        "not_achieved": 0,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|normal|2|static|s0": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.004954862653957423,
+        "std": 0.0008778324864785776,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.009715366160186626,
+        "std": 0.0017884393455639646,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.7125263713080167,
+        "std": 0.05874468878612462,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "confirmation_rate_online": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0
+      },
+      "truth_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|normal|2|static|s100": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.00596792114492087,
+        "std": 0.0010078090281347392,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.0117252909950912,
+        "std": 0.00195632885712653,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.6580959915611815,
+        "std": 0.05177522677397371,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 30,
+        "not_achieved": 0,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "medium|normal|2|static|s50": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.00576558362629134,
+        "std": 0.0010338180108088206,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.011317302525664368,
+        "std": 0.00203137322102521,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.6656645569620252,
+        "std": 0.0496357019150169,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "confirmation_rate_online": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0
+      },
+      "truth_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "none|dim|1|static|above": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.00761256453895562,
+        "std": 0.0010707609836774293,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.014984111186737812,
+        "std": 0.0023074456571718326,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.6471255274261605,
+        "std": 0.18403147354914925,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 30,
+        "not_achieved": 0,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "none|dim|1|static|below": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.007601300075328579,
+        "std": 0.0011486282296046598,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.014867175177981452,
+        "std": 0.002219767613976905,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.6544040084388186,
+        "std": 0.18676839285788674,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 2
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 2
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 2,
+        "not_achieved": 28,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "none|dim|1|static|hard": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.007568723053753989,
+        "std": 0.001074984381015663,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.014851254172002271,
+        "std": 0.002080362318646524,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.6561972573839662,
+        "std": 0.19088009764267705,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 1,
+        "not_achieved": 29,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "none|dim|1|static|near_above": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.007674431578720538,
+        "std": 0.0011509213571355664,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.0150248068322738,
+        "std": 0.002327751117639229,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.6548259493670886,
+        "std": 0.19187314816684956,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 30,
+        "not_achieved": 0,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "none|dim|1|static|s0": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.006238806582250688,
+        "std": 0.0009040068768052921,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.012250852806804078,
+        "std": 0.0017885000886598932,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.8278481012658229,
+        "std": 0.11763673506179469,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "confirmation_rate_online": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0
+      },
+      "truth_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "none|dim|1|static|s100": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.007662342113930254,
+        "std": 0.0011106749939869109,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.014979162998497487,
+        "std": 0.002272174959419307,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.6465717299578059,
+        "std": 0.1835371228846593,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 30,
+        "not_achieved": 0,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "none|dim|1|static|s50": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.007432348137039898,
+        "std": 0.0010932701496496721,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.014570313353712358,
+        "std": 0.0021905287369179366,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.6752637130801687,
+        "std": 0.1800261555620885,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "confirmation_rate_online": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 28,
+        "insufficient_evidence": 2
+      },
+      "truth_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "none|dim|2|static|above": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.01336787809888606,
+        "std": 0.006642659684834271,
+        "n": 6
+      },
+      "p95_m": {
+        "mean": 0.013461004787435135,
+        "std": 0.00651724197728636,
+        "n": 6
+      },
+      "valid_fraction": {
+        "mean": 0.00018459915611814345,
+        "std": 0.00039873966217858454,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 6
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 30,
+        "not_achieved": 0,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "none|dim|2|static|below": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.008296943516541791,
+        "std": 0.004492182947874793,
+        "n": 7
+      },
+      "p95_m": {
+        "mean": 0.009269667137414216,
+        "std": 0.005875992664960008,
+        "n": 7
+      },
+      "valid_fraction": {
+        "mean": 0.00023734177215189873,
+        "std": 0.00047149005796553604,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 7
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 1,
+        "not_achieved": 29,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "none|dim|2|static|hard": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.016879853989293123,
+        "std": 0.01659492983674152,
+        "n": 6
+      },
+      "p95_m": {
+        "mean": 0.018756715720519426,
+        "std": 0.017707399978408422,
+        "n": 6
+      },
+      "valid_fraction": {
+        "mean": 0.0002109704641350211,
+        "std": 0.00046146541217221106,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 6
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 1,
+        "not_achieved": 29,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "none|dim|2|static|near_above": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.01363389200286664,
+        "std": 0.007500705361418274,
+        "n": 8
+      },
+      "p95_m": {
+        "mean": 0.01447060122154653,
+        "std": 0.007011480365808037,
+        "n": 8
+      },
+      "valid_fraction": {
+        "mean": 0.00029008438818565405,
+        "std": 0.0005683507929463117,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 8
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 30,
+        "not_achieved": 0,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "none|dim|2|static|s0": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.011673464879079285,
+        "std": 0.004928175119524601,
+        "n": 20
+      },
+      "p95_m": {
+        "mean": 0.018989255892811342,
+        "std": 0.005290168804685402,
+        "n": 20
+      },
+      "valid_fraction": {
+        "mean": 0.007304852320675107,
+        "std": 0.00804847231605587,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 20
+      },
+      "confirmation_rate": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "confirmation_rate_online": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "none|dim|2|static|s100": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.009675752150605357,
+        "std": 0.00688020125238027,
+        "n": 5
+      },
+      "p95_m": {
+        "mean": 0.010092570334672927,
+        "std": 0.006664202507495442,
+        "n": 5
+      },
+      "valid_fraction": {
+        "mean": 0.00015822784810126583,
+        "std": 0.00038309667572112535,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 5
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 30,
+        "not_achieved": 0,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "none|dim|2|static|s50": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.011594189669540803,
+        "std": 0.0068943746561559716,
+        "n": 16
+      },
+      "p95_m": {
+        "mean": 0.014921190438326445,
+        "std": 0.008908575219705506,
+        "n": 16
+      },
+      "valid_fraction": {
+        "mean": 0.001318565400843882,
+        "std": 0.0020071845862536584,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 16
+      },
+      "confirmation_rate": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "confirmation_rate_online": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "none|normal|1|static|above": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.0021330041608048026,
+        "std": 0.0003440094708717403,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.004163414798676967,
+        "std": 0.0006769854049655034,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.9896888185654009,
+        "std": 0.007598241875643728,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 29
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 29
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 29,
+        "not_achieved": 1,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "none|normal|1|static|below": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.0021336690214530016,
+        "std": 0.00034192599941421624,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.0042032643593847745,
+        "std": 0.0006908372271931653,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.9889240506329116,
+        "std": 0.008743356881284702,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 1,
+        "not_achieved": 29,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "none|normal|1|static|hard": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.002120752823636155,
+        "std": 0.00034342885844268776,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.0041451334891219925,
+        "std": 0.0006373862869806045,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.9892405063291139,
+        "std": 0.008423003695452829,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 1,
+        "not_achieved": 29,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "none|normal|1|static|near_above": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.0021281998134014346,
+        "std": 0.0003413873346017777,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.00416999261205395,
+        "std": 0.0006538529334970488,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.9902426160337553,
+        "std": 0.007364128639089444,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.26666666666666666,
+        "hits": 8,
+        "denominator": 30
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "verdict_counts": {
+        "achieved": 8,
+        "not_achieved": 0,
+        "insufficient_evidence": 22
+      },
+      "truth_counts": {
+        "achieved": 30,
+        "not_achieved": 0,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "none|normal|1|static|s0": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.001845922386590942,
+        "std": 0.00030091892865122814,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.003612712767790071,
+        "std": 0.0005863410488574684,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.9885812236286919,
+        "std": 0.008575577227946975,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "confirmation_rate_online": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0
+      },
+      "truth_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "none|normal|1|static|s100": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.0021550879141615186,
+        "std": 0.0003502109403706251,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.004237774442881345,
+        "std": 0.0006947637043432748,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.9901107594936711,
+        "std": 0.007288763304364274,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 1.0,
+        "hits": 30,
+        "denominator": 30
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "verdict_counts": {
+        "achieved": 30,
+        "not_achieved": 0,
+        "insufficient_evidence": 0
+      },
+      "truth_counts": {
+        "achieved": 30,
+        "not_achieved": 0,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "none|normal|1|static|s50": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.0021078649657860988,
+        "std": 0.00031647853608772936,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.0041162087675184,
+        "std": 0.0006054720498532564,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.9861023206751055,
+        "std": 0.011304852607473779,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "confirmation_rate_online": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0
+      },
+      "truth_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "none|normal|2|static|above": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.004786403747074611,
+        "std": 0.0007277745724697432,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.009395963841428358,
+        "std": 0.0014525693583867499,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.7441983122362869,
+        "std": 0.01759662711289668,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 30,
+        "not_achieved": 0,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "none|normal|2|static|below": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.00478864698337546,
+        "std": 0.000751644857252244,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.009438483448078232,
+        "std": 0.0015482314428017395,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.7466244725738398,
+        "std": 0.01578582180496844,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 1,
+        "not_achieved": 29,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "none|normal|2|static|hard": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.004772401999130945,
+        "std": 0.0007375909215748234,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.009379828081776696,
+        "std": 0.0014833186679541464,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.7479430379746836,
+        "std": 0.017081634447103443,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 1,
+        "not_achieved": 29,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "none|normal|2|static|near_above": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.004786623476855779,
+        "std": 0.0007132171376917243,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.00932789177323381,
+        "std": 0.0014426598166233386,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.7487869198312236,
+        "std": 0.019913586276206968,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 30,
+        "not_achieved": 0,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "none|normal|2|static|s0": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.0039838281207840495,
+        "std": 0.000641475421701355,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.007780043364618903,
+        "std": 0.0013105939437815025,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.7930116033755273,
+        "std": 0.017823483482382618,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "confirmation_rate_online": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0
+      },
+      "truth_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "none|normal|2|static|s100": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.004845340056541658,
+        "std": 0.0007728253225923928,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.009520733933895825,
+        "std": 0.0016011840077744016,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.7457805907172995,
+        "std": 0.018280025995170063,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "confirmation_rate_online": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 30
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 0,
+        "insufficient_evidence": 30
+      },
+      "truth_counts": {
+        "achieved": 30,
+        "not_achieved": 0,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    },
+    "none|normal|2|static|s50": {
+      "rows": 30,
+      "rmse_m": {
+        "mean": 0.004668266957034678,
+        "std": 0.0007214593201541856,
+        "n": 30
+      },
+      "p95_m": {
+        "mean": 0.009130566300203402,
+        "std": 0.0014107804737723574,
+        "n": 30
+      },
+      "valid_fraction": {
+        "mean": 0.7489978902953587,
+        "std": 0.017634119011645237,
+        "n": 30
+      },
+      "coverage_raw": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "confirmation_rate": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "confirmation_rate_online": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0
+      },
+      "verdict_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0
+      },
+      "truth_counts": {
+        "achieved": 0,
+        "not_achieved": 30,
+        "insufficient_evidence": 0,
+        "unknown": 0
+      },
+      "small_sample": false
+    }
+  },
+  "unfitted_rows": {},
+  "note": "有效覆盖 = valid_fraction；确认率 = 判 achieved ÷ 真值达标，主口径为校准后三分类（c⁺），online 为记录的线上判决。样本数 < 30 的格标 small_sample。"
+}

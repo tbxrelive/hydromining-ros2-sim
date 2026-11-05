@@ -5,6 +5,7 @@ from .alignment import aligned_sensor, validate_sequence
 from .assessment import assess, circle_fractions
 from .change_detection import compare_surfaces, external_change_alarm, volume_summary
 from .config import PerceptionConfig
+from .degradation import degradation_params, sigma_gains
 from .frames import fit_reference_plane
 from .height_map import HeightMap
 from .interference_filter import (foreground_mask, single_frame_filter,
@@ -57,12 +58,20 @@ class PerceptionSession:
     def build_map(self, groups, frame, reference=None, progress=None, cancel=None):
         """顺序处理有界视点；在单视点内先过滤，再按独立帧融合。"""
         cfg = self.config_
-        surface = HeightMap(frame, cfg.extent, cfg.resolution, cfg.systematic_sigma)
+        surface = HeightMap(frame, cfg.extent, cfg.resolution, cfg.systematic_sigma,
+                            model_variance_mode=cfg.model_variance_mode)
         filtering = {'depth': {'input': 0, 'retained': 0, 'foreground': 0},
                      'lidar': {'input': 0, 'retained': 0, 'foreground': 0}}
         for view_index, snapshots in enumerate(groups):
             for sensor in self._sensors():
                 aligned = [aligned_sensor(s, sensor, cfg.noise_scale) for s in snapshots]
+                if cfg.sigma_source == 'degradation':
+                    # 退化感知 σ（E3-v2.1 5.D）：σ = σ_基础 × g(可观测特征)。
+                    # 缩放在滤波之前，时序滤波与 HeightMap 的 1/σ² 融合共用同一份 σ。
+                    gains = sigma_gains(snapshots, sensor, aligned, frame,
+                                        cfg.diameter / 2, degradation_params(cfg, sensor))
+                    aligned = [(world, directions, sigma * gain)
+                               for (world, directions, sigma), gain in zip(aligned, gains)]
                 ranges = []
                 for snapshot, (world, _, _) in zip(snapshots, aligned):
                     ranges.append(np.linalg.norm(world - snapshot[f'tf_{sensor}'][:3], axis=-1))

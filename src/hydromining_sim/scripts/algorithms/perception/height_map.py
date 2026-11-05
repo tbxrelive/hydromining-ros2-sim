@@ -6,12 +6,16 @@ class HeightMap:
     """每帧逐格聚合后融合，独立保留系统误差下限与观测次数。"""
 
     def __init__(self, frame, extent=0.5, resolution=0.01, systematic_sigma=0.0015,
-                 maximum_height=0.25, huber_k=2.5, minimum_incidence=0.15):
+                 maximum_height=0.25, huber_k=2.5, minimum_incidence=0.15,
+                 model_variance_mode='legacy'):
         self.frame_, self.extent_, self.resolution_ = frame, extent, resolution
         self.centers_ = frame.grid(extent, resolution)
         self.shape_ = self.centers_.shape[:2]
         if systematic_sigma <= 0 or maximum_height <= 0 or huber_k <= 0:
             raise ValueError('invalid map uncertainty or bounds')
+        if model_variance_mode not in ('legacy', 'noise_aware'):
+            raise ValueError('model_variance_mode must be legacy or noise_aware')
+        self.model_variance_mode_ = model_variance_mode
         self.systematic_sigma_ = systematic_sigma
         self.maximum_height_, self.huber_k_ = maximum_height, huber_k
         self.minimum_incidence_ = minimum_incidence
@@ -108,14 +112,23 @@ class HeightMap:
                 scale = max(1., float(np.sum(weights * residual ** 2) / max(1, len(points) - 3)))
                 estimate_variance = covariance[2, 2] * scale
                 slope = parameters[:2]
-                model_variance = float(np.mean(residual ** 2))
+                residual_variance = float(np.mean(residual ** 2))
             else:
                 estimate = np.average(heights, weights=weights)
                 residual = heights - estimate
                 estimate_variance = max(1 / weights.sum(),
                                         float(np.var(residual) / max(1, len(points))))
                 slope = None
-                model_variance = float(np.var(residual))
+                residual_variance = float(np.var(residual))
+            # 模型不确定性语义（E3-v2.1，代理 C 诊断 2）：残差里已含测量噪声，
+            # legacy 把它直接记入 model_variance 会把噪声当模型不确定性——点多时
+            # σ 被抬过 maximum_sigma，点被打薄后反而"有效"，有效格对丢点率反向
+            # 敏感。noise_aware 只记超出测量方差的部分（下限 0），纯噪声格≈0；
+            # legacy 为默认，保证 sigma_source=fixed 逐位一致。
+            if self.model_variance_mode_ == 'noise_aware':
+                model_variance = max(residual_variance - float(np.mean(variances)), 0.0)
+            else:
+                model_variance = residual_variance
             # 多模态只能标为不支持；不能强行平均成一个不存在的表面。
             ordered = np.sort(heights)
             if len(ordered) >= 8:

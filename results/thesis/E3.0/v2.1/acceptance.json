@@ -1,0 +1,145 @@
+{
+  "criterion": "每组覆盖率 ∈ [0.90, 0.98]",
+  "pass": true,
+  "inputs": {
+    "rows": "/home/star/SCI/hydromining_ws/results/thesis/E3.1/v2.1/collect",
+    "calibration": "/home/star/SCI/hydromining_ws/results/thesis/E3.0/v2.1/calibration.json"
+  },
+  "groups": {
+    "high|dim|1|static": {
+      "sigma_scale": 0.478,
+      "coverage": 0.9141,
+      "cells": 40755,
+      "pass": true
+    },
+    "high|dim|2|static": {
+      "sigma_scale": 1.0912,
+      "coverage": 0.9148,
+      "cells": 1128,
+      "pass": true
+    },
+    "high|normal|1|static": {
+      "sigma_scale": 0.3841,
+      "coverage": 0.9486,
+      "cells": 183663,
+      "pass": true
+    },
+    "high|normal|2|static": {
+      "sigma_scale": 0.4157,
+      "coverage": 0.9402,
+      "cells": 128422,
+      "pass": true
+    },
+    "low|dim|1|static": {
+      "sigma_scale": 0.1848,
+      "coverage": 0.9537,
+      "cells": 160585,
+      "pass": true
+    },
+    "low|dim|2|static": {
+      "sigma_scale": 0.2306,
+      "coverage": 0.9128,
+      "cells": 214,
+      "pass": null,
+      "note": "有效格 < 500，样本不足"
+    },
+    "low|normal|1|static": {
+      "sigma_scale": 0.1509,
+      "coverage": 0.9507,
+      "cells": 261765,
+      "pass": true
+    },
+    "low|normal|2|static": {
+      "sigma_scale": 0.1468,
+      "coverage": 0.9502,
+      "cells": 194089,
+      "pass": true
+    },
+    "medium|dim|1|static": {
+      "sigma_scale": 0.1995,
+      "coverage": 0.9488,
+      "cells": 106648,
+      "pass": true
+    },
+    "medium|dim|2|static": {
+      "sigma_scale": 0.24,
+      "coverage": 0.8879,
+      "cells": 66,
+      "pass": null,
+      "note": "有效格 < 500，样本不足"
+    },
+    "medium|normal|1|spray": {
+      "sigma_scale": 0.2223,
+      "coverage": 0.9518,
+      "cells": 251844,
+      "pass": true
+    },
+    "medium|normal|1|static": {
+      "sigma_scale": 0.1955,
+      "coverage": 0.9505,
+      "cells": 253770,
+      "pass": true
+    },
+    "medium|normal|1|stop_0": {
+      "sigma_scale": 0.222,
+      "coverage": 0.9514,
+      "cells": 251922,
+      "pass": true
+    },
+    "medium|normal|1|stop_10": {
+      "sigma_scale": 0.2037,
+      "coverage": 0.9501,
+      "cells": 253391,
+      "pass": true
+    },
+    "medium|normal|1|stop_2": {
+      "sigma_scale": 0.2174,
+      "coverage": 0.9509,
+      "cells": 252393,
+      "pass": true
+    },
+    "medium|normal|1|stop_20": {
+      "sigma_scale": 0.198,
+      "coverage": 0.9504,
+      "cells": 253653,
+      "pass": true
+    },
+    "medium|normal|1|stop_5": {
+      "sigma_scale": 0.212,
+      "coverage": 0.9509,
+      "cells": 252872,
+      "pass": true
+    },
+    "medium|normal|2|static": {
+      "sigma_scale": 0.1746,
+      "coverage": 0.9486,
+      "cells": 177338,
+      "pass": true
+    },
+    "none|dim|1|static": {
+      "sigma_scale": 0.1803,
+      "coverage": 0.9525,
+      "cells": 180584,
+      "pass": true
+    },
+    "none|dim|2|static": {
+      "sigma_scale": 0.2274,
+      "coverage": 0.9384,
+      "cells": 368,
+      "pass": null,
+      "note": "有效格 < 500，样本不足"
+    },
+    "none|normal|1|static": {
+      "sigma_scale": 0.1431,
+      "coverage": 0.951,
+      "cells": 262516,
+      "pass": true
+    },
+    "none|normal|2|static": {
+      "sigma_scale": 0.145,
+      "coverage": 0.9496,
+      "cells": 200041,
+      "pass": true
+    }
+  }
+}
