@@ -1,0 +1,46 @@
+{
+  "experiment": "E4.6",
+  "command": [
+    "experiments/ch4_nbv/e4_6_comparison.py",
+    "--workers",
+    "5",
+    "--output",
+    "results/thesis/E4.6/run"
+  ],
+  "created_unix": 1793836558.2097147,
+  "git_commit": "83980bd6a010e3bf1c3ca71a983a83d037f019fb",
+  "code_sha256": "dea8d275ecfa0ef44a78c5207a72debe67ac0b7f7800f0b7224b5038686951f6",
+  "seed": 0,
+  "episodes": 450,
+  "config": {
+    "split": "test",
+    "sections": [
+      "s0",
+      "s100",
+      "near_above"
+    ],
+    "levels": [
+      "none",
+      "high"
+    ],
+    "lighting": [
+      "normal"
+    ],
+    "gears": [
+      1.0
+    ],
+    "budget": 3,
+    "limit": 15,
+    "workers": 5,
+    "initial_view": "front_0p8",
+    "stop_gain_min": 0.02,
+    "smoke": false
+  },
+  "policies": [
+    "fixed",
+    "random",
+    "volume_ig",
+    "volume_ig_motion",
+    "full"
+  ]
+}

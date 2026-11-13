@@ -1,0 +1,144 @@
+{
+  "steps": 2,
+  "log": [
+    {
+      "step": 0,
+      "type": "spray",
+      "rationale": "\u7f3a\u53e3\u6700\u5927 7.6 mm\uff0c\u4f4d\u4e8e [ 0.075 -0.065]\uff0c\u55b7\u5c04 2.3 s",
+      "assessment": {
+        "status": "insufficient_evidence",
+        "coverage": 1.0,
+        "fraction_lower": 0.8996109981434005,
+        "fraction_upper": 1.0000000000000002
+      },
+      "nbv_scores": {
+        "front_0p6": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "front_0p7": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "front_0p8": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "front_1p0": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "left_0p8": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "right_0p8": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "up_0p8": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "down_0p8": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        }
+      },
+      "motion_wall_s": 12.899934999004472,
+      "spray_service_wall_s": 4.883100608014502,
+      "spray_stats": {
+        "volume": 3.7946756826137085e-05,
+        "max_depth": 0.009381413459777832
+      },
+      "perception_wall_s": 78.95718086202396
+    },
+    {
+      "step": 1,
+      "type": "finish",
+      "rationale": "\u7f6e\u4fe1\u4e0b\u754c 0.912 >= \u8981\u6c42 0.9\uff0c\u6536\u5c3e",
+      "assessment": {
+        "status": "achieved",
+        "coverage": 1.0,
+        "fraction_lower": 0.9121209442135977,
+        "fraction_upper": 1.0
+      },
+      "nbv_scores": {}
+    }
+  ],
+  "verdict": "achieved",
+  "truth": {
+    "status": "achieved",
+    "fraction_ge_threshold": 0.999618320610687,
+    "sampled_area_m2": 0.031439999999999996,
+    "removed_volume_m3": 0.00162716162109375,
+    "maximum_retreat_m": 0.07796794176101685,
+    "resolution_m": 0.002
+  },
+  "scenario": {
+    "shots": [
+      [
+        [
+          0.0,
+          0.0
+        ],
+        12.0
+      ],
+      [
+        [
+          0.06,
+          0.0
+        ],
+        12.0
+      ],
+      [
+        [
+          0.030000000000000006,
+          0.05196152422706631
+        ],
+        12.0
+      ],
+      [
+        [
+          -0.029999999999999985,
+          0.05196152422706632
+        ],
+        12.0
+      ],
+      [
+        [
+          -0.06,
+          7.347880794884118e-18
+        ],
+        12.0
+      ],
+      [
+        [
+          -0.030000000000000027,
+          -0.0519615242270663
+        ],
+        12.0
+      ],
+      [
+        [
+          0.030000000000000006,
+          -0.05196152422706631
+        ],
+        12.0
+      ]
+    ]
+  },
+  "last_report": "/home/star/SCI/hydromining_ws/results/thesis/E6.1/run/volume_rules_2/perception/1c74aa4259ef4cfaaab6b1bde27394de/report.json",
+  "episode_wall_s": 382.5288685539854,
+  "whole_wall_estimate": null,
+  "aggregate_peak_rss_mib": 2430.9375,
+  "passed": true
+}

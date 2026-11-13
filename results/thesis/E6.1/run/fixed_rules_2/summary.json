@@ -1,0 +1,86 @@
+{
+  "steps": 1,
+  "log": [
+    {
+      "step": 0,
+      "type": "finish",
+      "rationale": "\u7f6e\u4fe1\u4e0b\u754c 0.904 >= \u8981\u6c42 0.9\uff0c\u6536\u5c3e",
+      "assessment": {
+        "status": "achieved",
+        "coverage": 1.0,
+        "fraction_lower": 0.9035894262222618,
+        "fraction_upper": 1.0000000000000002
+      },
+      "nbv_scores": {}
+    }
+  ],
+  "verdict": "achieved",
+  "truth": {
+    "status": "achieved",
+    "fraction_ge_threshold": 0.9994910941475827,
+    "sampled_area_m2": 0.031439999999999996,
+    "removed_volume_m3": 0.0016192110595703124,
+    "maximum_retreat_m": 0.07862043380737305,
+    "resolution_m": 0.002
+  },
+  "scenario": {
+    "shots": [
+      [
+        [
+          0.0,
+          0.0
+        ],
+        12.0
+      ],
+      [
+        [
+          0.06,
+          0.0
+        ],
+        12.0
+      ],
+      [
+        [
+          0.030000000000000006,
+          0.05196152422706631
+        ],
+        12.0
+      ],
+      [
+        [
+          -0.029999999999999985,
+          0.05196152422706632
+        ],
+        12.0
+      ],
+      [
+        [
+          -0.06,
+          7.347880794884118e-18
+        ],
+        12.0
+      ],
+      [
+        [
+          -0.030000000000000027,
+          -0.0519615242270663
+        ],
+        12.0
+      ],
+      [
+        [
+          0.030000000000000006,
+          -0.05196152422706631
+        ],
+        12.0
+      ]
+    ]
+  },
+  "last_report": "/home/star/SCI/hydromining_ws/results/thesis/E6.1/run/fixed_rules_2/perception/bdcf0f0cbeb3414a9837f654aaf381d1/report.json",
+  "episode_wall_s": 200.71804716298357,
+  "whole_wall_estimate": null,
+  "aggregate_peak_rss_mib": 2403.64453125,
+  "passed": true,
+  "owned_processes_remaining": [],
+  "cleanup_errors": []
+}

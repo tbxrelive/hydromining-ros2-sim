@@ -1,0 +1,13 @@
+{
+  "experiment": "E3-sections-v2.1（补正计划 5.E：难判负样本重新生成）",
+  "inputs": {
+    "assets": "/home/star/SCI/hydromining_ws/results/thesis/E2.5/assets",
+    "legacy_cache": "/home/star/SCI/hydromining_ws/results/thesis/E3.cache",
+    "legacy_max_shots": 80,
+    "continuation_shots": null,
+    "hard_shots": 80,
+    "target_factor": 0.92,
+    "near_basis": "deficit"
+  },
+  "note": "旧几何缓存只用于构造状态，真值从同一 φ 读取；hard 定义与近阈值面积比例口径见模块 docstring 与 summary。"
+}

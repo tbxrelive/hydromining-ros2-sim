@@ -1,0 +1,24 @@
+{
+  "experiment": "E2.2",
+  "config": {
+    "smoke": false,
+    "workers": 2,
+    "episodes": 30,
+    "seed": 10000,
+    "strength_field": {
+      "sigma": 0.3,
+      "correlation_length_m": 0.15,
+      "modes": 24,
+      "inclusions": []
+    },
+    "single_shot": {
+      "shots": 20,
+      "duration_s": 4.0,
+      "pressure_mpa": 30.0,
+      "standoff_m": 0.5
+    }
+  },
+  "code_revision": "83980bd",
+  "started_at": "2026-11-04T17:34:10",
+  "wall_time_s": 97.46076160101802
+}

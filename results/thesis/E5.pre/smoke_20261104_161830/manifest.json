@@ -1,0 +1,22 @@
+{
+  "experiment": "E5.pre",
+  "config": {
+    "smoke": true,
+    "workers": 1,
+    "episodes": 2,
+    "seed": 10000,
+    "strength_field": {
+      "sigma": 0.3,
+      "correlation_length_m": 0.15,
+      "modes": 24,
+      "inclusions": []
+    },
+    "gate": {
+      "success_drop": 0.15,
+      "relative_increase": 0.2
+    }
+  },
+  "code_revision": "83980bd",
+  "started_at": "2026-11-04T16:18:30",
+  "wall_time_s": 20.216512004990363
+}

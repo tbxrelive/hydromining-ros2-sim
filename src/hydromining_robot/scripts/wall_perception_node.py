@@ -40,7 +40,7 @@ class WallPerceptionNode(LifecycleNode):
             self.declare_parameter(name, value)
         self.declare_parameter('output_directory', '/tmp/hydromining_perception')
         self.timing_names_ = {
-            'move_duration_s': 5., 'motion_timeout_s': 90., 'sensor_timeout_s': 30.,
+            'move_duration_s': 5., 'motion_timeout_s': 150., 'sensor_timeout_s': 90.,
             'settle_s': 1.5, 'status_timeout_s': 2.,
         }
         for name, value in self.timing_names_.items():

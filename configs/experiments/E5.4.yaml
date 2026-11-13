@@ -1,0 +1,10 @@
+# E5.4 跨保真度评估配置（phase7_evaluate_large.py 逐档调用）
+output: results/thesis/E5.4
+episodes: 12          # 每档 L0/L1/L2 的回合数
+max_steps: 24
+seed: 0
+fidelities: [L0, L1, L2]
+methods: [rule, random, drl]   # 排序保持性比较的方法
+smoke:
+  episodes: 2
+  max_steps: 10

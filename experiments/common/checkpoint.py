@@ -71,8 +71,9 @@ class CheckpointCallback(BaseCallback):
             record = {'timesteps':self.model.num_timesteps,'updates':self.model._n_updates,
                       'wall_s':self.prior_wall_s+time.monotonic()-self.started}
             for key,value in self.model.logger.name_to_value.items():
-                if key.startswith('train/') and np.isscalar(value):
-                    if not np.isfinite(value):
+                if (key.startswith('train/') or key in ('rollout/ep_rew_mean', 'rollout/ep_len_mean')
+                        or key.startswith('time/')) and np.isscalar(value):
+                    if key.startswith('train/') and not np.isfinite(value):
                         raise FloatingPointError(f'Nonfinite learner metric {key}; resume from last valid checkpoint')
                     record[key] = float(value)
             with (self.output/'training_metrics.jsonl').open('a') as stream:

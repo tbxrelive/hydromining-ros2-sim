@@ -1,0 +1,43 @@
+{
+  "experiment": "E4.2",
+  "command": [
+    "experiments/ch4_nbv/e4_2_motion_cost.py",
+    "--workers",
+    "4",
+    "--output",
+    "results/thesis/e4_2/_motion_cost/run"
+  ],
+  "created_unix": 1793848290.5074666,
+  "git_commit": "2d0bfc331f2edd8a9da15d0fcbe855d928aa6c40",
+  "code_sha256": "801553143a94f1a4cdf5a06e2c2122926bef849b29d6f434957468ed5045d792",
+  "seed": 0,
+  "episodes": 180,
+  "config": {
+    "split": "test",
+    "sections": [
+      "s0",
+      "s100",
+      "near_above"
+    ],
+    "levels": [
+      "none",
+      "high"
+    ],
+    "lighting": [
+      "normal"
+    ],
+    "gears": [
+      1.0
+    ],
+    "budget": 3,
+    "limit": 15,
+    "workers": 4,
+    "initial_view": "front_0p8",
+    "stop_gain_min": 0.02,
+    "smoke": false
+  },
+  "policies": [
+    "decision_gain",
+    "decision_gain_motion"
+  ]
+}

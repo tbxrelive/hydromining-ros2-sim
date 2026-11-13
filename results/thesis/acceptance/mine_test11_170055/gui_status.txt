@@ -1,0 +1,7 @@
+Wall: legacy | Zone: 20 cm
+Goal: 90% area / 20 mm
+Pressure: 20.0 MPa
+Flow: 35.8 L/min
+Last max retreat: 23.2 mm
+Completion: 39.8–78.0%
+Decision: spray (not_achieved)

@@ -1,0 +1,250 @@
+{
+  "assessment": {
+    "status": "not_achieved",
+    "fraction_lower": 0.03819290955706835,
+    "fraction_upper": 0.19096454778534178,
+    "coverage": 1.0,
+    "task_area_m2": 0.031419444444444444,
+    "required_depth_m": 0.02,
+    "required_fraction": 0.9,
+    "confidence_k": 1.645,
+    "missing_evidence_cells": [
+      [
+        22,
+        25
+      ],
+      [
+        22,
+        26
+      ],
+      [
+        22,
+        27
+      ],
+      [
+        22,
+        28
+      ],
+      [
+        22,
+        29
+      ],
+      [
+        23,
+        24
+      ],
+      [
+        23,
+        25
+      ],
+      [
+        23,
+        26
+      ],
+      [
+        23,
+        27
+      ],
+      [
+        23,
+        28
+      ],
+      [
+        23,
+        29
+      ],
+      [
+        23,
+        30
+      ],
+      [
+        24,
+        24
+      ],
+      [
+        24,
+        25
+      ],
+      [
+        24,
+        26
+      ],
+      [
+        24,
+        27
+      ],
+      [
+        24,
+        28
+      ],
+      [
+        24,
+        29
+      ],
+      [
+        24,
+        30
+      ],
+      [
+        25,
+        24
+      ],
+      [
+        25,
+        25
+      ],
+      [
+        25,
+        26
+      ],
+      [
+        25,
+        30
+      ],
+      [
+        25,
+        31
+      ],
+      [
+        26,
+        23
+      ],
+      [
+        26,
+        24
+      ],
+      [
+        26,
+        25
+      ],
+      [
+        26,
+        30
+      ],
+      [
+        26,
+        31
+      ],
+      [
+        27,
+        23
+      ],
+      [
+        27,
+        24
+      ],
+      [
+        27,
+        25
+      ],
+      [
+        27,
+        31
+      ],
+      [
+        28,
+        24
+      ],
+      [
+        28,
+        25
+      ],
+      [
+        28,
+        26
+      ],
+      [
+        28,
+        27
+      ],
+      [
+        28,
+        28
+      ],
+      [
+        28,
+        29
+      ],
+      [
+        28,
+        30
+      ],
+      [
+        28,
+        31
+      ],
+      [
+        29,
+        25
+      ],
+      [
+        29,
+        26
+      ],
+      [
+        29,
+        27
+      ],
+      [
+        29,
+        28
+      ],
+      [
+        29,
+        29
+      ],
+      [
+        29,
+        30
+      ],
+      [
+        29,
+        31
+      ]
+    ],
+    "uncertainty_calibrated": false,
+    "mode": "sigma"
+  },
+  "volume": {
+    "removed_volume_m3": 0.0002331574040273874,
+    "volume_sigma_m3": 9.468480681726395e-05,
+    "volume_lower_m3": 4.757518266555006e-05,
+    "volume_upper_m3": 0.00041873962538922473,
+    "removed_mass_kg": 0.32642036563834237,
+    "observed_area_m2": 0.03141944444444445,
+    "unobserved_area_m2": 0.0,
+    "density_kg_m3": 1400.0,
+    "density_calibrated": false,
+    "scope": "positive retreat in reliably observed area only",
+    "volume_uncertainty": "fully correlated conservative bound"
+  },
+  "external_alarm": {
+    "triggered": false,
+    "area_m2": 0.0,
+    "maximum_retreat_m": 0.0,
+    "cells": []
+  },
+  "filtering": {
+    "depth": {
+      "input": 641934,
+      "retained": 641934,
+      "foreground": 0
+    },
+    "lidar": {
+      "input": 147456,
+      "retained": 122565,
+      "foreground": 0
+    }
+  },
+  "center_world": [
+    1.517,
+    0.011,
+    0.694
+  ],
+  "normal_world": [
+    -0.9829705712925907,
+    0.18004946886456555,
+    -0.03675656042539488
+  ],
+  "calibrated": false
+}

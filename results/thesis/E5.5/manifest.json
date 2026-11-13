@@ -1,0 +1,18 @@
+{
+  "experiment": "E5.5",
+  "command": [
+    "experiments/ch6_decision/e5_5_gazebo_check.py",
+    "--smoke"
+  ],
+  "created_unix": 1793785041.328854,
+  "git_commit": "83980bd6a010e3bf1c3ca71a983a83d037f019fb",
+  "code_sha256": "e6f55aee6aa851985cfae067e4951325bf8786a1c31ee64153d3239e9c8a9d1a",
+  "seed": 0,
+  "config": {
+    "episodes": 2,
+    "max_steps": 10,
+    "assets": "/home/star/SCI/hydromining_ws/results/thesis/E2.5/assets",
+    "checkpoint": null,
+    "smoke": true
+  }
+}

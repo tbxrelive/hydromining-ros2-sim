@@ -1,0 +1,10 @@
+# E5.2 纯 DRL vs 规则（非均质煤体）配置
+output: results/thesis/E5.2
+episodes: 8          # 4 强度场种子 × 2 策略（rule/drl）
+max_steps: 30
+seed: 0
+field_seeds: [101, 102, 103, 104]
+inclusions: [[0.0, 0.0, 0.05, 0.05, 0.4]]   # 硬块夹矸 (u0,v0,half_u,half_v,乘子)
+smoke:
+  episodes: 2
+  max_steps: 30

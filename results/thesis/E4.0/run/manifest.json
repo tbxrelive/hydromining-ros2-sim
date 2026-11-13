@@ -1,0 +1,44 @@
+{
+  "experiment": "E4.0",
+  "command": [
+    "experiments/ch4_nbv/e4_0_feasibility.py",
+    "--workers",
+    "5",
+    "--output",
+    "results/thesis/E4.0/run"
+  ],
+  "created_unix": 1793832205.3002484,
+  "git_commit": "83980bd6a010e3bf1c3ca71a983a83d037f019fb",
+  "code_sha256": "2aa9b0fd398cb9f521204d9fa6e7e8a440820d8fe355a24ba372137c3f5fc578",
+  "seed": 0,
+  "episodes": 270,
+  "config": {
+    "split": "test",
+    "sections": [
+      "s0",
+      "s100",
+      "near_above"
+    ],
+    "levels": [
+      "none",
+      "high"
+    ],
+    "lighting": [
+      "normal"
+    ],
+    "gears": [
+      1.0
+    ],
+    "budget": 3,
+    "limit": 15,
+    "workers": 5,
+    "initial_view": "front_0p8",
+    "stop_gain_min": 0.02,
+    "smoke": false
+  },
+  "policies": [
+    "fixed",
+    "volume_ig",
+    "oracle_upper"
+  ]
+}

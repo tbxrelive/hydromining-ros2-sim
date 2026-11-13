@@ -1,0 +1,98 @@
+{
+  "experiment": "E2.6_speedup/sequence",
+  "plan_section": "E3v2 补正计划 5.F（01 计划 3.4 节验收）",
+  "created": "2026-11-04 11:00:56",
+  "command": "experiments/ch2_simulation/e2_6_speedup_sequence.py --smoke",
+  "git_commit": "83980bd6a010e3bf1c3ca71a983a83d037f019fb",
+  "git_dirty": true,
+  "script_sha256": "f3cd32a5f2d50040a8d5d88495823de959c73e80045a5002eee542c217b5de4d",
+  "split": "test",
+  "scenarios": [
+    "sc_test_000"
+  ],
+  "max_shots": 3,
+  "solver_old_path": {
+    "sub_block": false,
+    "reinitialize_narrow": null,
+    "reinitialize_interval_s": 0.5
+  },
+  "solver_new_path": {
+    "sub_block": true,
+    "reinitialize_narrow": 0.06,
+    "reinitialize_interval_s": 1.0
+  },
+  "local_patch_extent_m": 0.7,
+  "wall_budget_s": 180.0,
+  "task": {
+    "region_center_world": [
+      1.15,
+      0.0,
+      0.35
+    ],
+    "wall_normal_world": [
+      -0.8660254037844386,
+      0.0,
+      0.5
+    ],
+    "wall_inclination_deg": 60.0,
+    "wall_thickness_m": 0.4,
+    "source_coal_pose": [
+      1.6984827557,
+      0.0,
+      1.3,
+      0.0,
+      -1.3962634015954636,
+      0.0
+    ],
+    "diameter": 0.4,
+    "required_depth": 0.05,
+    "required_fraction": 0.9,
+    "pressure_mpa": 30.0,
+    "standoff_m": 0.5,
+    "geometry_spacing_m": 0.005,
+    "patch_extent_m": 0.72,
+    "max_steps": 128,
+    "kernel": {
+      "k": 0.00013945840774443334,
+      "alpha": 1.0,
+      "beta": 2.0,
+      "pressure_threshold": 5.0,
+      "b_base": 0.001,
+      "b_pressure": 0.0,
+      "b_distance": 0.22,
+      "radial_power": 1.5,
+      "radial_decay": 6
+    },
+    "duration_range": [
+      2.0,
+      8.0
+    ]
+  },
+  "truth_grid": {
+    "extent_m": 0.5,
+    "resolution_m": 0.005
+  },
+  "greedy_rule": {
+    "target_factor": 1.1,
+    "goal_fraction": 0.97,
+    "max_retreat_fraction": 0.7,
+    "duration_clip_s": [
+      2.0,
+      8.0
+    ],
+    "source": "experiments/common/perception_eval.oracle_trajectory"
+  },
+  "probe": {
+    "arms": [
+      "f32_new",
+      "f64_new",
+      "f32_old"
+    ],
+    "matches_metric": "np.allclose(final_phi, float32(ref), rtol=0, atol=1e-5)"
+  },
+  "notes": [
+    "旧几何缓存由旧求解器生成：results/thesis/E3.cache/test/*.npz（2026-11-02）在提速提交之前生成，对应旧路径参数（全网格 + 全量 skfmm）；本实验旧路径即该求解器口径。",
+    "matches_s100_fraction = 0.25 机制：断面续跑从 float32 的 S50 快照恢复、在提速后的新路径求解器上重新贪心决策，最终 φ 与旧求解器从头轨迹的 S100（float32）做 atol=1e-5 比对；float32 量化、贪心 argmax 翻转与新旧求解器差异三者共同作用。",
+    "本实验在任务坐标系（WallFrame.from_normal）下执行，不经过 L2 观测会话拟合；新旧路径共享同一坐标系与同一喷射序列，逐格差判据不受影响。"
+  ]
+}

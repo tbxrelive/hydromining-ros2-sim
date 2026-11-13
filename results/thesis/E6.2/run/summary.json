@@ -1,0 +1,41 @@
+{
+  "experiment": "E6.2 效率分析",
+  "input": "results/thesis/E6.1/run",
+  "wall_area_m2": 9.0,
+  "region_area_m2": 0.45,
+  "groups": {
+    "fixed_rules": {
+      "rounds": 5,
+      "success_rate": 1.0,
+      "success_ci": [
+        0.5655175352168251,
+        1.0
+      ],
+      "single_region_duration_s": 666.6300498242024,
+      "whole_wall_duration_s": 13332.600996484049,
+      "sprays_mean": 8.0
+    },
+    "ours": {
+      "rounds": 5,
+      "success_rate": 1.0,
+      "success_ci": [
+        0.5655175352168251,
+        1.0
+      ],
+      "single_region_duration_s": 757.0215481467778,
+      "whole_wall_duration_s": 15140.430962935556,
+      "sprays_mean": 7.4
+    },
+    "volume_rules": {
+      "rounds": 5,
+      "success_rate": 1.0,
+      "success_ci": [
+        0.5655175352168251,
+        1.0
+      ],
+      "single_region_duration_s": 963.1113821843988,
+      "whole_wall_duration_s": 19262.227643687977,
+      "sprays_mean": 8.4
+    }
+  }
+}

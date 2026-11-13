@@ -1,0 +1,20 @@
+{
+  "experiment": "E5.0",
+  "config": {
+    "experiment": "E5.0",
+    "output": "results/thesis/E5.0",
+    "episodes": 3,
+    "max_steps": 30,
+    "seed": 0,
+    "assets": "/home/star/SCI/hydromining_ws/results/thesis/E2.5/assets",
+    "checkpoint": null,
+    "smoke": true,
+    "config_path": "/home/star/SCI/hydromining_ws/configs/experiments/E5.0.yaml",
+    "penalty": 97.64000000000001,
+    "reward_lower_bound": -72.32000000000001,
+    "reward_upper_bound": -90.32000000000002
+  },
+  "code_revision": "83980bd",
+  "started_at": "2026-11-04T17:24:43",
+  "wall_time_s": 0.004316687001846731
+}

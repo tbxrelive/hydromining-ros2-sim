@@ -1,0 +1,295 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.9">
+  <world name="hydromining_world">
+
+    <physics name="physics" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics" />
+
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands" />
+
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster" />
+
+    
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+
+    <plugin filename="gz-sim-particle-emitter-system" name="gz::sim::systems::ParticleEmitter" />
+    <plugin filename="libWaterJetEffects.so" name="hydromining::WaterJetEffects" />
+
+    <gravity>0 0 -9.81</gravity>
+
+    <scene>
+      <ambient>.05 .047 .043 1</ambient>
+      <background>.015 .015 .02 1</background>
+      <shadows>true</shadows>
+    </scene>
+
+    <light name="sun" type="directional">
+      <pose>0 0 6 0 0 0</pose>
+      <cast_shadows>true</cast_shadows>
+      <diffuse>.22 .20 .17 1</diffuse>
+      <specular>.04 .035 .03 1</specular>
+      <direction>-0.25 0.3 -1</direction>
+    </light>
+
+    
+    <light name="side_light" type="point">
+      <pose>-1.2 0.8 2.2 0 0 0</pose>
+      <diffuse>.40 .33 .24 1</diffuse>
+      <specular>.06 .05 .035 1</specular>
+      <attenuation>
+        <range>9</range>
+        <linear>0.1</linear>
+        <constant>0.2</constant>
+        <quadratic>0.01</quadratic>
+      </attenuation>
+    </light>
+
+    <model name="ground">
+      <static>true</static>
+      <link name="ground_link">
+        <collision name="ground_collision">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>20 20</size>
+            </plane>
+          </geometry>
+        </collision>
+        </link>
+    </model>
+
+    
+    <include>
+      <uri>model://coal_wall</uri>
+      <name>coal_wall</name>
+      <pose>1.5 0 1.5 0 -1.9198621771937625 0</pose>
+    </include>
+
+  <light name="headlamp" type="point"><pose>0.15 0 1.35 0 0 0</pose><diffuse>1.0 0.9 0.72 1</diffuse><specular>0.18 0.14 0.09 1</specular><attenuation><range>7</range><linear>0.10</linear><constant>0.4</constant><quadratic>0.02</quadratic></attenuation></light><light name="gate_light_0" type="point"><pose>1.9 0 -0.15 0 0 0</pose><diffuse>0.85 0.75 0.55 1</diffuse><specular>0.1 0.08 0.05 1</specular><attenuation><range>4.5</range><linear>0.3</linear><constant>0.3</constant><quadratic>0.05</quadratic></attenuation></light><light name="gate_light_1" type="point"><pose>2.6 0 -0.15 0 0 0</pose><diffuse>0.85 0.75 0.55 1</diffuse><specular>0.1 0.08 0.05 1</specular><attenuation><range>4.5</range><linear>0.3</linear><constant>0.3</constant><quadratic>0.05</quadratic></attenuation></light><light name="gate_light_2" type="point"><pose>3.2 0 -0.15 0 0 0</pose><diffuse>0.85 0.75 0.55 1</diffuse><specular>0.1 0.08 0.05 1</specular><attenuation><range>4.5</range><linear>0.3</linear><constant>0.3</constant><quadratic>0.05</quadratic></attenuation></light><model name="workfloor"><static>true</static><link name="link"><visual name="v"><geometry><box><size>5.6 9.0 0.1</size></box></geometry><material><ambient>0.075 0.068 0.06 1</ambient><diffuse>0.13 0.115 0.10 1</diffuse><specular>0.02 0.02 0.02 1</specular></material></visual></link><pose>-1.3 0 -0.05 0 0 0</pose></model><model name="gatefloor"><static>true</static><link name="link"><visual name="v"><geometry><box><size>2.1 9.0 0.1</size></box></geometry><material><ambient>0.075 0.068 0.06 1</ambient><diffuse>0.13 0.115 0.10 1</diffuse><specular>0.02 0.02 0.02 1</specular></material></visual></link><pose>2.45 0 -1.05 0 0 0</pose></model><model name="gate_upslope"><static>true</static><link name="link"><visual name="v"><geometry><box><size>0.12 9.0 1.0</size></box></geometry><material><ambient>0.10 0.095 0.09 1</ambient><diffuse>0.19 0.18 0.17 1</diffuse><specular>0.03 0.03 0.03 1</specular></material></visual></link><pose>1.46 0 -0.5 0 0 0</pose></model><model name="rib_far"><static>true</static><link name="link"><visual name="v"><geometry><box><size>0.5 9.0 4.6</size></box></geometry><material><ambient>0.10 0.095 0.09 1</ambient><diffuse>0.19 0.18 0.17 1</diffuse><specular>0.03 0.03 0.03 1</specular></material></visual></link><pose>3.75 0 1.2 0 0 0</pose></model><model name="rib_left"><static>true</static><link name="link"><visual name="v"><geometry><box><size>3.0 0.5 4.6</size></box></geometry><material><ambient>0.10 0.095 0.09 1</ambient><diffuse>0.19 0.18 0.17 1</diffuse><specular>0.03 0.03 0.03 1</specular></material></visual></link><pose>2.5 2.25 1.2 0 0 0</pose></model><model name="rib_right"><static>true</static><link name="link"><visual name="v"><geometry><box><size>3.0 0.5 4.6</size></box></geometry><material><ambient>0.10 0.095 0.09 1</ambient><diffuse>0.19 0.18 0.17 1</diffuse><specular>0.03 0.03 0.03 1</specular></material></visual></link><pose>2.5 -2.25 1.2 0 0 0</pose></model><model name="roof_slab"><static>true</static><link name="link"><visual name="v"><geometry><box><size>9.0 9.0 0.5</size></box></geometry><material><ambient>0.10 0.095 0.09 1</ambient><diffuse>0.19 0.18 0.17 1</diffuse><specular>0.03 0.03 0.03 1</specular></material></visual></link><pose>0.8 0 5.6 0 0 0</pose></model><model name="seam_roof_band"><static>true</static><link name="link"><visual name="v"><geometry><box><size>2.6 3.9 0.9</size></box></geometry><material><ambient>0.10 0.095 0.09 1</ambient><diffuse>0.19 0.18 0.17 1</diffuse><specular>0.03 0.03 0.03 1</specular></material></visual></link><pose>0.9117253534798501 0.0 3.116271307751763 0 -1.9198621771937625 0</pose></model><model name="seam_coal_band"><static>true</static><link name="link"><visual name="v"><geometry><box><size>2.6 3.2 0.75</size></box></geometry><material><ambient>0.035 0.03 0.028 1</ambient><diffuse>0.07 0.062 0.055 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual></link><pose>1.0382728065103475 0.0 2.7685850380609764 0 -1.9198621771937625 0</pose></model><model name="seam_floor_band"><static>true</static><link name="link"><visual name="v"><geometry><box><size>2.8 3.9 1.3</size></box></geometry><material><ambient>0.10 0.095 0.09 1</ambient><diffuse>0.19 0.18 0.17 1</diffuse><specular>0.03 0.03 0.03 1</specular></material></visual></link><pose>2.29983827231877 0.0 -0.8354159794932261 0 -1.9198621771937625 0</pose></model><model name="sup_top_0_base"><static>true</static><link name="link"><visual name="v"><geometry><box><size>0.9 0.62 0.12</size></box></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>0.8646566918498125 -1.68 3.030339134689703 0 0 0</pose></model><model name="sup_top_0_leg_l"><static>true</static><link name="link"><visual name="v"><geometry><cylinder><radius>0.055</radius><length>0.8499999999999999</length></cylinder></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>0.9646566918498125 -1.89 3.515339134689703 0 0 0</pose></model><model name="sup_top_0_leg_r"><static>true</static><link name="link"><visual name="v"><geometry><cylinder><radius>0.055</radius><length>0.8499999999999999</length></cylinder></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>0.9646566918498125 -1.47 3.515339134689703 0 0 0</pose></model><model name="sup_top_0_canopy"><static>true</static><link name="link"><visual name="v"><geometry><box><size>1.05 0.62 0.1</size></box></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>0.8846566918498125 -1.68 4.020339134689703 0 0 0</pose></model><model name="sup_top_0_cbar"><static>true</static><link name="link"><visual name="v"><geometry><box><size>0.28 0.62 0.34</size></box></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>1.3146566918498126 -1.68 3.8003391346897026 0 0 0</pose></model><model name="sup_top_1_base"><static>true</static><link name="link"><visual name="v"><geometry><box><size>0.9 0.62 0.12</size></box></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>0.8646566918498125 -1.2 3.030339134689703 0 0 0</pose></model><model name="sup_top_1_leg_l"><static>true</static><link name="link"><visual name="v"><geometry><cylinder><radius>0.055</radius><length>0.8499999999999999</length></cylinder></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>0.9646566918498125 -1.41 3.515339134689703 0 0 0</pose></model><model name="sup_top_1_leg_r"><static>true</static><link name="link"><visual name="v"><geometry><cylinder><radius>0.055</radius><length>0.8499999999999999</length></cylinder></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>0.9646566918498125 -0.99 3.515339134689703 0 0 0</pose></model><model name="sup_top_1_canopy"><static>true</static><link name="link"><visual name="v"><geometry><box><size>1.05 0.62 0.1</size></box></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>0.8846566918498125 -1.2 4.020339134689703 0 0 0</pose></model><model name="sup_top_1_cbar"><static>true</static><link name="link"><visual name="v"><geometry><box><size>0.28 0.62 0.34</size></box></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>1.3146566918498126 -1.2 3.8003391346897026 0 0 0</pose></model><model name="sup_top_2_base"><static>true</static><link name="link"><visual name="v"><geometry><box><size>0.9 0.62 0.12</size></box></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>0.8646566918498125 -0.72 3.030339134689703 0 0 0</pose></model><model name="sup_top_2_leg_l"><static>true</static><link name="link"><visual name="v"><geometry><cylinder><radius>0.055</radius><length>0.8499999999999999</length></cylinder></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>0.9646566918498125 -0.9299999999999999 3.515339134689703 0 0 0</pose></model><model name="sup_top_2_leg_r"><static>true</static><link name="link"><visual name="v"><geometry><cylinder><radius>0.055</radius><length>0.8499999999999999</length></cylinder></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>0.9646566918498125 -0.51 3.515339134689703 0 0 0</pose></model><model name="sup_top_2_canopy"><static>true</static><link name="link"><visual name="v"><geometry><box><size>1.05 0.62 0.1</size></box></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>0.8846566918498125 -0.72 4.020339134689703 0 0 0</pose></model><model name="sup_top_2_cbar"><static>true</static><link name="link"><visual name="v"><geometry><box><size>0.28 0.62 0.34</size></box></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>1.3146566918498126 -0.72 3.8003391346897026 0 0 0</pose></model><model name="sup_top_3_base"><static>true</static><link name="link"><visual name="v"><geometry><box><size>0.9 0.62 0.12</size></box></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>0.8646566918498125 -0.24 3.030339134689703 0 0 0</pose></model><model name="sup_top_3_leg_l"><static>true</static><link name="link"><visual name="v"><geometry><cylinder><radius>0.055</radius><length>0.8499999999999999</length></cylinder></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>0.9646566918498125 -0.44999999999999996 3.515339134689703 0 0 0</pose></model><model name="sup_top_3_leg_r"><static>true</static><link name="link"><visual name="v"><geometry><cylinder><radius>0.055</radius><length>0.8499999999999999</length></cylinder></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>0.9646566918498125 -0.03 3.515339134689703 0 0 0</pose></model><model name="sup_top_3_canopy"><static>true</static><link name="link"><visual name="v"><geometry><box><size>1.05 0.62 0.1</size></box></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>0.8846566918498125 -0.24 4.020339134689703 0 0 0</pose></model><model name="sup_top_3_cbar"><static>true</static><link name="link"><visual name="v"><geometry><box><size>0.28 0.62 0.34</size></box></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>1.3146566918498126 -0.24 3.8003391346897026 0 0 0</pose></model><model name="sup_top_4_base"><static>true</static><link name="link"><visual name="v"><geometry><box><size>0.9 0.62 0.12</size></box></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>0.8646566918498125 0.24 3.030339134689703 0 0 0</pose></model><model name="sup_top_4_leg_l"><static>true</static><link name="link"><visual name="v"><geometry><cylinder><radius>0.055</radius><length>0.8499999999999999</length></cylinder></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>0.9646566918498125 0.03 3.515339134689703 0 0 0</pose></model><model name="sup_top_4_leg_r"><static>true</static><link name="link"><visual name="v"><geometry><cylinder><radius>0.055</radius><length>0.8499999999999999</length></cylinder></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>0.9646566918498125 0.44999999999999996 3.515339134689703 0 0 0</pose></model><model name="sup_top_4_canopy"><static>true</static><link name="link"><visual name="v"><geometry><box><size>1.05 0.62 0.1</size></box></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>0.8846566918498125 0.24 4.020339134689703 0 0 0</pose></model><model name="sup_top_4_cbar"><static>true</static><link name="link"><visual name="v"><geometry><box><size>0.28 0.62 0.34</size></box></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>1.3146566918498126 0.24 3.8003391346897026 0 0 0</pose></model><model name="sup_top_5_base"><static>true</static><link name="link"><visual name="v"><geometry><box><size>0.9 0.62 0.12</size></box></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>0.8646566918498125 0.72 3.030339134689703 0 0 0</pose></model><model name="sup_top_5_leg_l"><static>true</static><link name="link"><visual name="v"><geometry><cylinder><radius>0.055</radius><length>0.8499999999999999</length></cylinder></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>0.9646566918498125 0.51 3.515339134689703 0 0 0</pose></model><model name="sup_top_5_leg_r"><static>true</static><link name="link"><visual name="v"><geometry><cylinder><radius>0.055</radius><length>0.8499999999999999</length></cylinder></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>0.9646566918498125 0.9299999999999999 3.515339134689703 0 0 0</pose></model><model name="sup_top_5_canopy"><static>true</static><link name="link"><visual name="v"><geometry><box><size>1.05 0.62 0.1</size></box></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>0.8846566918498125 0.72 4.020339134689703 0 0 0</pose></model><model name="sup_top_5_cbar"><static>true</static><link name="link"><visual name="v"><geometry><box><size>0.28 0.62 0.34</size></box></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>1.3146566918498126 0.72 3.8003391346897026 0 0 0</pose></model><model name="sup_top_6_base"><static>true</static><link name="link"><visual name="v"><geometry><box><size>0.9 0.62 0.12</size></box></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>0.8646566918498125 1.2 3.030339134689703 0 0 0</pose></model><model name="sup_top_6_leg_l"><static>true</static><link name="link"><visual name="v"><geometry><cylinder><radius>0.055</radius><length>0.8499999999999999</length></cylinder></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>0.9646566918498125 0.99 3.515339134689703 0 0 0</pose></model><model name="sup_top_6_leg_r"><static>true</static><link name="link"><visual name="v"><geometry><cylinder><radius>0.055</radius><length>0.8499999999999999</length></cylinder></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>0.9646566918498125 1.41 3.515339134689703 0 0 0</pose></model><model name="sup_top_6_canopy"><static>true</static><link name="link"><visual name="v"><geometry><box><size>1.05 0.62 0.1</size></box></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>0.8846566918498125 1.2 4.020339134689703 0 0 0</pose></model><model name="sup_top_6_cbar"><static>true</static><link name="link"><visual name="v"><geometry><box><size>0.28 0.62 0.34</size></box></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>1.3146566918498126 1.2 3.8003391346897026 0 0 0</pose></model><model name="sup_top_7_base"><static>true</static><link name="link"><visual name="v"><geometry><box><size>0.9 0.62 0.12</size></box></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>0.8646566918498125 1.68 3.030339134689703 0 0 0</pose></model><model name="sup_top_7_leg_l"><static>true</static><link name="link"><visual name="v"><geometry><cylinder><radius>0.055</radius><length>0.8499999999999999</length></cylinder></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>0.9646566918498125 1.47 3.515339134689703 0 0 0</pose></model><model name="sup_top_7_leg_r"><static>true</static><link name="link"><visual name="v"><geometry><cylinder><radius>0.055</radius><length>0.8499999999999999</length></cylinder></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>0.9646566918498125 1.89 3.515339134689703 0 0 0</pose></model><model name="sup_top_7_canopy"><static>true</static><link name="link"><visual name="v"><geometry><box><size>1.05 0.62 0.1</size></box></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>0.8846566918498125 1.68 4.020339134689703 0 0 0</pose></model><model name="sup_top_7_cbar"><static>true</static><link name="link"><visual name="v"><geometry><box><size>0.28 0.62 0.34</size></box></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>1.3146566918498126 1.68 3.8003391346897026 0 0 0</pose></model><model name="sup_bot_0_base"><static>true</static><link name="link"><visual name="v"><geometry><box><size>0.9 0.62 0.12</size></box></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>2.28 -1.68 -0.94 0 0 0</pose></model><model name="sup_bot_0_leg_l"><static>true</static><link name="link"><visual name="v"><geometry><cylinder><radius>0.055</radius><length>0.72</length></cylinder></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>2.38 -1.89 -0.52 0 0 0</pose></model><model name="sup_bot_0_leg_r"><static>true</static><link name="link"><visual name="v"><geometry><cylinder><radius>0.055</radius><length>0.72</length></cylinder></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>2.38 -1.47 -0.52 0 0 0</pose></model><model name="sup_bot_0_canopy"><static>true</static><link name="link"><visual name="v"><geometry><box><size>1.05 0.62 0.1</size></box></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>2.3 -1.68 -0.07999999999999999 0 0 0</pose></model><model name="sup_bot_0_cbar"><static>true</static><link name="link"><visual name="v"><geometry><box><size>0.28 0.62 0.34</size></box></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>2.73 -1.68 -0.3 0 0 0</pose></model><model name="sup_bot_1_base"><static>true</static><link name="link"><visual name="v"><geometry><box><size>0.9 0.62 0.12</size></box></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>2.28 -1.2 -0.94 0 0 0</pose></model><model name="sup_bot_1_leg_l"><static>true</static><link name="link"><visual name="v"><geometry><cylinder><radius>0.055</radius><length>0.72</length></cylinder></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>2.38 -1.41 -0.52 0 0 0</pose></model><model name="sup_bot_1_leg_r"><static>true</static><link name="link"><visual name="v"><geometry><cylinder><radius>0.055</radius><length>0.72</length></cylinder></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>2.38 -0.99 -0.52 0 0 0</pose></model><model name="sup_bot_1_canopy"><static>true</static><link name="link"><visual name="v"><geometry><box><size>1.05 0.62 0.1</size></box></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>2.3 -1.2 -0.07999999999999999 0 0 0</pose></model><model name="sup_bot_1_cbar"><static>true</static><link name="link"><visual name="v"><geometry><box><size>0.28 0.62 0.34</size></box></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>2.73 -1.2 -0.3 0 0 0</pose></model><model name="sup_bot_2_base"><static>true</static><link name="link"><visual name="v"><geometry><box><size>0.9 0.62 0.12</size></box></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>2.28 -0.72 -0.94 0 0 0</pose></model><model name="sup_bot_2_leg_l"><static>true</static><link name="link"><visual name="v"><geometry><cylinder><radius>0.055</radius><length>0.72</length></cylinder></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>2.38 -0.9299999999999999 -0.52 0 0 0</pose></model><model name="sup_bot_2_leg_r"><static>true</static><link name="link"><visual name="v"><geometry><cylinder><radius>0.055</radius><length>0.72</length></cylinder></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>2.38 -0.51 -0.52 0 0 0</pose></model><model name="sup_bot_2_canopy"><static>true</static><link name="link"><visual name="v"><geometry><box><size>1.05 0.62 0.1</size></box></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>2.3 -0.72 -0.07999999999999999 0 0 0</pose></model><model name="sup_bot_2_cbar"><static>true</static><link name="link"><visual name="v"><geometry><box><size>0.28 0.62 0.34</size></box></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>2.73 -0.72 -0.3 0 0 0</pose></model><model name="sup_bot_3_base"><static>true</static><link name="link"><visual name="v"><geometry><box><size>0.9 0.62 0.12</size></box></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>2.28 -0.24 -0.94 0 0 0</pose></model><model name="sup_bot_3_leg_l"><static>true</static><link name="link"><visual name="v"><geometry><cylinder><radius>0.055</radius><length>0.72</length></cylinder></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>2.38 -0.44999999999999996 -0.52 0 0 0</pose></model><model name="sup_bot_3_leg_r"><static>true</static><link name="link"><visual name="v"><geometry><cylinder><radius>0.055</radius><length>0.72</length></cylinder></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>2.38 -0.03 -0.52 0 0 0</pose></model><model name="sup_bot_3_canopy"><static>true</static><link name="link"><visual name="v"><geometry><box><size>1.05 0.62 0.1</size></box></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>2.3 -0.24 -0.07999999999999999 0 0 0</pose></model><model name="sup_bot_3_cbar"><static>true</static><link name="link"><visual name="v"><geometry><box><size>0.28 0.62 0.34</size></box></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>2.73 -0.24 -0.3 0 0 0</pose></model><model name="sup_bot_4_base"><static>true</static><link name="link"><visual name="v"><geometry><box><size>0.9 0.62 0.12</size></box></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>2.28 0.24 -0.94 0 0 0</pose></model><model name="sup_bot_4_leg_l"><static>true</static><link name="link"><visual name="v"><geometry><cylinder><radius>0.055</radius><length>0.72</length></cylinder></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>2.38 0.03 -0.52 0 0 0</pose></model><model name="sup_bot_4_leg_r"><static>true</static><link name="link"><visual name="v"><geometry><cylinder><radius>0.055</radius><length>0.72</length></cylinder></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>2.38 0.44999999999999996 -0.52 0 0 0</pose></model><model name="sup_bot_4_canopy"><static>true</static><link name="link"><visual name="v"><geometry><box><size>1.05 0.62 0.1</size></box></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>2.3 0.24 -0.07999999999999999 0 0 0</pose></model><model name="sup_bot_4_cbar"><static>true</static><link name="link"><visual name="v"><geometry><box><size>0.28 0.62 0.34</size></box></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>2.73 0.24 -0.3 0 0 0</pose></model><model name="sup_bot_5_base"><static>true</static><link name="link"><visual name="v"><geometry><box><size>0.9 0.62 0.12</size></box></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>2.28 0.72 -0.94 0 0 0</pose></model><model name="sup_bot_5_leg_l"><static>true</static><link name="link"><visual name="v"><geometry><cylinder><radius>0.055</radius><length>0.72</length></cylinder></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>2.38 0.51 -0.52 0 0 0</pose></model><model name="sup_bot_5_leg_r"><static>true</static><link name="link"><visual name="v"><geometry><cylinder><radius>0.055</radius><length>0.72</length></cylinder></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>2.38 0.9299999999999999 -0.52 0 0 0</pose></model><model name="sup_bot_5_canopy"><static>true</static><link name="link"><visual name="v"><geometry><box><size>1.05 0.62 0.1</size></box></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>2.3 0.72 -0.07999999999999999 0 0 0</pose></model><model name="sup_bot_5_cbar"><static>true</static><link name="link"><visual name="v"><geometry><box><size>0.28 0.62 0.34</size></box></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>2.73 0.72 -0.3 0 0 0</pose></model><model name="sup_bot_6_base"><static>true</static><link name="link"><visual name="v"><geometry><box><size>0.9 0.62 0.12</size></box></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>2.28 1.2 -0.94 0 0 0</pose></model><model name="sup_bot_6_leg_l"><static>true</static><link name="link"><visual name="v"><geometry><cylinder><radius>0.055</radius><length>0.72</length></cylinder></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>2.38 0.99 -0.52 0 0 0</pose></model><model name="sup_bot_6_leg_r"><static>true</static><link name="link"><visual name="v"><geometry><cylinder><radius>0.055</radius><length>0.72</length></cylinder></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>2.38 1.41 -0.52 0 0 0</pose></model><model name="sup_bot_6_canopy"><static>true</static><link name="link"><visual name="v"><geometry><box><size>1.05 0.62 0.1</size></box></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>2.3 1.2 -0.07999999999999999 0 0 0</pose></model><model name="sup_bot_6_cbar"><static>true</static><link name="link"><visual name="v"><geometry><box><size>0.28 0.62 0.34</size></box></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>2.73 1.2 -0.3 0 0 0</pose></model><model name="sup_bot_7_base"><static>true</static><link name="link"><visual name="v"><geometry><box><size>0.9 0.62 0.12</size></box></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>2.28 1.68 -0.94 0 0 0</pose></model><model name="sup_bot_7_leg_l"><static>true</static><link name="link"><visual name="v"><geometry><cylinder><radius>0.055</radius><length>0.72</length></cylinder></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>2.38 1.47 -0.52 0 0 0</pose></model><model name="sup_bot_7_leg_r"><static>true</static><link name="link"><visual name="v"><geometry><cylinder><radius>0.055</radius><length>0.72</length></cylinder></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>2.38 1.89 -0.52 0 0 0</pose></model><model name="sup_bot_7_canopy"><static>true</static><link name="link"><visual name="v"><geometry><box><size>1.05 0.62 0.1</size></box></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>2.3 1.68 -0.07999999999999999 0 0 0</pose></model><model name="sup_bot_7_cbar"><static>true</static><link name="link"><visual name="v"><geometry><box><size>0.28 0.62 0.34</size></box></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>2.73 1.68 -0.3 0 0 0</pose></model><model name="cutaway_floor"><static>true</static><link name="link"><visual name="v"><geometry><box><size>2.1 2.2 0.1</size></box></geometry><material><ambient>0.075 0.068 0.06 1</ambient><diffuse>0.13 0.115 0.10 1</diffuse><specular>0.02 0.02 0.02 1</specular></material></visual></link><pose>2.45 2.6 -1.05 0 0 0</pose></model><model name="protect_net"><static>true</static><link name="link"><visual name="v"><geometry><box><size>2.0 0.06 1.1</size></box></geometry><material><ambient>0.25 0.22 0.10 0.4</ambient><diffuse>0.45 0.40 0.18 0.4</diffuse></material></visual></link><pose>2.42 2.05 -0.45 0 0 0</pose></model><model name="net_post_l"><static>true</static><link name="link"><visual name="v"><geometry><box><size>0.08 0.08 1.2</size></box></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>1.5 2.05 -0.5 0 0 0</pose></model><model name="net_post_r"><static>true</static><link name="link"><visual name="v"><geometry><box><size>0.08 0.08 1.2</size></box></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>3.4 2.05 -0.5 0 0 0</pose></model><model name="door_return_1670_frame"><static>true</static><link name="link"><visual name="v"><geometry><box><size>0.18 1.0 1.3</size></box></geometry><material><ambient>0.30 0.24 0.05 1</ambient><diffuse>0.55 0.44 0.08 1</diffuse></material></visual></link><pose>3.62 0.95 -0.45 0 0 0</pose></model><model name="door_return_1670_leaf"><static>true</static><link name="link"><visual name="v"><geometry><box><size>0.06 0.8 1.15</size></box></geometry><material><ambient>0.07 0.065 0.06 1</ambient><diffuse>0.12 0.11 0.10 1</diffuse></material></visual></link><pose>3.56 0.95 -0.48 0 0 0</pose></model><model name="door_intake_1610_frame"><static>true</static><link name="link"><visual name="v"><geometry><box><size>0.18 1.0 1.3</size></box></geometry><material><ambient>0.30 0.24 0.05 1</ambient><diffuse>0.55 0.44 0.08 1</diffuse></material></visual></link><pose>3.62 -0.95 -0.45 0 0 0</pose></model><model name="door_intake_1610_leaf"><static>true</static><link name="link"><visual name="v"><geometry><box><size>0.06 0.8 1.15</size></box></geometry><material><ambient>0.07 0.065 0.06 1</ambient><diffuse>0.12 0.11 0.10 1</diffuse></material></visual></link><pose>3.56 -0.95 -0.48 0 0 0</pose></model><model name="water_tank"><static>true</static><link name="link"><visual name="v"><geometry><box><size>0.7 0.7 0.36</size></box></geometry><material><ambient>0.03 0.07 0.10 1</ambient><diffuse>0.06 0.14 0.20 1</diffuse><specular>0.5 0.5 0.5 1</specular></material></visual></link><pose>3.15 -1.75 -0.82 0 0 0</pose></model><model name="tank_rim"><static>true</static><link name="link"><visual name="v"><geometry><box><size>0.76 0.76 0.05</size></box></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>3.15 -1.75 -0.62 0 0 0</pose></model><model name="coal_bunker"><static>true</static><link name="link"><visual name="v"><geometry><cylinder><radius>0.45</radius><length>0.9</length></cylinder></geometry><material><ambient>0.07 0.065 0.06 1</ambient><diffuse>0.12 0.11 0.10 1</diffuse></material></visual></link><pose>3.15 1.75 -0.55 0 0 0</pose></model><model name="substation"><static>true</static><link name="link"><visual name="v"><geometry><box><size>0.55 0.9 0.78</size></box></geometry><material><ambient>0.06 0.12 0.07 1</ambient><diffuse>0.10 0.20 0.12 1</diffuse></material></visual></link><pose>3.3 -1.0 -0.62 0 0 0</pose></model><model name="substation_legs"><static>true</static><link name="link"><visual name="v"><geometry><box><size>0.5 0.85 0.1</size></box></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>3.3 -1.0 -0.95 0 0 0</pose></model><model name="refuge_room"><static>true</static><link name="link"><visual name="v"><geometry><box><size>0.9 0.8 0.9</size></box></geometry><material><ambient>0.10 0.095 0.09 1</ambient><diffuse>0.19 0.18 0.17 1</diffuse><specular>0.03 0.03 0.03 1</specular></material></visual></link><pose>3.05 1.05 -0.55 0 0 0</pose></model><model name="remote_unit"><static>true</static><link name="link"><visual name="v"><geometry><box><size>0.4 0.3 0.45</size></box></geometry><material><ambient>0.07 0.065 0.06 1</ambient><diffuse>0.12 0.11 0.10 1</diffuse></material></visual></link><pose>2.0 -1.9 -0.78 0 0 0</pose></model><model name="vent_duct"><static>true</static><link name="link"><visual name="v"><geometry><cylinder><radius>0.16</radius><length>2.0</length></cylinder></geometry><material><ambient>0.30 0.24 0.05 1</ambient><diffuse>0.55 0.44 0.08 1</diffuse></material></visual></link><pose>2.45 -2.05 -0.15 0 0 0</pose></model><model name="pipe_water"><static>true</static><link name="link"><visual name="v"><geometry><cylinder><radius>0.045</radius><length>2.0</length></cylinder></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>2.45 2.02 -0.85 0 0 0</pose></model><model name="pipe_cable"><static>true</static><link name="link"><visual name="v"><geometry><cylinder><radius>0.03</radius><length>2.0</length></cylinder></geometry><material><ambient>0.07 0.065 0.06 1</ambient><diffuse>0.12 0.11 0.10 1</diffuse></material></visual></link><pose>2.45 1.94 -0.78 0 0 0</pose></model><model name="lamp_0"><static>true</static><link name="link"><visual name="v"><geometry><box><size>0.3 0.12 0.06</size></box></geometry><material><ambient>0.30 0.24 0.05 1</ambient><diffuse>0.55 0.44 0.08 1</diffuse></material></visual></link><pose>1.9 0 -0.05 0 0 0</pose></model><model name="lamp_1"><static>true</static><link name="link"><visual name="v"><geometry><box><size>0.3 0.12 0.06</size></box></geometry><material><ambient>0.30 0.24 0.05 1</ambient><diffuse>0.55 0.44 0.08 1</diffuse></material></visual></link><pose>2.6 0 -0.05 0 0 0</pose></model><model name="lamp_2"><static>true</static><link name="link"><visual name="v"><geometry><box><size>0.3 0.12 0.06</size></box></geometry><material><ambient>0.30 0.24 0.05 1</ambient><diffuse>0.55 0.44 0.08 1</diffuse></material></visual></link><pose>3.2 0 -0.05 0 0 0</pose></model><model name="chassis_deck"><static>true</static><link name="link"><visual name="v"><geometry><box><size>0.92 0.62 0.1</size></box></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>0.0 0 0.33 0 0 0</pose></model><model name="chassis_body"><static>true</static><link name="link"><visual name="v"><geometry><box><size>0.72 0.5 0.18</size></box></geometry><material><ambient>0.07 0.065 0.06 1</ambient><diffuse>0.12 0.11 0.10 1</diffuse></material></visual></link><pose>-0.08 0 0.2 0 0 0</pose></model><model name="track_l"><static>true</static><link name="link"><visual name="v"><geometry><cylinder><radius>0.115</radius><length>1.0</length></cylinder></geometry><material><ambient>0.07 0.065 0.06 1</ambient><diffuse>0.12 0.11 0.10 1</diffuse></material></visual></link><pose>0.02 0.3 0.12 0 0 0</pose></model><model name="roller_l_-0.32"><static>true</static><link name="link"><visual name="v"><geometry><cylinder><radius>0.05</radius><length>0.12</length></cylinder></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>-0.32 0.3 0.12 0 0 0</pose></model><model name="roller_l_0.02"><static>true</static><link name="link"><visual name="v"><geometry><cylinder><radius>0.05</radius><length>0.12</length></cylinder></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>0.02 0.3 0.12 0 0 0</pose></model><model name="roller_l_0.36"><static>true</static><link name="link"><visual name="v"><geometry><cylinder><radius>0.05</radius><length>0.12</length></cylinder></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>0.36 0.3 0.12 0 0 0</pose></model><model name="track_r"><static>true</static><link name="link"><visual name="v"><geometry><cylinder><radius>0.115</radius><length>1.0</length></cylinder></geometry><material><ambient>0.07 0.065 0.06 1</ambient><diffuse>0.12 0.11 0.10 1</diffuse></material></visual></link><pose>0.02 -0.3 0.12 0 0 0</pose></model><model name="roller_r_-0.32"><static>true</static><link name="link"><visual name="v"><geometry><cylinder><radius>0.05</radius><length>0.12</length></cylinder></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>-0.32 -0.3 0.12 0 0 0</pose></model><model name="roller_r_0.02"><static>true</static><link name="link"><visual name="v"><geometry><cylinder><radius>0.05</radius><length>0.12</length></cylinder></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>0.02 -0.3 0.12 0 0 0</pose></model><model name="roller_r_0.36"><static>true</static><link name="link"><visual name="v"><geometry><cylinder><radius>0.05</radius><length>0.12</length></cylinder></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>0.36 -0.3 0.12 0 0 0</pose></model><model name="canopy_post_l"><static>true</static><link name="link"><visual name="v"><geometry><box><size>0.09 0.09 1.4</size></box></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>-0.38 0.34 1.05 0 0 0</pose></model><model name="canopy_post_r"><static>true</static><link name="link"><visual name="v"><geometry><box><size>0.09 0.09 1.4</size></box></geometry><material><ambient>0.13 0.11 0.08 1</ambient><diffuse>0.24 0.20 0.13 1</diffuse><specular>0.30 0.26 0.18 1</specular></material></visual></link><pose>-0.38 -0.34 1.05 0 0 0</pose></model><model name="canopy_top"><static>true</static><link name="link"><visual name="v"><geometry><box><size>0.95 0.95 0.07</size></box></geometry><material><ambient>0.30 0.24 0.05 1</ambient><diffuse>0.55 0.44 0.08 1</diffuse></material></visual></link><pose>-0.1 0 1.8 0 0 0</pose></model><model name="dust_face"><static>true</static><link name="dust_link"><particle_emitter name="e" type="point"><emitting>true</emitting><size>1.0 3.0 1.0</size><particle_size>0.028 0.028 0.028</particle_size><lifetime>9</lifetime><rate>22</rate><color_start>0.50 0.46 0.40 0.22</color_start><color_end>0.32 0.30 0.27 0.0</color_end><min_velocity>0.01</min_velocity><max_velocity>0.05</max_velocity></particle_emitter></link><pose>0.9 0 2.3 0 0 0</pose></model><model name="dust_gate"><static>true</static><link name="dust_link"><particle_emitter name="e" type="point"><emitting>true</emitting><size>1.6 3.6 0.6</size><particle_size>0.03 0.03 0.03</particle_size><lifetime>10</lifetime><rate>14</rate><color_start>0.45 0.42 0.38 0.16</color_start><color_end>0.30 0.28 0.26 0.0</color_end><min_velocity>0.01</min_velocity><max_velocity>0.04</max_velocity></particle_emitter></link><pose>2.5 0 -0.3 0 0 0</pose></model><gui fullscreen="0"><plugin filename="MinimalScene" name="3D View">
+  <gz-gui>
+    <title>3D View</title>
+    <property type="bool" key="showTitleBar">false</property>
+    <property type="string" key="state">docked</property>
+  </gz-gui>
+
+  <engine>ogre2</engine>
+  <scene>scene</scene>
+  <ambient_light>0.4 0.4 0.4</ambient_light>
+  <background_color>0.8 0.8 0.8</background_color>
+  <camera_pose>-6 0 6 0 0.5 0</camera_pose>
+</plugin>
+
+
+<plugin filename="EntityContextMenuPlugin" name="Entity context menu">
+  <gz-gui>
+    <property key="state" type="string">floating</property>
+    <property key="width" type="double">5</property>
+    <property key="height" type="double">5</property>
+    <property key="showTitleBar" type="bool">false</property>
+  </gz-gui>
+</plugin>
+<plugin filename="GzSceneManager" name="Scene Manager">
+  <gz-gui>
+    <property key="resizable" type="bool">false</property>
+    <property key="width" type="double">5</property>
+    <property key="height" type="double">5</property>
+    <property key="state" type="string">floating</property>
+    <property key="showTitleBar" type="bool">false</property>
+  </gz-gui>
+</plugin>
+<plugin filename="InteractiveViewControl" name="Interactive view control">
+  <gz-gui>
+    <property key="resizable" type="bool">false</property>
+    <property key="width" type="double">5</property>
+    <property key="height" type="double">5</property>
+    <property key="state" type="string">floating</property>
+    <property key="showTitleBar" type="bool">false</property>
+  </gz-gui>
+</plugin>
+<plugin filename="CameraTracking" name="Camera Tracking">
+  <gz-gui>
+    <property key="resizable" type="bool">false</property>
+    <property key="width" type="double">5</property>
+    <property key="height" type="double">5</property>
+    <property key="state" type="string">floating</property>
+    <property key="showTitleBar" type="bool">false</property>
+  </gz-gui>
+</plugin>
+<plugin filename="MarkerManager" name="Marker manager">
+  <gz-gui>
+    <property key="resizable" type="bool">false</property>
+    <property key="width" type="double">5</property>
+    <property key="height" type="double">5</property>
+    <property key="state" type="string">floating</property>
+    <property key="showTitleBar" type="bool">false</property>
+  </gz-gui>
+</plugin>
+<plugin filename="SelectEntities" name="Select Entities">
+  <gz-gui>
+    <property key="resizable" type="bool">false</property>
+    <property key="width" type="double">5</property>
+    <property key="height" type="double">5</property>
+    <property key="state" type="string">floating</property>
+    <property key="showTitleBar" type="bool">false</property>
+  </gz-gui>
+</plugin>
+
+<plugin filename="Spawn" name="Spawn Entities">
+  <gz-gui>
+    <property key="resizable" type="bool">false</property>
+    <property key="width" type="double">5</property>
+    <property key="height" type="double">5</property>
+    <property key="state" type="string">floating</property>
+    <property key="showTitleBar" type="bool">false</property>
+  </gz-gui>
+</plugin>
+
+<plugin filename="VisualizationCapabilities" name="Visualization Capabilities">
+  <gz-gui>
+    <property key="resizable" type="bool">false</property>
+    <property key="width" type="double">5</property>
+    <property key="height" type="double">5</property>
+    <property key="state" type="string">floating</property>
+    <property key="showTitleBar" type="bool">false</property>
+  </gz-gui>
+</plugin>
+
+
+<plugin filename="WorldControl" name="World control">
+  <gz-gui>
+    <title>World control</title>
+    <property type="bool" key="showTitleBar">false</property>
+    <property type="bool" key="resizable">false</property>
+    <property type="double" key="height">72</property>
+    <property type="double" key="z">1</property>
+
+    <property type="string" key="state">floating</property>
+    <anchors target="3D View">
+      <line own="left" target="left" />
+      <line own="bottom" target="bottom" />
+    </anchors>
+  </gz-gui>
+
+  <play_pause>true</play_pause>
+  <step>true</step>
+  <start_paused>true</start_paused>
+  <use_event>true</use_event>
+
+</plugin>
+
+
+<plugin filename="WorldStats" name="World stats">
+  <gz-gui>
+    <title>World stats</title>
+    <property type="bool" key="showTitleBar">false</property>
+    <property type="bool" key="resizable">false</property>
+    <property type="double" key="height">110</property>
+    <property type="double" key="width">290</property>
+    <property type="double" key="z">1</property>
+
+    <property type="string" key="state">floating</property>
+    <anchors target="3D View">
+      <line own="right" target="right" />
+      <line own="bottom" target="bottom" />
+    </anchors>
+  </gz-gui>
+
+  <sim_time>true</sim_time>
+  <real_time>true</real_time>
+  <real_time_factor>true</real_time_factor>
+  <iterations>true</iterations>
+</plugin>
+
+
+<plugin filename="Shapes" name="Shapes">
+  <gz-gui>
+    <property key="resizable" type="bool">false</property>
+    <property key="x" type="double">0</property>
+    <property key="y" type="double">0</property>
+    <property key="width" type="double">300</property>
+    <property key="height" type="double">50</property>
+    <property key="state" type="string">floating</property>
+    <property key="showTitleBar" type="bool">false</property>
+    <property key="cardBackground" type="string">#666666</property>
+  </gz-gui>
+</plugin>
+
+
+<plugin filename="Lights" name="Lights">
+  <gz-gui>
+    <property key="resizable" type="bool">false</property>
+    <property key="x" type="double">300</property>
+    <property key="y" type="double">0</property>
+    <property key="width" type="double">150</property>
+    <property key="height" type="double">50</property>
+    <property key="state" type="string">floating</property>
+    <property key="showTitleBar" type="bool">false</property>
+    <property key="cardBackground" type="string">#666666</property>
+  </gz-gui>
+</plugin>
+
+
+<plugin filename="TransformControl" name="Transform control">
+  <gz-gui>
+    <property key="resizable" type="bool">false</property>
+    <property key="x" type="double">0</property>
+    <property key="y" type="double">50</property>
+    <property key="width" type="double">250</property>
+    <property key="height" type="double">50</property>
+    <property key="state" type="string">floating</property>
+    <property key="showTitleBar" type="bool">false</property>
+    <property key="cardBackground" type="string">#777777</property>
+  </gz-gui>
+</plugin>
+
+
+<plugin filename="Screenshot" name="Screenshot">
+  <gz-gui>
+    <property key="resizable" type="bool">false</property>
+    <property key="x" type="double">250</property>
+    <property key="y" type="double">50</property>
+    <property key="width" type="double">50</property>
+    <property key="height" type="double">50</property>
+    <property key="state" type="string">floating</property>
+    <property key="showTitleBar" type="bool">false</property>
+    <property key="cardBackground" type="string">#777777</property>
+  </gz-gui>
+</plugin>
+
+
+<plugin filename="CopyPaste" name="CopyPaste">
+  <gz-gui>
+    <property key="resizable" type="bool">false</property>
+    <property key="x" type="double">300</property>
+    <property key="y" type="double">50</property>
+    <property key="width" type="double">100</property>
+    <property key="height" type="double">50</property>
+    <property key="state" type="string">floating</property>
+    <property key="showTitleBar" type="bool">false</property>
+    <property key="cardBackground" type="string">#777777</property>
+  </gz-gui>
+</plugin>
+
+
+<plugin filename="ComponentInspector" name="Component inspector">
+  <gz-gui>
+    <property type="bool" key="showTitleBar">false</property>
+    <property type="string" key="state">docked</property>
+  </gz-gui>
+</plugin>
+
+
+<plugin filename="EntityTree" name="Entity tree">
+  <gz-gui>
+    <property type="bool" key="showTitleBar">false</property>
+    <property type="string" key="state">docked</property>
+  </gz-gui>
+</plugin>
+<plugin filename="HydrominingStatus" name="Hydromining status"><gz-gui><property key="state" type="string">floating</property><property key="width" type="double">340</property><property key="height" type="double">220</property><property key="y" type="double">90</property></gz-gui></plugin></gui></world>
+</sdf>

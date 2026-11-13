@@ -1,0 +1,23 @@
+# E2.2 非均质强度场（阶段 5）：默认关闭逐位一致、可复现性、场统计与单发孔深分布
+experiment: E2.2
+split: test
+assets: results/thesis/E2.5/assets
+# sim-v2 规则基线（E2.5 test 划分）：A 检查的逐回合比对锚点
+baseline_episodes: results/thesis/E2.5/episodes.jsonl
+seed: 10000
+# A 检查里做 sigma=0 逐位比对与回合级可复现比对的回合数
+sigma0_check_episodes: 2
+repro_check_episodes: 1
+# 非均质场参数（破煤速率乘子：>1 更软更快；sigma=0 为均质）
+strength_field:
+  sigma: 0.3
+  correlation_length_m: 0.15
+  modes: 24
+  # 硬块 [u0, v0, half_u, half_v, 速率乘子]；<1 表示夹矸更硬
+  inclusions: []
+# 单发孔深分布：平坦靶上均匀撒点单发
+single_shot:
+  shots: 20
+  duration_s: 4.0
+  pressure_mpa: 30.0
+  standoff_m: 0.5

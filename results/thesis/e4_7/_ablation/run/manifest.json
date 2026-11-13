@@ -1,0 +1,46 @@
+{
+  "experiment": "E4.7",
+  "command": [
+    "experiments/ch4_nbv/e4_7_ablation.py",
+    "--workers",
+    "4",
+    "--output",
+    "results/thesis/e4_7/_ablation/run"
+  ],
+  "created_unix": 1793855990.1862068,
+  "git_commit": "2d0bfc331f2edd8a9da15d0fcbe855d928aa6c40",
+  "code_sha256": "fae80498583c128820c508c09420dfe7a70904fc8e9944eceb5d4d409e5dd86e",
+  "seed": 0,
+  "episodes": 450,
+  "config": {
+    "split": "test",
+    "sections": [
+      "s0",
+      "s100",
+      "near_above"
+    ],
+    "levels": [
+      "none",
+      "high"
+    ],
+    "lighting": [
+      "normal"
+    ],
+    "gears": [
+      1.0
+    ],
+    "budget": 3,
+    "limit": 15,
+    "workers": 4,
+    "initial_view": "front_0p8",
+    "stop_gain_min": 0.02,
+    "smoke": false
+  },
+  "policies": [
+    "full",
+    "full_no_decision",
+    "full_no_degradation",
+    "full_no_motion",
+    "full_no_stop"
+  ]
+}

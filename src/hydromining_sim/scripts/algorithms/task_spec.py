@@ -30,6 +30,11 @@ class TaskSpec:
     viewpoints: dict
     kernel: dict = field(default_factory=dict)
     duration_range: tuple = (2., 8.)
+    # sim-v2.5：规则时长改由蚀除核推导（deficit / R_c），默认 False 时沿用
+    # 旧口径 6·deficit/required_depth，既有任务的规则基线逐位不变。
+    rule_duration_from_kernel: bool = False
+    # sim-v2.5：逐格靶距（深坑里靶距变大、超过射程停止破煤）。
+    elementwise_standoff: bool = False
 
     def __post_init__(self):
         finite = [*self.region_center, *self.wall_normal, *self.source_coal_pose,
@@ -97,7 +102,9 @@ class TaskSpec:
                 'patch_extent_m': self.patch_extent_m, 'max_steps': self.max_steps,
                 'viewpoints': self.viewpoints,
                 'kernel': dict(self.kernel),
-                'duration_range': list(self.duration_range)}
+                'duration_range': list(self.duration_range),
+                'rule_duration_from_kernel': bool(self.rule_duration_from_kernel),
+                'elementwise_standoff': bool(self.elementwise_standoff)}
 
     @classmethod
     def from_dict(cls, values):

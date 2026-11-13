@@ -1,0 +1,6 @@
+{
+  "experiment": "E5.5",
+  "episodes": 2,
+  "executed": false,
+  "schedule": "results/thesis/E5.5/schedule.json"
+}

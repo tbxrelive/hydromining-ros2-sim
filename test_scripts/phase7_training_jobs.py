@@ -11,21 +11,60 @@ import time
 import psutil
 from runtime_resources import memory_limits
 
+# E5.1：与 phase7_train_large 一致的保真度报告默认值；
+# 签名核对与回退逻辑同 phase7_train_large.resolve_fidelity_report。
+DEFAULT_FIDELITY_REPORT = 'results/thesis/E2.6_speedup/fidelity/fidelity.json'
+# GPU 映射：1 号卡 DDPG 系、2 号卡 TD3、3 号卡 SAC；0 号卡不参与训练。
+GPU_VARIANTS = ((1, ('ddpg', 'ddpg_demo')), (2, ('td3',)), (3, ('sac',)))
+VALID_ALGORITHMS = ('ddpg', 'ddpg_demo', 'td3', 'sac')
+
+
+def build_parser():
+    """调度器命令行：3 算法（可子集）× 3 种子 × 可配步数，GPU 1–3 并行。"""
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--output', default='results/phase7_training')
+    parser.add_argument('--dry-run', action='store_true')
+    parser.add_argument('--task', choices=('large',), default='large')
+    parser.add_argument('--timesteps', type=int, default=50000)
+    parser.add_argument('--initial-steps', type=int, default=15000)
+    parser.add_argument('--seeds', type=int, default=3)
+    parser.add_argument('--num-envs', type=int, default=2)
+    parser.add_argument('--eval-episodes', type=int, default=12)
+    parser.add_argument('--reference-episodes', type=int, default=None,
+                        help='L1/L2 cases per run; default matches --eval-episodes')
+    parser.add_argument('--fidelity-report', default=DEFAULT_FIDELITY_REPORT)
+    # E5.1：算法子集（逗号分隔，默认三算法）；E5.0：奖励口径（e5=安全失败惩罚）。
+    parser.add_argument('--algorithms', default='ddpg,td3,sac')
+    parser.add_argument('--reward', choices=('e5', 'legacy'), default='e5')
+    return parser
+
+
+def _job_label(command):
+    """命令 -> 每作业独立日志名（脚本名 + --output 末两级 + --timesteps 区分阶段）。"""
+    parts = [Path(command[1]).stem]
+    if '--output' in command:
+        parts += list(Path(command[command.index('--output') + 1]).parts[-2:])
+    if '--timesteps' in command:
+        parts.append(command[command.index('--timesteps') + 1])
+    return '_'.join(str(part) for part in parts).replace('/', '_')
+
 
 def main():
-    parser=argparse.ArgumentParser()
-    parser.add_argument('--output',default='results/phase7_training')
-    parser.add_argument('--dry-run',action='store_true')
-    parser.add_argument('--task',choices=('large',),default='large')
-    parser.add_argument('--timesteps',type=int,default=50000)
-    parser.add_argument('--initial-steps',type=int,default=15000)
-    parser.add_argument('--seeds',type=int,default=3)
-    parser.add_argument('--num-envs',type=int,default=2)
-    parser.add_argument('--eval-episodes',type=int,default=12)
-    parser.add_argument('--reference-episodes',type=int,default=None,
-                        help='L1/L2 cases per run; default matches --eval-episodes')
-    parser.add_argument('--fidelity-report',default='results/thesis/E1.3_fidelity/fidelity.json')
-    args=parser.parse_args()
+    parser = build_parser()
+    args = parser.parse_args()
+    algorithms = [name.strip() for name in args.algorithms.split(',') if name.strip()]
+    if not algorithms or any(name not in VALID_ALGORITHMS for name in algorithms):
+        parser.error(f'--algorithms must be a subset of {",".join(VALID_ALGORITHMS)} '
+                     f'(got {args.algorithms!r})')
+    # 保真度报告签名核对：默认报告不匹配时回退 E5.0 重跑报告；
+    # dry-run 允许缺失（计划仍可生成），正式启动必须有匹配报告。
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from phase7_train_large import resolve_fidelity_report
+    try:
+        args.fidelity_report = resolve_fidelity_report(args.fidelity_report)
+    except RuntimeError:
+        if not args.dry_run:
+            raise
     out=Path(args.output).resolve()
     # Do not resolve the interpreter symlink: Python identifies its venv from this path.
     python=str(Path('.venv_rl/bin/python').absolute())
@@ -41,13 +80,15 @@ def main():
                 metadata['num_timesteps'] >= args.timesteps and
                 len(result[variant]['episodes']) == episodes and
                 (variant != 'ddpg' or seed != 0 or all(k in result for k in ('random','rule'))))
-    for gpu, variants in ((1, ('ddpg','ddpg_demo')), (2, ('td3',)), (3, ('sac',))):
+    for gpu, variants in GPU_VARIANTS:
         for variant in variants:
+            if variant not in algorithms:
+                continue
             for seed in range(args.seeds):
                 destination=out/variant/f'seed_{seed}'
                 common=[python,'test_scripts/phase7_train_large.py','--algorithm',variant,'--seed',str(seed),
                         '--assets',str(out/'assets'),'--output',str(destination),
-                        '--num-envs',str(args.num_envs),'--device','cuda:0',
+                        '--num-envs',str(args.num_envs),'--device','cuda:0','--reward',args.reward,
                         '--schedule-steps',str(args.timesteps),'--fidelity-report',str(Path(args.fidelity_report).resolve()),
                         *(['--demo-path',str(out/'demonstrations.npz')] if variant=='ddpg_demo' else [])]
                 existing = (json.loads((destination/'metadata.json').read_text())
@@ -66,8 +107,10 @@ def main():
                 if not evaluation_done(destination, variant, seed, 'L0', args.eval_episodes):
                     jobs[gpu].append(evaluation)
     # Reference solvers run after this GPU's learners, keeping training busy first.
-    for gpu, variants in ((1, ('ddpg','ddpg_demo')), (2, ('td3',)), (3, ('sac',))):
+    for gpu, variants in GPU_VARIANTS:
         for variant in variants:
+            if variant not in algorithms:
+                continue
             for seed in range(args.seeds):
                 destination=out/variant/f'seed_{seed}'
                 for fidelity in ('L1','L2'):
@@ -94,6 +137,7 @@ def main():
         if int(index) in jobs and active_display == 'Enabled':
             raise RuntimeError(f'GPU{index} drives a display; refusing to train on it')
     out.mkdir(parents=True,exist_ok=True)
+    (out/'logs').mkdir(parents=True,exist_ok=True)  # E5.1：每作业独立日志
     os.sched_setaffinity(0,os.sched_getaffinity(0)-{0,6})
     active={};logs={};owned={};interrupted=False
     def stop(*_):
@@ -115,7 +159,7 @@ def main():
                 if gpu not in active and jobs[gpu] and (not collecting or gpu==1):
                     command=jobs[gpu].pop(0)
                     env={**os.environ,'CUDA_VISIBLE_DEVICES':str(gpu)}
-                    logs[gpu]=(out/f'gpu{gpu}.log').open('a')
+                    logs[gpu]=(out/'logs'/f'{_job_label(command)}.log').open('a')
                     process=subprocess.Popen(command,env=env,stdout=logs[gpu],stderr=subprocess.STDOUT,start_new_session=True)
                     active[gpu]=process
                     owned[process.pid]=psutil.Process(process.pid)
@@ -137,13 +181,13 @@ def main():
                 code=process.poll()
                 if code is not None:
                     logs[gpu].close();del active[gpu]
-                    if code:raise RuntimeError(f'GPU{gpu} job exited {code}; inspect gpu{gpu}.log')
+                    if code:raise RuntimeError(f'GPU{gpu} job exited {code}; inspect {logs[gpu].name}')
                     if collecting:collecting=False
             time.sleep(2)
         aggregate = {}
         if args.task == 'large':
             import numpy as np
-            for variant in ('ddpg','ddpg_demo','td3','sac'):
+            for variant in algorithms:
                 aggregate[variant]={}
                 for fidelity in ('L0','L1','L2'):
                     evaluations=[json.loads((out/variant/f'seed_{seed}'/f'evaluation_{fidelity}.json').read_text())
@@ -177,9 +221,10 @@ def main():
                         for metric in ('success_rate', 'mean_sprays', 'mean_spray_duration_s')}
                         for group in ('needs_work', 'initially_achieved')}
                     for level in ('L1', 'L2')}
-            for fidelity in ('L0','L1','L2'):
-                baseline=json.loads((out/f'ddpg/seed_0/evaluation_{fidelity}.json').read_text())
-                for key in ('random','rule'):aggregate.setdefault(key,{})[fidelity]=baseline[key]
+            if 'ddpg' in algorithms:
+                for fidelity in ('L0','L1','L2'):
+                    baseline=json.loads((out/f'ddpg/seed_0/evaluation_{fidelity}.json').read_text())
+                    for key in ('random','rule'):aggregate.setdefault(key,{})[fidelity]=baseline[key]
         else:
             for variant in ('baseline','optimized','demo'):
                 aggregate[variant] = {}

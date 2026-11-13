@@ -1,0 +1,1 @@
+{"wall_time": 1793868798.424655, "rss_mib": 427.94140625, "rss_limit_mib": 24576.0, "minimum_available_mib": 8192.0, "available_mib": 45991.56640625, "state": "UNKNOWN", "processes": [{"pid": 838115, "name": "python3", "rss_mib": 385.6640625}, {"pid": 838146, "name": "python3", "rss_mib": 42.27734375}]}

@@ -1,0 +1,19 @@
+# E5.pre 规则退化关卡（阶段 5）：均质 vs 非均质煤体下规则策略表现
+experiment: E5.pre
+split: test
+assets: results/thesis/E2.5/assets
+seed: 10000
+episodes: 30
+# 非均质场（破煤速率乘子）：sigma 越大非均质程度越高；
+# 关卡不达标（gate_pass=false）时可增大 sigma 再跑
+strength_field:
+  sigma: 0.5
+  correlation_length_m: 0.15
+  modes: 24
+  # 硬块 [u0, v0, half_u, half_v, 速率乘子]；<1 表示夹矸更硬
+  inclusions:
+    - [0.0, 0.0, 0.05, 0.20, 0.5]   # 中央竖向夹矸带：破煤速率乘子 0.5
+# 关卡判据（论文总体计划阶段 5 E5.pre）
+gate:
+  success_drop: 0.15        # 成功率下降 >= 15 个百分点
+  relative_increase: 0.20   # 耗水或喷射时长增加 >= 20%

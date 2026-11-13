@@ -49,6 +49,9 @@ class SprayControllerNode(LifecycleNode):
                             ('erosion_tcp_offset_m', 0.0),
                             ('enable_effects', False), ('effect_preset', 'medium'),
                             ('solve_budget_s', 30.),
+                            # 导出网格抽稀步长：1 = 5 mm 原始精度；2 = 1 cm。
+                            # 只影响 Gazebo 显示/碰撞网格体积与刷新耗时，数值路径不变。
+                            ('display_mesh_stride', 2),
                             ('nozzle_diameter_m', 0.002), ('water_density_kg_m3', 1000.),
                             ('nozzle_velocity_coefficient', 0.95),
                             ('jet_core', True), ('jet_mist', True), ('jet_splash', True),
@@ -163,7 +166,11 @@ class SprayControllerNode(LifecycleNode):
         """Use immutable filenames; geometry and numerical state must agree."""
         self.sequence_ += 1
         path = self.output_dir_/f'coal_wall_{self.sequence_:04d}.obj'
-        if not MeshConverter.save_mesh(*self.simulation_.mesh(phi), str(path)):
+        stride = int(self.get_parameter('display_mesh_stride').value)
+        mesh = (self.simulation_.mesh(phi, stride=stride)
+                if stride > 1 and isinstance(self.simulation_, LocalSpraySimulation)
+                else self.simulation_.mesh(phi))
+        if not MeshConverter.save_mesh(*mesh, str(path)):
             raise RuntimeError('Cannot save coal mesh')
         if self.gazebo_ is not None:
             self.gazebo_.replace(path)

@@ -24,7 +24,9 @@ class CoalWallGenerator:
         tilt_angle: float = 20.0,    # 倾斜角度 (度)
         roughness: float = 0.15,     # 表面粗糙度 (m)
         resolution: int = 100,       # 网格分辨率
-        seed: int = 42               # 随机种子
+        seed: int = 42,              # 随机种子
+        measured_field: np.ndarray = None,   # 实测地质起伏场（已标准化到 ±1）
+        measured_weight: float = 0.0,        # 实测项在高度图中的占比
     ):
         self.width = width
         self.height = height
@@ -33,6 +35,10 @@ class CoalWallGenerator:
         self.roughness = roughness
         self.resolution = resolution
         self.seed = seed
+        # 实测地质起伏（可选）：叠加在 Perlin 之上，取代表面在米级尺度上的
+        # 真实厚度变化。默认 None / 0 时与旧行为逐位一致。
+        self.measured_field = None if measured_field is None else np.asarray(measured_field, float)
+        self.measured_weight = float(measured_weight)
 
         np.random.seed(seed)
 
@@ -74,6 +80,20 @@ class CoalWallGenerator:
         # 归一化到 [-1, 1]
         height_map = (height_map - height_map.mean()) / (height_map.std() + 1e-8)
         height_map = np.clip(height_map, -2, 2) / 2  # 限制到 [-1, 1]
+
+        # 叠加实测地质起伏（可选）。实测场按"每米厚度变化"缩放后加到归一化
+        # 高度图上，再用 measured_weight 控制占比；未启用时此段不执行。
+        if self.measured_field is not None and self.measured_weight:
+            from scipy.ndimage import zoom
+            field = self.measured_field
+            resized = zoom(field, (ny/field.shape[0], nx/field.shape[1]), order=1)
+            resized = resized[:ny, :nx]
+            if resized.shape != (ny, nx):
+                resized = np.pad(resized, [(0, ny-resized.shape[0]),
+                                           (0, nx-resized.shape[1])], mode='reflect')
+            resized = (resized-resized.mean())/(resized.std()+1e-9)
+            resized = np.clip(resized, -2, 2)/2
+            height_map = (1.-self.measured_weight)*height_map + self.measured_weight*resized
 
         return height_map
 

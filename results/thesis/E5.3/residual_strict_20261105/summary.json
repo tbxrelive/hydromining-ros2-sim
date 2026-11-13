@@ -1,0 +1,52 @@
+{
+  "checkpoint": "/tmp/drl_sac_res3",
+  "algorithm": "sac",
+  "residual": true,
+  "episodes": 4,
+  "fields": {
+    "homogeneous": null,
+    "heterogeneous": 101
+  },
+  "summary": {
+    "homogeneous": {
+      "rule": {
+        "episodes": 4,
+        "success_rate": 1.0,
+        "mean_steps": 38.25,
+        "mean_return": -50.126045249537825
+      },
+      "random": {
+        "episodes": 4,
+        "success_rate": 0.75,
+        "mean_steps": 38.25,
+        "mean_return": -52.21110483260273
+      },
+      "drl": {
+        "episodes": 4,
+        "success_rate": 1.0,
+        "mean_steps": 37.5,
+        "mean_return": -49.36274865375447
+      }
+    },
+    "heterogeneous": {
+      "rule": {
+        "episodes": 4,
+        "success_rate": 0.5,
+        "mean_steps": 41.0,
+        "mean_return": -55.94303970955063
+      },
+      "random": {
+        "episodes": 4,
+        "success_rate": 0.25,
+        "mean_steps": 31.5,
+        "mean_return": -48.57803828705553
+      },
+      "drl": {
+        "episodes": 4,
+        "success_rate": 0.5,
+        "mean_steps": 42.75,
+        "mean_return": -58.7677630844075
+      }
+    }
+  }
+}

@@ -14,7 +14,8 @@ MIN_STANDOFF = .01
 
 
 def spray_heightfield(heights, surface_grid, u, v, duration, pressure, standoff,
-                      kernel, spacing, extent, strength_field=None):
+                      kernel, spacing, extent, strength_field=None,
+                      elementwise_standoff=False):
     """在高度场 `heights` 上原地积分一次喷射，返回体量与最大退缩。
 
     heights: 2D 高度场（本地坐标，z 指向观察者）
@@ -22,6 +23,11 @@ def spray_heightfield(heights, surface_grid, u, v, duration, pressure, standoff,
     u, v: 喷射点（本地坐标，米）；duration: 秒；pressure: MPa；standoff: 米
     strength_field: 可选空间强度乘子（E3-v2 3.3 节，与 Level Set 共用同一场）；
         None 时不改变任何数值。
+    elementwise_standoff: 逐格靶距（sim-v2.5，默认 False = 旧行为）。默认口径把
+        靶距取成喷点处的一个标量、整片凹坑共用；于是"在深坑旁边换个新点喷"仍按
+        0.5 m 靶距冲刷，深坑会一直被挖深，射流有效射程也失效。True 时每个格点
+        用自身表面到喷嘴的距离，深坑里的格点靶距变大、冲刷变弱，超过
+        kernel.max_distance 后完全停止。
     """
     before = heights.copy()
     radial = np.hypot(surface_grid[..., 0]-u, surface_grid[..., 1]-v)
@@ -30,12 +36,17 @@ def spray_heightfield(heights, surface_grid, u, v, duration, pressure, standoff,
     elapsed = 0.
     while elapsed < duration-1e-9:
         step = min(STEP_S, duration-elapsed)
-        height = float(map_coordinates(heights, target, order=1, mode='nearest')[0])
-        distance = max(MIN_STANDOFF, standoff-height)
-        radius = kernel.b(pressure, distance)
-        xi = radial / radius
-        inside = xi < 1.
-        response = kernel.kernel_F(xi[inside])
+        if elementwise_standoff:
+            distance_cells = np.maximum(MIN_STANDOFF, standoff-heights)
+            radius_cells = kernel.b(pressure, distance_cells)
+            inside = radial < radius_cells
+        else:
+            height = float(map_coordinates(heights, target, order=1, mode='nearest')[0])
+            distance = max(MIN_STANDOFF, standoff-height)
+            radius = kernel.b(pressure, distance)
+            inside = radial < radius
+        xi = radial[inside]/(radius_cells[inside] if elementwise_standoff else radius)
+        response = kernel.kernel_F(xi)
         # 深坑会遮住自己的表面：同时检查正对面与首次命中两个条件。
         grad_v, grad_u = np.gradient(heights, spacing)
         du = surface_grid[..., 0][inside]-u
@@ -54,7 +65,9 @@ def spray_heightfield(heights, surface_grid, u, v, duration, pressure, standoff,
             exposed &= ray_height >= foreground-EXPOSURE_TOLERANCE
         # 斜面上的法向速度对应更大的高度变化（高度场 Level Set 方程）。
         slope_factor = np.sqrt(1. + gu**2 + gv**2)
-        response = kernel.R_c(pressure, distance)*response*exposed*slope_factor
+        response = kernel.R_c(pressure,
+                              distance_cells[inside] if elementwise_standoff else distance
+                              )*response*exposed*slope_factor
         if strength_field is not None:
             response = response*strength_field(surface_grid[inside])
         heights[inside] -= response*step

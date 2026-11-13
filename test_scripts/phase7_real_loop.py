@@ -35,6 +35,8 @@ from hydromining_robot.srv import SprayAction
 from test_phase4_acceptance import AcceptanceTest, cleanup_acceptance
 
 sys.path.insert(0, get_package_share_directory('hydromining_sim'))
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 from algorithms.perception.config import PerceptionConfig
 from algorithms.perception.kinematics import Chain
 from algorithms.perception.metrics import mesh_heights, truth_change
@@ -75,6 +77,7 @@ class Phase7Loop(AcceptanceTest):
         self.views_, self.chain_, self.config_, self.center_ = views, chain, pcfg, center
         self.assess_ = ActionClient(self, AssessRegion, '/coal_wall/assess_region')
         self.gui_ = False
+        self.move_seconds_ = 6.   # 由 --move-seconds 覆盖；旧默认值保持不变
         self.gui_capture_errors_ = []
         self.gui_frames_ = []
         self.create_subscription(SprayStatus, '/spray/status', self.on_spray_status, __import__('rclpy.qos', fromlist=['QoSProfile']).QoSProfile(depth=10))
@@ -98,10 +101,22 @@ class Phase7Loop(AcceptanceTest):
         state = self.future(self.state_.call_async(GetState.Request()), 120)
         return state.current_state.id == 3
 
+    def perception_client(self):
+        """缓存生命周期客户端；每次重建会让 wait_for_service 反复超时。"""
+        if getattr(self, 'perception_client_', None) is None:
+            self.perception_client_ = self.create_client(
+                GetState, '/wall_perception_node/get_state')
+        return self.perception_client_
+
     def perception_active(self):
-        client = self.create_client(GetState, '/wall_perception_node/get_state')
-        self.wait(client.service_is_ready, 90, 'perception lifecycle service missing')
-        state = self.future(client.call_async(GetState.Request()), 10)
+        client = self.perception_client()
+        if not client.wait_for_service(timeout_sec=1.):
+            return False    # 服务还没起来是"还没好"，不是失败
+        try:
+            state = self.future(client.call_async(GetState.Request()), 20)
+        except TimeoutError:
+            # 节点在 configure 里构建局部几何（约 15 s），此时服务在但不应答。
+            return False
         return state.current_state.id == 3
 
     def tf_matrix(self, source='panda_link0'):
@@ -112,11 +127,18 @@ class Phase7Loop(AcceptanceTest):
         T[:3, 3] = [t.x, t.y, t.z]
         return T
 
-    def move(self, joints, seconds=6):
+    def move(self, joints, seconds=None):
+        # 时间参数默认取节点上的 move_seconds_（命令行 --move-seconds）；
+        # 6 s 是旧值，验收/演示可缩短到 3–4 s，动作语义不变。
+        seconds = self.move_seconds_ if seconds is None else seconds
         goal = FollowJointTrajectory.Goal()
         goal.trajectory.joint_names = ['panda_joint' + str(i) for i in range(1, 8)]
+        # 命令行给的是秒的浮点数，ROS 的 Duration.sec 是整型字段，必须取整；
+        # 小数部分进 nanosec，否则 rosidl 会断言 PyLong_Check 失败。
+        whole = int(seconds)
         goal.trajectory.points = [JointTrajectoryPoint(
-            positions=list(joints), time_from_start=Duration(sec=seconds))]
+            positions=list(joints), time_from_start=Duration(
+                sec=whole, nanosec=int(round((seconds-whole)*1e9))))]
         handle = self.future(self.motion_.send_goal_async(goal))
         assert handle.accepted
         result = self.future(handle.get_result_async(), 90)
@@ -143,7 +165,8 @@ class Phase7Loop(AcceptanceTest):
         return goal
 
     def assess(self, names, new_baseline=False, accumulate=False, timeout=420):
-        self.wait(self.assess_.server_is_ready, 30, 'assessment action missing')
+        # DDS 发现在慢机器/CPU 忙时要几十秒，30 s 太紧。
+        self.wait(self.assess_.server_is_ready, 180, 'assessment action missing')
         handle = self.future(self.assess_.send_goal_async(self.goal(names, new_baseline, accumulate)), 20)
         assert handle.accepted, 'assessment goal rejected'
         result = self.future(handle.get_result_async(), timeout)
@@ -314,6 +337,14 @@ def main():
     parser.add_argument('--max-steps', type=int, default=24)
     parser.add_argument('--task', choices=('legacy', 'large'), default='legacy')
     parser.add_argument('--low-light', action='store_true')
+    parser.add_argument('--mine', action='store_true',
+                        help='使用煤矿巷道演示场景（只改视觉，不改物理）')
+    parser.add_argument('--nbv-mode', choices=('fixed', 'volume', 'full'),
+                        default='fixed',
+                        help='观测方法：fixed 只看初始视点；volume 体积 IG；full 判决导向+停止')
+    parser.add_argument('--move-seconds', type=float, default=4.,
+                        help='机械臂换位轨迹时长（秒）。旧默认 6 s 太保守，'
+                             '4 s 已验证可达位；需要更长可显式指定')
     args = parser.parse_args()
     __import__('runtime_resources').reserve_desktop_cpu()
     output = Path(args.output).resolve()
@@ -357,7 +388,8 @@ def main():
         world_path = output/'world.sdf'
         from gui_view import write_scene_world
         write_scene_world(sim/'worlds/coal_wall_acceptance.sdf', world_path,
-                          cfg['source_coal_pose'] if args.task == 'large' else None, args.low_light, args.gui)
+                          cfg['source_coal_pose'] if args.task == 'large' else None,
+                          args.low_light, args.gui, mine=args.mine)
         command.append(f'world:={world_path}')
     log = (output / 'simulation.log').open('w')
     process = subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT,
@@ -367,6 +399,7 @@ def main():
     node = Phase7Loop(output, process, views, chain, pcfg,
                       cfg['region_center_world'])
     node.task_pressure_ = cfg.get('pressure_mpa', 20.)
+    node.move_seconds_ = args.move_seconds
     node.wall_angle_ = f"{cfg['wall_inclination_deg']:.0f} deg" if 'wall_inclination_deg' in cfg else 'legacy'
     from algorithms.jet_effects import jet_hydraulics
     node.flow_l_min_ = jet_hydraulics(node.task_pressure_)['flow_m3_s']*60000
@@ -384,6 +417,8 @@ def main():
         if args.gui:
             from gui_view import capture_gui
             capture_gui(output, cfg['region_center_world'], 'before')
+            if args.mine:
+                capture_gui(output, cfg['region_center_world'], 'overview')
         T_world_base = node.tf_matrix()
         # 可见性先验：离线替身为真实系统预计算（几何相同）；本次先给均匀掩码占位。
         urdf = subprocess.run(['xacro', str(robot / 'urdf/panda_with_water_gun.urdf.xacro')], capture_output=True, text=True, check=True).stdout
@@ -401,9 +436,13 @@ def main():
                       if v.get('reachable')}
         vis = None
         scenario = SCENARIOS[args.scenario]
+        from experiments.ch6_closed_loop.methods import make_scorer, stop_rule
+        mode = args.nbv_mode
         policy = RulePolicy(pcfg, max_duration=8., pressure=node.task_pressure_,
-                            observe_gain_min=float('inf') if args.task == 'large' else .05,
-                            standoff=cfg.get('standoff_m', .7))
+                            observe_gain_min=(float('inf') if mode == 'fixed' else .05),
+                            standoff=cfg.get('standoff_m', .7),
+                            view_scorer=make_scorer(mode),
+                            stop_rule=stop_rule if mode == 'full' else None)
         if args.model:
             from learned_spray_policy import LearnedSprayPolicy
             policy = LearnedSprayPolicy(args.model, policy, pcfg)

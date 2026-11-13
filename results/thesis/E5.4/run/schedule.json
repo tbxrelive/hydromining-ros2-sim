@@ -1,0 +1,69 @@
+{
+  "experiment": "E5.4",
+  "entries": [
+    {
+      "fidelity": "L0",
+      "command": [
+        "/home/star/SCI/hydromining_ws/.venv_rl/bin/python",
+        "test_scripts/phase7_evaluate_large.py",
+        "--checkpoint",
+        "results/phase7_training/td3/seed_0",
+        "--assets",
+        "/home/star/SCI/hydromining_ws/results/thesis/E2.5/assets",
+        "--output",
+        "results/thesis/E5.4/run/evaluation_L0.json",
+        "--episodes",
+        "4",
+        "--fidelity",
+        "L0",
+        "--include-reference",
+        "--max-steps",
+        "24"
+      ],
+      "output": "results/thesis/E5.4/run/evaluation_L0.json"
+    },
+    {
+      "fidelity": "L1",
+      "command": [
+        "/home/star/SCI/hydromining_ws/.venv_rl/bin/python",
+        "test_scripts/phase7_evaluate_large.py",
+        "--checkpoint",
+        "results/phase7_training/td3/seed_0",
+        "--assets",
+        "/home/star/SCI/hydromining_ws/results/thesis/E2.5/assets",
+        "--output",
+        "results/thesis/E5.4/run/evaluation_L1.json",
+        "--episodes",
+        "4",
+        "--fidelity",
+        "L1",
+        "--include-reference",
+        "--max-steps",
+        "24"
+      ],
+      "output": "results/thesis/E5.4/run/evaluation_L1.json"
+    },
+    {
+      "fidelity": "L2",
+      "command": [
+        "/home/star/SCI/hydromining_ws/.venv_rl/bin/python",
+        "test_scripts/phase7_evaluate_large.py",
+        "--checkpoint",
+        "results/phase7_training/td3/seed_0",
+        "--assets",
+        "/home/star/SCI/hydromining_ws/results/thesis/E2.5/assets",
+        "--output",
+        "results/thesis/E5.4/run/evaluation_L2.json",
+        "--episodes",
+        "4",
+        "--fidelity",
+        "L2",
+        "--include-reference",
+        "--max-steps",
+        "24"
+      ],
+      "output": "results/thesis/E5.4/run/evaluation_L2.json"
+    }
+  ],
+  "gpu_policy": "CUDA_VISIBLE_DEVICES=1,2（不用 0 号卡）"
+}

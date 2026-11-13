@@ -16,10 +16,14 @@ class SpraySimulation:
     def __init__(self, mesh_path, resolution=(96, 96, 64), dt=0.2, kernel=None,
                  wall_budget_s=30., max_voxels=VoxelGrid.MAX_VOXELS,
                  reinitialize_interval_s=None, sub_block=True,
-                 reinitialize_narrow=None):
+                 reinitialize_narrow=None, strength_field=None,
+                 elementwise_standoff=False):
         self.grid = VoxelGrid.from_mesh_simple(mesh_path, resolution, max_voxels=max_voxels)
         self.initial_phi = self.grid.phi.copy()
-        self.model = ErosionModel(kernel or DefaultErosionKernel())
+        # strength_field 为可选空间强度乘子（E3-v2 3.3 节，阶段 5 使用）；
+        # 默认 None 时与既有结果逐位一致。
+        self.model = ErosionModel(kernel or DefaultErosionKernel(), strength_field=strength_field,
+                                  elementwise_standoff=elementwise_standoff)
         self.evolver = LevelSetEvolver(dt)
         if not np.isfinite(wall_budget_s) or wall_budget_s <= 0:
             raise ValueError('wall_budget_s must be finite and positive')

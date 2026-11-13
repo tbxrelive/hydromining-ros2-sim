@@ -1159,3 +1159,91 @@ ros2 launch hydromining_robot robot_simulation.launch.py
 - 粒子强度对点云退化的单次排序曾失败、后一次通过，属于单次结果，不是统计标定；E2.3 要求重复 ≥5 次。
 - 详细记录：`docs/阶段文档/*/00-进度交接.md`。
 
+
+## 2026-11-04/05 论文阶段 3–7 执行要点（验收前必读）
+
+- **sim-v2.1**：为强度场接线升版（`spray_simulation`/`local_spray_simulation`/`planning/surrogate`
+  增加 `strength_field=None`，默认逐位不变）。`freeze_sim_v2.py --check` 通过。
+- **阶段 3（标签 `paperA-E3-v2.1`）**：E3.0-v2.1 ✅、E3.1-v2.1 ✅（154 格）、E3.3-v2.1 ✅
+  （误达 0、高干扰 86% 证据不足）；E3.2-v2.1 ❌（误达事件全 0，McNemar 无 discordant pair）。
+  R1 val hard 20/30（条件凑不上，未放宽）、test 30/30；R2 提速序列仅最后一发（近贯穿）超标。
+- **阶段 4**：E4.0 ❌ 未过（校准 σ 后 fixed vs oracle 正确率差 1.1pp / 视点差 0.9%）；
+  E4.1–E4.7 判决导向/运动/停止/退化各组件与体积 IG 无显著差异（acc 0.53–0.56）。
+  结论：当前仿真下 σ 是瓶颈而非覆盖率，NBV 无可测增益；如实记录，不换判据。
+- **阶段 5**：E2.2 ✅（默认逐位一致）、E2.4 ✅、E5.pre ✅（sigma 0.5 + 中央夹矸带：
+  成功率↓60pp、耗水↑11%）。
+- **阶段 6**：E5.0 ✅（打穿回报严格低于达标）；E5.1 ❌（DDPG/TD3/SAC×3 种子 L0 全 0/12）；
+  E5.2 规则与 DRL 均 0；E5.3 残差代码+护盾单测完成但未训练（E5.1 ⛔）。
+  注意：`phase7_training_jobs.py` 会在训练后自动跑 9 个模型的 L0/L1/L2 各 12 回合，
+  L1 约 9 min/回合，全程可达 16 h；需要时用 `systemctl --user stop <精确 scope>` 停止。
+- **阶段 7**：E6.1 三组各 5 回合 legacy Gazebo 全部成功（ours 757 s / fixed 667 s /
+  volume 963 s，喷雾 7.4/8.0/8.4）；E6.2 整墙外推 13333/15140/19262 s；E6.3 GUI 演示见
+  `results/thesis/E6.3/demo/`。
+- **Gazebo 无 GUI 渲染**：必须设置
+  `__EGL_VENDOR_LIBRARIES…` 即 `__EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/10_nvidia.json`，
+  否则 `libEGL: failed to create dri2 screen`，传感器不出帧（`fresh sensor frames timeout`）。
+  多个闭环实例**不能并发**（即使 ROS_DOMAIN_ID/GZ_PARTITION 不同，控制层仍会串扰），
+  串行运行。
+
+## 2026-11-05 验收前修复：喷射卡顿与 DRL 全零
+
+### 卡顿（逐发喷射 ~7 s → 预计 ~4.5 s）
+
+- 单发耗时分解：Level Set 求解 3.5 s（硬底）+ 网格导出 1.5 s + Gazebo 重建 1.5–2 s。
+- **sim-v2.2**：`LocalSpraySimulation.mesh` 增加 `stride` 可选参数（默认 1 逐位不变）。
+  保真度基准重跑通过且**数值逐位一致**（`mean_absolute_depth_error_m`、
+  `relative_volume_error`、体量全部不变），签名已更新到 `results/thesis/E5.0/fidelity/`。
+- 喷射节点新增参数 `display_mesh_stride`（默认 2 = 1 cm 导出网格）：网格文件
+  18.5 MB → 4.6 MB、`save_mesh` 1.5 s → 0.43 s、Gazebo 解析同步变快。
+  **Level Set 数值与感知融合分辨率（1 cm）不受影响**；想恢复 5 mm 显示可把它设回 1。
+- `MeshConverter.save_mesh` 改为索引式 `v/vt/vn` 直写（保留逐顶点法线，碰撞要求不变）。
+- `GazeboCoalWall.replace` 去掉一次"先查再删"的场景预检子进程。
+- `phase7_real_loop.py` 新增 `--move-seconds`（默认 4 s，旧值 6 s 太保守）。
+
+- **残留进程会让下一次闭环假失败**：`phase7_real_loop.py` 失败退出时
+  `ros2 launch` / `gz sim` / `spray_controller_node` 可能没退干净，它们继续占
+  同一个 `ROS_DOMAIN_ID`，下一次运行的 action 发现会一直失败（
+  `assessment action missing`）。跑之前先确认
+  `pgrep -af "gz sim|spray_controller|wall_perception"` 为空，必要时
+  `kill -KILL`。
+- `perception_active()` / `assess()` 的等待已改成"服务未就绪返回 False"
+  （原来是直接抛超时）；action 发现超时放宽到 180 s。
+- **实测（2026-11-06，legacy tri_r5，无 GUI，2 步）**：单发喷射服务 **4.6–4.8 s**
+  （改动前约 7 s）、蚀除计算 2.9 s、换位 4.3 s。喷后感知一轮约 48 s
+  （6 视点 × 3 帧），是整步耗时的大头，且不在本次卡顿优化范围内。
+
+## 2026-11-08 实测煤壁数据与安全观测（sim-v2.4）
+
+### 公开数据接入
+
+- 数据源：`https://github.com/MingyiCui/idw-resunet-coal-seam-modeling`
+  （598 个瓦斯抽采钻孔，煤层顶底板高程与真厚度）。原始表与解析结果在
+  `data/external/coal_seam/`，来源与用法边界见该目录 README。
+- 统计：区域 182×251 m、钻孔间距中位 5.3 m、真厚度 1.09–8.18 m
+  （均值 4.18、标准差 1.08、**变异系数 25.9%**）。
+- **用法边界**：钻孔间距远大于 0.72 m 的作业窗口，插值后窗口内厚度几乎
+  不变。这份数据只提供大尺度几何（煤壁高度、整体起伏），不提供毫米级
+  表面粗糙度；粗糙度仍由 Perlin 项给。
+- `CoalWallGenerator` 新增 `measured_field` / `measured_weight`（默认 None/0，
+  旧行为逐位不变）；`prepare_meshes(measured_weight=...)` 是批量入口。
+- 实测几何下规则基线 **4/4 达标**（覆盖率 0.936–0.956，33–37 步），
+  与合成几何（0.971）相当。
+
+### 安全观测（sim-v2.4）
+
+- **根因**：v3 观测的 6 个标量里没有壁厚信息。策略不知道"打到 40 cm 会
+  贯穿"，E5.1-v2 实测学成"一直喷到打穿"（SAC 66 次喷雾后 through_cut）。
+- `encode_observation(..., wall_thickness=...)` 追加第 7 个标量
+  「当前最深处 / 壁厚」，`FastHeightfieldEnv(include_safety_obs=True)` 打开，
+  观测 3756 → 3757 维。**默认关闭，维度与数值逐位不变**。
+- `--safety-obs` 是训练/评估脚本的开关；`DownsampleObs` 改为按观测尺寸
+  反推图层块与标量数，两种维度都支持。
+
+### 仍未解决的问题（如实记录）
+
+- 任务区直径 40 cm，射流命中半径 11.1 cm，圆内只能放 3.2 个射流斑。
+  **偏移 2 cm 就会陷入"反复喷同一处"并在 7 步内打穿**（合成与实测几何
+  都一样）。这是"选点"这个决策问题的分辨率不足，与表面几何无关。
+- 机械臂工作空间限制了任务区：TCP 距基座上限约 1.06 m，任务区中心已
+  在 1.20 m。半径 20 cm 时 12/12 可达，30 cm 掉到 10/12，40 cm 掉到 10/12。
+  要把斑数提到 10 以上必须移动煤壁或基座，代价是全部任务配置重跑。

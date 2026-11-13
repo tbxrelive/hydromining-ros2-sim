@@ -1,0 +1,22 @@
+{
+  "experiment": "E5.4",
+  "config": {
+    "experiment": "E5.4",
+    "output": "results/thesis/E5.4/run",
+    "episodes": 4,
+    "max_steps": 24,
+    "seed": 0,
+    "assets": "/home/star/SCI/hydromining_ws/results/thesis/E2.5/assets",
+    "checkpoint": "results/phase7_training/td3/seed_0",
+    "smoke": false,
+    "config_path": "/home/star/SCI/hydromining_ws/configs/experiments/E5.4.yaml",
+    "methods": [
+      "rule",
+      "random",
+      "drl"
+    ]
+  },
+  "code_revision": "2d0bfc3",
+  "started_at": "2026-11-05T14:31:50",
+  "wall_time_s": 0.33665824198396876
+}

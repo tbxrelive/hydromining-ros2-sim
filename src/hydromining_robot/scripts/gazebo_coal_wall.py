@@ -118,16 +118,23 @@ class GazeboCoalWall:
 <pose>{pose}</pose><link name="wall_link">
 <collision name="wall_collision"><geometry><mesh><uri>{uri}</uri></mesh></geometry></collision>
 <visual name="wall_visual"><geometry><mesh><uri>{uri}</uri></mesh></geometry>
-<material><ambient>0.35 0.35 0.35 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material>
+<material><ambient>0.12 0.10 0.09 1</ambient><diffuse>0.22 0.19 0.17 1</diffuse>
+<specular>0.04 0.04 0.04 1</specular>
+<pbr><metal><albedo_map>model://coal_wall/materials/textures/coal_albedo.png</albedo_map>
+<normal_map>model://coal_wall/materials/textures/coal_normal.png</normal_map>
+<roughness_map>model://coal_wall/materials/textures/coal_roughness.png</roughness_map>
+<metalness>0.0</metalness><roughness>0.92</roughness></metal></pbr></material>
 </visual></link></model></sdf>'''
         self.synchronized_ = False
         try:
-            if self.known_wall() is not None:
-                try:
-                    self.request('remove', 'gz.msgs.Entity', 'name: "coal_wall", type: MODEL')
-                except RuntimeError as error:
-                    self.warning_(f'{error}; checking actual removal before proceeding')
-                self.wait_exists(False)
+            # 直接发移除请求，不再先查一次场景：首次激活时模型本来就还没建，
+            # remove 会返回 false，随后 wait_exists(False) 用一次场景查询就能
+            # 确认"确实不存在"。这样每发喷射少一趟 ~0.3 s 的子进程往返。
+            try:
+                self.request('remove', 'gz.msgs.Entity', 'name: "coal_wall", type: MODEL')
+            except RuntimeError as error:
+                self.warning_(f'{error}; checking actual removal before proceeding')
+            self.wait_exists(False)
             payload = 'sdf: '+json.dumps(sdf)+' allow_renaming: false'
             for attempt in range(2):
                 rejected = False

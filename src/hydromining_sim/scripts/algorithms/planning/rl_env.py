@@ -47,7 +47,8 @@ class HydrominingSurrogateEnv(gym.Env if gym else object):
                  max_steps=12, grid=25, cost_observe=2., cost_spray_per_s=0.3,
                  terminal_reward=10., external_penalty=5., seed=None,
                  cache_dir=None, scenario_names=None, scenarios=None,
-                 visibility=np.inf, perception_config=None):
+                 visibility=np.inf, perception_config=None,
+                 through_cut_penalty=5., false_achieved_penalty=5.):
         if gym is None:
             raise ImportError('gymnasium is required')
         assert fidelity in ('L1', 'L2')
@@ -61,7 +62,8 @@ class HydrominingSurrogateEnv(gym.Env if gym else object):
             raise ValueError('invalid training scenarios')
         self.pressure_ = task_config['pressure_mpa']
         self.standoff_ = task_config['standoff_m']
-        self.duration_range_ = DURATION_RANGE
+        # 时长范围由任务配置给出；缺省时沿用旧常量 (2, 8)，行为逐位不变。
+        self.duration_range_ = tuple(task_config.get('duration_range', DURATION_RANGE))
         self.action_radius_ = task_config['diameter']/2
         self.truth_extent_, self.truth_resolution_ = (.5, .005)
         self.cache_dir_ = cache_dir
@@ -73,6 +75,9 @@ class HydrominingSurrogateEnv(gym.Env if gym else object):
         self.max_steps_, self.grid_ = max_steps, grid
         self.cost_observe_, self.cost_spray_per_s_ = cost_observe, cost_spray_per_s
         self.terminal_reward_, self.external_penalty_ = terminal_reward, external_penalty
+        # E5.0：失败惩罚可配置（默认值 = 旧常量 5，行为逐位不变）；安全惩罚见
+        # planning/residual_policy.safe_failure_penalty。
+        self.through_cut_penalty_, self.false_achieved_penalty_ = through_cut_penalty, false_achieved_penalty
         self.rng_ = np.random.default_rng(seed)
         # 观测：grid x grid x 6 图层 + 6 标量（含压力/靶距）。
         self.observation_space = spaces.Box(
@@ -372,7 +377,7 @@ class HydrominingSurrogateEnv(gym.Env if gym else object):
         if success:
             reward += self.terminal_reward_
         elif a['status'] == 'achieved':
-            reward -= 5.
+            reward -= getattr(self, 'false_achieved_penalty_', 5.)
         info = {'mode': -1, 'verdict': a['status'], 'truth': truth['status'],
                 'truth_fraction': truth['fraction_ge_threshold'], 'removed_volume_m3': truth['removed_volume_m3']}
         if truth['status'] == 'unknown':
@@ -395,7 +400,8 @@ class HydrominingSurrogateEnv(gym.Env if gym else object):
                 raise
             self.steps_used_ += 1
             obs, reward, terminated, truncated, info = self._finish(
-                a_prev, -5.-self.cost_spray_per_s_*duration, allow_missing_truth=True)
+                a_prev, -getattr(self, 'through_cut_penalty_', 5.)-self.cost_spray_per_s_*duration,
+                allow_missing_truth=True)
             info['verdict'] = 'through_cut'
             return obs, reward, terminated, truncated, info
         self.profile_['spray_s'] += time.monotonic() - started

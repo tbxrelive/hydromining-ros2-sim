@@ -1,0 +1,19 @@
+{
+  "experiment": "E5.4",
+  "episodes": 0,
+  "skipped": "no --checkpoint given",
+  "entries": [
+    {
+      "fidelity": "L0",
+      "command": null
+    },
+    {
+      "fidelity": "L1",
+      "command": null
+    },
+    {
+      "fidelity": "L2",
+      "command": null
+    }
+  ]
+}

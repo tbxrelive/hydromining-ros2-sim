@@ -1,0 +1,9 @@
+{
+  "experiment": "E5.4",
+  "fidelities": [
+    "L0",
+    "L1",
+    "L2"
+  ],
+  "note": "no --checkpoint given; run after training to evaluate"
+}

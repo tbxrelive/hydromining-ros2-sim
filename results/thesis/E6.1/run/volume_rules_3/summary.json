@@ -1,0 +1,711 @@
+{
+  "steps": 12,
+  "log": [
+    {
+      "step": 0,
+      "type": "spray",
+      "rationale": "\u7f3a\u53e3\u6700\u5927 24.4 mm\uff0c\u4f4d\u4e8e [-0.075 -0.055]\uff0c\u55b7\u5c04 7.3 s",
+      "assessment": {
+        "status": "not_achieved",
+        "coverage": 1.0,
+        "fraction_lower": 0.19733003271151983,
+        "fraction_upper": 0.4042082928123066
+      },
+      "nbv_scores": {
+        "front_0p6": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "front_0p7": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "front_0p8": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "front_1p0": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "left_0p8": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "right_0p8": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "up_0p8": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "down_0p8": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        }
+      },
+      "motion_wall_s": 8.4793493799516,
+      "spray_service_wall_s": 6.0638590269954875,
+      "spray_stats": {
+        "volume": 0.0003415208114352338,
+        "max_depth": 0.03697097301483154
+      },
+      "perception_wall_s": 85.48891066102078
+    },
+    {
+      "step": 1,
+      "type": "spray",
+      "rationale": "\u7f3a\u53e3\u6700\u5927 23.1 mm\uff0c\u4f4d\u4e8e [-0.075  0.065]\uff0c\u55b7\u5c04 6.9 s",
+      "assessment": {
+        "status": "not_achieved",
+        "coverage": 1.0,
+        "fraction_lower": 0.3437361860136151,
+        "fraction_upper": 0.6142692953761826
+      },
+      "nbv_scores": {
+        "front_0p6": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "front_0p7": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "front_0p8": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "front_1p0": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "left_0p8": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "right_0p8": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "up_0p8": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "down_0p8": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        }
+      },
+      "motion_wall_s": 13.977145656011999,
+      "spray_service_wall_s": 6.321182478044648,
+      "spray_stats": {
+        "volume": 0.0002276805409568225,
+        "max_depth": 0.027029812335968018
+      },
+      "perception_wall_s": 78.40817156201228
+    },
+    {
+      "step": 2,
+      "type": "spray",
+      "rationale": "\u7f3a\u53e3\u6700\u5927 22.9 mm\uff0c\u4f4d\u4e8e [ 0.065 -0.075]\uff0c\u55b7\u5c04 6.9 s",
+      "assessment": {
+        "status": "not_achieved",
+        "coverage": 1.0,
+        "fraction_lower": 0.45393864379807275,
+        "fraction_upper": 0.7395676774820972
+      },
+      "nbv_scores": {
+        "front_0p6": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "front_0p7": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "front_0p8": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "front_1p0": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "left_0p8": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "right_0p8": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "up_0p8": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "down_0p8": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        }
+      },
+      "motion_wall_s": 8.913221605005674,
+      "spray_service_wall_s": 6.074861691973638,
+      "spray_stats": {
+        "volume": 0.0002276805409568225,
+        "max_depth": 0.026224732398986816
+      },
+      "perception_wall_s": 81.25867131602718
+    },
+    {
+      "step": 3,
+      "type": "spray",
+      "rationale": "\u7f3a\u53e3\u6700\u5927 18.7 mm\uff0c\u4f4d\u4e8e [-0.095  0.025]\uff0c\u55b7\u5c04 5.6 s",
+      "assessment": {
+        "status": "not_achieved",
+        "coverage": 1.0,
+        "fraction_lower": 0.5468349394394838,
+        "fraction_upper": 0.8337459110600302
+      },
+      "nbv_scores": {
+        "front_0p6": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "front_0p7": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "front_0p8": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "front_1p0": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "left_0p8": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "right_0p8": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "up_0p8": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "down_0p8": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        }
+      },
+      "motion_wall_s": 12.813126255990937,
+      "spray_service_wall_s": 6.741905110015068,
+      "spray_stats": {
+        "volume": 0.00011384027047841126,
+        "max_depth": 0.02127474546432495
+      },
+      "perception_wall_s": 99.2732664369978
+    },
+    {
+      "step": 4,
+      "type": "spray",
+      "rationale": "\u7f3a\u53e3\u6700\u5927 17.5 mm\uff0c\u4f4d\u4e8e [ 0.015 -0.095]\uff0c\u55b7\u5c04 5.2 s",
+      "assessment": {
+        "status": "not_achieved",
+        "coverage": 1.0,
+        "fraction_lower": 0.6298956767748212,
+        "fraction_upper": 0.8686013615064982
+      },
+      "nbv_scores": {
+        "front_0p6": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "front_0p7": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "front_0p8": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "front_1p0": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "left_0p8": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "right_0p8": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "up_0p8": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "down_0p8": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        }
+      },
+      "motion_wall_s": 13.936214409011882,
+      "spray_service_wall_s": 5.531245424004737,
+      "spray_stats": {
+        "volume": 0.0002276805409568225,
+        "max_depth": 0.0245286226272583
+      },
+      "perception_wall_s": 88.54468113201438
+    },
+    {
+      "step": 5,
+      "type": "spray",
+      "rationale": "\u7f3a\u53e3\u6700\u5927 16.8 mm\uff0c\u4f4d\u4e8e [0.045 0.085]\uff0c\u55b7\u5c04 5.1 s",
+      "assessment": {
+        "status": "insufficient_evidence",
+        "coverage": 1.0,
+        "fraction_lower": 0.7012642560339495,
+        "fraction_upper": 0.9137565202015738
+      },
+      "nbv_scores": {
+        "front_0p6": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "front_0p7": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "front_0p8": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "front_1p0": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "left_0p8": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "right_0p8": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "up_0p8": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "down_0p8": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        }
+      },
+      "motion_wall_s": 11.283306235040072,
+      "spray_service_wall_s": 5.6318665540311486,
+      "spray_stats": {
+        "volume": 0.00011384027047841126,
+        "max_depth": 0.019959986209869385
+      },
+      "perception_wall_s": 87.31299947097432
+    },
+    {
+      "step": 6,
+      "type": "spray",
+      "rationale": "\u7f3a\u53e3\u6700\u5927 15.5 mm\uff0c\u4f4d\u4e8e [-0.095 -0.025]\uff0c\u55b7\u5c04 4.7 s",
+      "assessment": {
+        "status": "insufficient_evidence",
+        "coverage": 1.0,
+        "fraction_lower": 0.7267040933604458,
+        "fraction_upper": 0.945407125806737
+      },
+      "nbv_scores": {
+        "front_0p6": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "front_0p7": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "front_0p8": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "front_1p0": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "left_0p8": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "right_0p8": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "up_0p8": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "down_0p8": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        }
+      },
+      "motion_wall_s": 8.127960134006571,
+      "spray_service_wall_s": 5.341144537960645,
+      "spray_stats": {
+        "volume": 0.00018973378413068544,
+        "max_depth": 0.0227472186088562
+      },
+      "perception_wall_s": 66.99581866100198
+    },
+    {
+      "step": 7,
+      "type": "spray",
+      "rationale": "\u7f3a\u53e3\u6700\u5927 11.9 mm\uff0c\u4f4d\u4e8e [-0.025 -0.095]\uff0c\u55b7\u5c04 3.6 s",
+      "assessment": {
+        "status": "insufficient_evidence",
+        "coverage": 1.0,
+        "fraction_lower": 0.7995535319600391,
+        "fraction_upper": 0.9851029970824863
+      },
+      "nbv_scores": {
+        "front_0p6": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "front_0p7": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "front_0p8": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "front_1p0": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "left_0p8": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "right_0p8": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "up_0p8": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "down_0p8": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        }
+      },
+      "motion_wall_s": 8.949333855998702,
+      "spray_service_wall_s": 4.961044926021714,
+      "spray_stats": {
+        "volume": 0.00011384027047841126,
+        "max_depth": 0.020086050033569336
+      },
+      "perception_wall_s": 71.3366254909779
+    },
+    {
+      "step": 8,
+      "type": "spray",
+      "rationale": "\u7f3a\u53e3\u6700\u5927 10.4 mm\uff0c\u4f4d\u4e8e [0.095 0.025]\uff0c\u55b7\u5c04 3.1 s",
+      "assessment": {
+        "status": "insufficient_evidence",
+        "coverage": 1.0,
+        "fraction_lower": 0.8598267173547876,
+        "fraction_upper": 0.9948280434974804
+      },
+      "nbv_scores": {
+        "front_0p6": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "front_0p7": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "front_0p8": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "front_1p0": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "left_0p8": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "right_0p8": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "up_0p8": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "down_0p8": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        }
+      },
+      "motion_wall_s": 13.667316935025156,
+      "spray_service_wall_s": 5.237501190975308,
+      "spray_stats": {
+        "volume": 3.7946756826137085e-05,
+        "max_depth": 0.011535227298736572
+      },
+      "perception_wall_s": 78.46885444101645
+    },
+    {
+      "step": 9,
+      "type": "spray",
+      "rationale": "\u7f3a\u53e3\u6700\u5927 8.0 mm\uff0c\u4f4d\u4e8e [0.015 0.095]\uff0c\u55b7\u5c04 2.4 s",
+      "assessment": {
+        "status": "insufficient_evidence",
+        "coverage": 1.0,
+        "fraction_lower": 0.8884271947661571,
+        "fraction_upper": 1.0
+      },
+      "nbv_scores": {
+        "front_0p6": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "front_0p7": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "front_0p8": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "front_1p0": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "left_0p8": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "right_0p8": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "up_0p8": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "down_0p8": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        }
+      },
+      "motion_wall_s": 12.42768751498079,
+      "spray_service_wall_s": 4.754757128015626,
+      "spray_stats": {
+        "volume": 0.00011384027047841126,
+        "max_depth": 0.009602487087249756
+      },
+      "perception_wall_s": 75.45706419204362
+    },
+    {
+      "step": 10,
+      "type": "spray",
+      "rationale": "\u7f3a\u53e3\u6700\u5927 7.4 mm\uff0c\u4f4d\u4e8e [-0.095 -0.025]\uff0c\u55b7\u5c04 2.2 s",
+      "assessment": {
+        "status": "insufficient_evidence",
+        "coverage": 1.0,
+        "fraction_lower": 0.8966713818406863,
+        "fraction_upper": 1.0
+      },
+      "nbv_scores": {
+        "front_0p6": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "front_0p7": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "front_0p8": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "front_1p0": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "left_0p8": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "right_0p8": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "up_0p8": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "down_0p8": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        }
+      },
+      "motion_wall_s": 8.644034192024264,
+      "spray_service_wall_s": 4.940347422030754,
+      "spray_stats": {
+        "volume": 0.00018973378413068544,
+        "max_depth": 0.010083556175231934
+      },
+      "perception_wall_s": 78.52612701500766
+    },
+    {
+      "step": 11,
+      "type": "finish",
+      "rationale": "\u7f6e\u4fe1\u4e0b\u754c 0.919 >= \u8981\u6c42 0.9\uff0c\u6536\u5c3e",
+      "assessment": {
+        "status": "achieved",
+        "coverage": 1.0,
+        "fraction_lower": 0.9185306338962075,
+        "fraction_upper": 1.0000000000000002
+      },
+      "nbv_scores": {}
+    }
+  ],
+  "verdict": "achieved",
+  "truth": {
+    "status": "achieved",
+    "fraction_ge_threshold": 0.9907124681933842,
+    "sampled_area_m2": 0.031439999999999996,
+    "removed_volume_m3": 0.0013782110595703125,
+    "maximum_retreat_m": 0.06511116027832031,
+    "resolution_m": 0.002
+  },
+  "scenario": {
+    "shots": [
+      [
+        [
+          -0.04,
+          0.0
+        ],
+        12.0
+      ],
+      [
+        [
+          0.04,
+          0.0
+        ],
+        12.0
+      ]
+    ]
+  },
+  "last_report": "/home/star/SCI/hydromining_ws/results/thesis/E6.1/run/volume_rules_3/perception/208024b5e7e34938a46640bdcfde780a/report.json",
+  "episode_wall_s": 1263.7756069239695,
+  "whole_wall_estimate": null,
+  "aggregate_peak_rss_mib": 2603.7890625,
+  "passed": true,
+  "owned_processes_remaining": [],
+  "cleanup_errors": []
+}

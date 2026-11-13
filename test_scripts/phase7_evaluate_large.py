@@ -72,6 +72,9 @@ def evaluate(get_env, act, episodes, seed, fidelity):
 
 
 def rule_action(env, _):
+    # 残差包装下，零残差就是纯规则动作：不能再把规则动作当成残差喂进去。
+    if getattr(env, 'use_residual_', False):
+        return np.zeros(3, dtype=np.float32)
     if hasattr(env, 'rule_action'):
         return env.rule_action()
     evaluated = env.last_evaluated_
@@ -106,11 +109,36 @@ def main():
     def get_env(mesh_index):
         key = 0 if args.fidelity == 'L0' else mesh_index
         if key not in envs:
-            envs[key] = (make_fast_env(args.assets, args.seed, 'test', args.noise_scale)
+            task_name = metadata.get('task_name', 'large')
+            envs[key] = (make_fast_env(args.assets, args.seed, 'test', args.noise_scale,
+                                       task_name=task_name,
+                                       include_safety_obs=metadata.get('safety_obs', False))
                          if args.fidelity == 'L0' else
                          make_reference_env(args.assets, mesh_index, args.fidelity, args.seed, args.noise_scale))
             if args.max_steps is not None:
                 envs[key].max_steps_ = args.max_steps
+            # E5.1-v2：训练时降采样过观测的模型要用同一包装评估。
+            obs_grid = metadata.get('obs_grid', 25)
+            if obs_grid and obs_grid < 25:
+                from experiments.common.env_wrappers import DownsampleObs
+                envs[key] = DownsampleObs(envs[key], obs_grid)
+            else:
+                obs_grid = 25
+            if metadata.get('deficit_hint'):
+                from experiments.common.env_wrappers import DeficitHint
+                envs[key] = DeficitHint(envs[key], grid=obs_grid)
+            fixed_duration = metadata.get('fixed_duration')
+            if fixed_duration:
+                from experiments.common.env_wrappers import FixedDuration
+                envs[key] = FixedDuration(envs[key], fixed_duration)
+            # E5.3：残差训练的模型必须在同一残差包装里评估（观测多 3 维）。
+            if metadata.get('residual'):
+                from algorithms.planning.residual_policy import ResidualGymEnv
+                envs[key] = ResidualGymEnv(envs[key], duv_limit=metadata.get('duv_limit', .05),
+                                           dduration_limit=metadata.get('dduration_limit', 2.),
+                                           use_residual=True,
+                                           shield=not metadata.get('no_shield', False),
+                                           residual_penalty=metadata.get('residual_penalty', 0.))
         return envs[key]
     try:
         results = {'fidelity': args.fidelity, 'test_seed': args.seed, 'noise_scale': args.noise_scale,

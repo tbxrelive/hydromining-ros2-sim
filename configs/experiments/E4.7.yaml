@@ -1,0 +1,21 @@
+# E4.7 实验配置（阶段 4 主动观测规划）。冒烟覆盖见 smoke 节。
+experiment: E4.7
+split: test
+sections: [s0, s100, near_above]
+levels: [none,high]
+lighting: [normal]
+gears: [1.0]
+budget: 3
+stop_gain_min: 0.02
+seed: 0
+limit: 15
+workers: 5
+smoke:
+  limit: 1
+  workers: 1
+  output: /tmp/e47_smoke
+  sections: [s0, below]
+  levels: [none, medium]
+  lighting: [normal]
+  gears: [1.0]
+  budget: 2

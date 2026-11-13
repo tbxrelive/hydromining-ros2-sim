@@ -43,7 +43,8 @@ class LocalSpraySimulation(SpraySimulation):
 
     def __init__(self, source_mesh, source_pose, center, normal, output_dir, *,
                  dt=.2, wall_budget_s=120., spacing=.005, patch_extent, wall_thickness,
-                 kernel=None, sub_block=True, reinitialize_narrow=.06, reinitialize_interval_s=1.0):
+                 kernel=None, sub_block=True, reinitialize_narrow=.06, reinitialize_interval_s=1.0,
+                 strength_field=None, elementwise_standoff=False):
         self.frame_ = WallFrame.from_normal(center, normal)
         self.wall_thickness_ = wall_thickness
         mesh = trimesh.load(source_mesh, force='mesh', process=True)
@@ -78,14 +79,20 @@ class LocalSpraySimulation(SpraySimulation):
         super().__init__(str(path), resolution, dt, wall_budget_s=wall_budget_s,
                          max_voxels=3_000_000, reinitialize_interval_s=reinitialize_interval_s,
                          sub_block=sub_block, reinitialize_narrow=reinitialize_narrow,
-                         kernel=kernel)
+                         kernel=kernel, strength_field=strength_field,
+                         elementwise_standoff=elementwise_standoff)
         self.patch_u_indices_ = np.searchsorted(self.u_, self.patch_)
         self.patch_v_indices_ = np.searchsorted(self.v_, self.patch_)
         self.initial_patch_ = surface_rays(self.model.surface_scene(
             self.initial_phi, self.grid.origin, self.grid.spacing), self.patch_, self.patch_)
 
-    def mesh(self, phi=None):
-        """Project local surface retreat onto the full closed visual/collision mesh."""
+    def mesh(self, phi=None, stride=1):
+        """把局部表面退缩投影回整块闭合可视/碰撞网格。
+
+        stride>1 时按格点步长抽稀（默认 1 = 原始 5 mm，逐位不变）。抽稀只
+        作用于导出网格；Level Set 数值、任务区表面读数与感知融合分辨率都不变，
+        因此只影响 Gazebo 侧的显示/碰撞精度与网格文件体积。
+        """
         phi = self.grid.phi if phi is None else phi
         if phi is self.initial_phi or np.array_equal(phi, self.initial_phi):
             front = self.front_
@@ -103,5 +110,15 @@ class LocalSpraySimulation(SpraySimulation):
             delta[:, [0, -1]] = 0.
             front = self.front_.copy()
             front[np.ix_(self.patch_v_indices_, self.patch_u_indices_)] += delta
-        mesh = surface_mesh(self.u_, self.v_, front, self.wall_thickness_, self.front_-self.wall_thickness_)
+        if stride > 1:
+            # 保留首尾与任务区边界，避免抽稀把 0.72 m 补丁的边缘裁掉。
+            rows = np.unique(np.r_[np.arange(0, len(self.v_), stride),
+                                   self.patch_v_indices_[[0, -1]], len(self.v_)-1])
+            cols = np.unique(np.r_[np.arange(0, len(self.u_), stride),
+                                   self.patch_u_indices_[[0, -1]], len(self.u_)-1])
+            mesh = surface_mesh(self.u_[cols], self.v_[rows], front[np.ix_(rows, cols)],
+                                self.wall_thickness_)
+        else:
+            mesh = surface_mesh(self.u_, self.v_, front, self.wall_thickness_,
+                                self.front_-self.wall_thickness_)
         return np.asarray(mesh.vertices), np.asarray(mesh.faces)

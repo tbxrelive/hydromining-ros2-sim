@@ -37,14 +37,18 @@
             <scale>1 1 1</scale>
           </mesh>
         </geometry>
+        <!-- 煤壁 PBR：程序生成的烟煤反照率/法线/粗糙度贴图（无纹理时回退深色） -->
         <material>
-          <ambient>0.35 0.35 0.35 1</ambient>
-          <diffuse>0.45 0.45 0.45 1</diffuse>
-          <specular>0.1 0.1 0.1 1</specular>
+          <ambient>0.12 0.10 0.09 1</ambient>
+          <diffuse>0.22 0.19 0.17 1</diffuse>
+          <specular>0.04 0.04 0.04 1</specular>
           <pbr>
             <metal>
-              <metalness>0.05</metalness>
-              <roughness>0.85</roughness>
+              <albedo_map>model://coal_wall/materials/textures/coal_albedo.png</albedo_map>
+              <normal_map>model://coal_wall/materials/textures/coal_normal.png</normal_map>
+              <roughness_map>model://coal_wall/materials/textures/coal_roughness.png</roughness_map>
+              <metalness>0.0</metalness>
+              <roughness>0.92</roughness>
             </metal>
           </pbr>
         </material>

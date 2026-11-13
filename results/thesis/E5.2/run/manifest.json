@@ -1,0 +1,34 @@
+{
+  "experiment": "E5.2",
+  "config": {
+    "experiment": "E5.2",
+    "output": "results/thesis/E5.2/run",
+    "episodes": 30,
+    "max_steps": 30,
+    "seed": 0,
+    "assets": "/home/star/SCI/hydromining_ws/results/thesis/E2.5/assets",
+    "checkpoint": "results/phase7_training/td3/seed_0",
+    "smoke": false,
+    "config_path": "/home/star/SCI/hydromining_ws/configs/experiments/E5.2.yaml",
+    "algorithm": "td3",
+    "field_seeds": [
+      101,
+      102,
+      103,
+      104
+    ],
+    "inclusions": [
+      [
+        0.0,
+        0.0,
+        0.05,
+        0.05,
+        0.4
+      ]
+    ],
+    "env_source": "assets"
+  },
+  "code_revision": "83980bd",
+  "started_at": "2026-11-05T04:19:53",
+  "wall_time_s": 0.005276656011119485
+}

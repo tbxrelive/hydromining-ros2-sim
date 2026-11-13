@@ -1,0 +1,53 @@
+{
+  "experiment": "E5.5",
+  "episodes": 2,
+  "entries": [
+    {
+      "scenario": "test_empty",
+      "episode_index": 0,
+      "seed": 6508159348811346620,
+      "command": [
+        "/home/star/SCI/hydromining_ws/.venv_stage4/bin/python3",
+        "test_scripts/phase7_real_loop.py",
+        "--scenario",
+        "test_empty",
+        "--task",
+        "large",
+        "--output",
+        "results/thesis/E5.5/gazebo/test_empty_0",
+        "--max-steps",
+        "10"
+      ],
+      "env": {
+        "CUDA_VISIBLE_DEVICES": "1,2"
+      },
+      "output": "results/thesis/E5.5/gazebo/test_empty_0"
+    },
+    {
+      "scenario": "test_offset",
+      "episode_index": 1,
+      "seed": 14655541800515131596,
+      "command": [
+        "/home/star/SCI/hydromining_ws/.venv_stage4/bin/python3",
+        "test_scripts/phase7_real_loop.py",
+        "--scenario",
+        "test_offset",
+        "--task",
+        "large",
+        "--output",
+        "results/thesis/E5.5/gazebo/test_offset_1",
+        "--max-steps",
+        "10"
+      ],
+      "env": {
+        "CUDA_VISIBLE_DEVICES": "1,2"
+      },
+      "output": "results/thesis/E5.5/gazebo/test_offset_1"
+    }
+  ],
+  "gui": false,
+  "task": "large",
+  "model": null,
+  "gpu_policy": "CUDA_VISIBLE_DEVICES=1,2（不用 0 号卡）",
+  "note": "正式抽查由协调者启动；phase7_real_loop 为真实闭环回放"
+}

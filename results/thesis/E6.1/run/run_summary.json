@@ -1,0 +1,7 @@
+{
+  "runs": 15,
+  "failures": [
+    "results/thesis/E6.1/run/ours_0",
+    "results/thesis/E6.1/run/ours_1"
+  ]
+}

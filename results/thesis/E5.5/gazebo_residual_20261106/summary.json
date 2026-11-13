@@ -1,0 +1,126 @@
+{
+  "steps": 2,
+  "log": [
+    {
+      "step": 0,
+      "type": "spray",
+      "rationale": "sac \u6b8b\u5dee\uff1a\u89c4\u5219 [0.035, 0.195] 6.9s + \u0394[0.006, 0.001] +0.0s \u2192 [0.041, 0.196] 6.9s",
+      "assessment": {
+        "status": "not_achieved",
+        "coverage": 1.0,
+        "fraction_lower": 0.08594164456233422,
+        "fraction_upper": 0.13527851458885942
+      },
+      "nbv_scores": {
+        "front_0p8": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "left_0p8": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "right_0p8": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        },
+        "front_0p6": {
+          "gain": 0.0,
+          "newly_reliable": 0,
+          "cells": 0
+        }
+      },
+      "motion_wall_s": 4.151109684957191,
+      "spray_service_wall_s": 27.1799372319947,
+      "spray_stats": {
+        "volume": 0.00040762500000000006,
+        "max_depth": 0.0723642110824585
+      },
+      "perception_wall_s": 49.68763818696607
+    },
+    {
+      "step": 1,
+      "type": "spray",
+      "rationale": "sac \u6b8b\u5dee\uff1a\u89c4\u5219 [0.125, 0.145] 6.8s + \u0394[0.007, 0.006] +0.1s \u2192 [0.132, 0.151] 6.8s",
+      "assessment": {
+        "status": "not_achieved",
+        "coverage": 0.9992042440318301,
+        "fraction_lower": 0.08834549071618038,
+        "fraction_upper": 0.14728116710875336
+      },
+      "nbv_scores": {
+        "front_0p8": {
+          "gain": 0.00447285536599265,
+          "newly_reliable": 1,
+          "cells": 1
+        },
+        "left_0p8": {
+          "gain": 0.00461495758140714,
+          "newly_reliable": 1,
+          "cells": 1
+        },
+        "right_0p8": {
+          "gain": 0.004545320086618327,
+          "newly_reliable": 1,
+          "cells": 1
+        },
+        "front_0p6": {
+          "gain": 0.006316324154001804,
+          "newly_reliable": 1,
+          "cells": 1
+        }
+      },
+      "motion_wall_s": 5.914502364990767,
+      "spray_service_wall_s": 26.553678686963394,
+      "spray_stats": {
+        "volume": 0.00039587500000000007,
+        "max_depth": 0.07010757923126221
+      },
+      "perception_wall_s": 48.58314084302401
+    }
+  ],
+  "verdict": "not_achieved",
+  "truth": {
+    "status": "not_achieved",
+    "fraction_ge_threshold": 0.12281050955414012,
+    "sampled_area_m2": 0.12560000000000002,
+    "removed_volume_m3": 0.0018152513504028321,
+    "maximum_retreat_m": 0.0848844051361084,
+    "resolution_m": 0.005
+  },
+  "scenario": {
+    "shots": [
+      [
+        [
+          0.05,
+          0.0
+        ],
+        12.0
+      ],
+      [
+        [
+          -0.02499999999999999,
+          0.04330127018922194
+        ],
+        12.0
+      ],
+      [
+        [
+          -0.025000000000000022,
+          -0.04330127018922192
+        ],
+        12.0
+      ]
+    ]
+  },
+  "last_report": "/tmp/e5_5b_013825/perception/6ac62e05d0984ed4a1daf16366a95352/report.json",
+  "episode_wall_s": 369.6208686849568,
+  "whole_wall_estimate": null,
+  "aggregate_peak_rss_mib": 2966.87109375,
+  "passed": false,
+  "owned_processes_remaining": [],
+  "cleanup_errors": []
+}

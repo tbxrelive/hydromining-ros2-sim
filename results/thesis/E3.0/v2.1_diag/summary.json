@@ -1,0 +1,6044 @@
+{
+  "experiment": "E3-v2.1 5.C 昏暗×2 档有效格异常诊断（只读）",
+  "date": "2026-11-04",
+  "budget": {
+    "scenarios": 4,
+    "observations": 32,
+    "max_observations": 32,
+    "processes": 1,
+    "observation_unit": "1 次 evaluate（3 视点 × 3 帧），含该条件的基线构建"
+  },
+  "config": {
+    "perception": {
+      "extent": 0.5,
+      "resolution": 0.01,
+      "maximum_sigma": 0.04
+    },
+    "noise_scale_pipeline": 1.0,
+    "note": "管线 σ 由 PerceptionConfig.noise_scale=1 计算，不含噪声档 gear、光照 noise_gain 与退化放大（F1）",
+    "section": "s100（旧缓存 phi_2，只读）",
+    "conditions": [
+      "none|normal|1",
+      "none|normal|2",
+      "none|dim|1",
+      "none|dim|2",
+      "high|normal|1",
+      "high|normal|2",
+      "high|dim|1",
+      "high|dim|2"
+    ],
+    "note2": "每个条件重置随机流为 episode_seed(split, 工况, 0)，与采集一致；条件顺序不同导致噪声实现与 v2 采集不逐位相同，仅统计可比。"
+  },
+  "cache_evidence": {
+    "val": {
+      "per_wall_cells": {
+        "dim|2": {
+          "30": {
+            "high": 395,
+            "low": 19,
+            "medium": 4,
+            "none": 15
+          },
+          "31": {
+            "high": 346,
+            "low": 54,
+            "medium": 21,
+            "none": 93
+          },
+          "32": {
+            "high": 1092,
+            "low": 5596,
+            "medium": 2963,
+            "none": 6859
+          }
+        },
+        "normal|1": {
+          "30": {
+            "high": 51833,
+            "low": 75203,
+            "medium": 72247,
+            "none": 75580
+          },
+          "31": {
+            "high": 54165,
+            "low": 75292,
+            "medium": 73167,
+            "none": 75603
+          },
+          "32": {
+            "high": 66474,
+            "low": 73648,
+            "medium": 73047,
+            "none": 73655
+          }
+        }
+      },
+      "per_scenario_dim2": {
+        "sc_val_000": {
+          "high": {
+            "above": 5,
+            "below": 6,
+            "hard": 7,
+            "s0": 9,
+            "s100": 5,
+            "s50": 8
+          },
+          "low": {
+            "above": 0,
+            "below": 0,
+            "hard": 0,
+            "s0": 2,
+            "s100": 0,
+            "s50": 0
+          },
+          "medium": {
+            "above": 0,
+            "below": 0,
+            "hard": 0,
+            "s0": 0,
+            "s100": 0,
+            "s50": 0
+          },
+          "none": {
+            "above": 0,
+            "below": 0,
+            "hard": 0,
+            "s0": 0,
+            "s100": 0,
+            "s50": 0
+          }
+        },
+        "sc_val_002": {
+          "high": {
+            "above": 4,
+            "below": 7,
+            "hard": 5,
+            "s0": 53,
+            "s100": 28,
+            "s50": 40
+          },
+          "low": {
+            "above": 40,
+            "below": 21,
+            "hard": 25,
+            "s0": 343,
+            "s100": 159,
+            "s50": 253
+          },
+          "medium": {
+            "above": 13,
+            "below": 12,
+            "hard": 7,
+            "s0": 191,
+            "s100": 78,
+            "s50": 118
+          },
+          "none": {
+            "above": 51,
+            "below": 36,
+            "hard": 44,
+            "s0": 428,
+            "s100": 171,
+            "s50": 265
+          }
+        }
+      },
+      "rows": 3960
+    },
+    "test": {
+      "per_wall_cells": {
+        "dim|2": {
+          "20": {
+            "high": 323,
+            "low": 0,
+            "medium": 2,
+            "none": 3
+          },
+          "21": {
+            "high": 134,
+            "low": 27,
+            "medium": 15,
+            "none": 62
+          },
+          "22": {
+            "high": 112,
+            "low": 96,
+            "medium": 32,
+            "none": 128
+          },
+          "23": {
+            "high": 113,
+            "low": 36,
+            "medium": 8,
+            "none": 49
+          },
+          "24": {
+            "high": 245,
+            "low": 1,
+            "medium": 1,
+            "none": 3
+          },
+          "25": {
+            "high": 303,
+            "low": 4,
+            "medium": 6,
+            "none": 3
+          }
+        },
+        "normal|1": {
+          "20": {
+            "high": 24558,
+            "low": 37569,
+            "medium": 35673,
+            "none": 37802
+          },
+          "21": {
+            "high": 27884,
+            "low": 37160,
+            "medium": 36522,
+            "none": 37305
+          },
+          "22": {
+            "high": 29360,
+            "low": 37007,
+            "medium": 36478,
+            "none": 37091
+          },
+          "23": {
+            "high": 28374,
+            "low": 36645,
+            "medium": 36233,
+            "none": 36668
+          },
+          "24": {
+            "high": 24760,
+            "low": 37458,
+            "medium": 35709,
+            "none": 37653
+          },
+          "25": {
+            "high": 24319,
+            "low": 37620,
+            "medium": 35857,
+            "none": 37834
+          }
+        }
+      },
+      "per_scenario_dim2": {
+        "sc_test_000": {
+          "high": {
+            "above": 13,
+            "below": 14,
+            "hard": 9,
+            "s0": 8,
+            "s100": 10,
+            "s50": 11
+          },
+          "low": {
+            "above": 0,
+            "below": 0,
+            "hard": 0,
+            "s0": 0,
+            "s100": 0,
+            "s50": 0
+          },
+          "medium": {
+            "above": 0,
+            "below": 0,
+            "hard": 0,
+            "s0": 0,
+            "s100": 0,
+            "s50": 0
+          },
+          "none": {
+            "above": 0,
+            "below": 0,
+            "hard": 0,
+            "s0": 0,
+            "s100": 0,
+            "s50": 0
+          }
+        },
+        "sc_test_002": {
+          "high": {
+            "above": 0,
+            "below": 5,
+            "hard": 2,
+            "s0": 9,
+            "s100": 2,
+            "s50": 4
+          },
+          "low": {
+            "above": 2,
+            "below": 2,
+            "hard": 2,
+            "s0": 22,
+            "s100": 2,
+            "s50": 2
+          },
+          "medium": {
+            "above": 0,
+            "below": 0,
+            "hard": 0,
+            "s0": 3,
+            "s100": 0,
+            "s50": 0
+          },
+          "none": {
+            "above": 1,
+            "below": 0,
+            "hard": 0,
+            "s0": 23,
+            "s100": 0,
+            "s50": 0
+          }
+        }
+      },
+      "rows": 3960
+    }
+  },
+  "hypotheses": {
+    "H1": {
+      "claim": "管线 σ 不含光照 ×3.2 与噪声档 ×2；时序滤波把大部分点删掉",
+      "verdict": "H1a 成立；H1b 不成立",
+      "noise_ratio": {
+        "dim2_camera": 7.684120568497917,
+        "dim2_lidar": 2.630569505737721,
+        "normal1_camera": 1.186673850589742,
+        "normal1_lidar": 1.4839101757940103,
+        "note": "实测跨帧标准差 / 管线 σ（中位数）"
+      },
+      "filter_deleted_fraction_dim2": {
+        "camera": 0.20178031930563844,
+        "lidar": 0.2819336556533265
+      }
+    },
+    "H2": {
+      "claim": "高干扰丢点更多，剩余点更集中，部分格方差变小 → 有效格更多",
+      "verdict": "格数反超 成立；幸存点更集中 不成立；综合 部分成立",
+      "comparisons": [
+        {
+          "scenario": "sc_test_000",
+          "known_none": 0,
+          "known_high": 8,
+          "std_after_none": 0.03117234493634599,
+          "std_after_high": 0.06688895930850805,
+          "disagreement_none": 0.031955386380248904,
+          "disagreement_high": 0.04064326421971205,
+          "count_none": 10.0,
+          "count_high": 3.0,
+          "terms_none": {
+            "variance": 0.0038723883553652754,
+            "model_variance": 0.049932917628811024,
+            "disagreement": 0.031955386380248904,
+            "systematic": 0.0015
+          },
+          "terms_high": {
+            "variance": 0.005877427909378058,
+            "model_variance": 0.0,
+            "disagreement": 0.04064326421971205,
+            "systematic": 0.0015
+          }
+        },
+        {
+          "scenario": "sc_test_002",
+          "known_none": 0,
+          "known_high": 1,
+          "std_after_none": 0.02645895522583013,
+          "std_after_high": 0.05384558750539337,
+          "disagreement_none": 0.029742366792134853,
+          "disagreement_high": 0.04964511229652671,
+          "count_none": 10.0,
+          "count_high": 5.0,
+          "terms_none": {
+            "variance": 0.003405560787542097,
+            "model_variance": 0.05327585887035334,
+            "disagreement": 0.029742366792134853,
+            "systematic": 0.0015
+          },
+          "terms_high": {
+            "variance": 0.004328002529651655,
+            "model_variance": 0.041788400877214624,
+            "disagreement": 0.04964511229652671,
+            "systematic": 0.0015
+          }
+        },
+        {
+          "scenario": "sc_val_000",
+          "known_none": 0,
+          "known_high": 7,
+          "std_after_none": 0.029422744494109025,
+          "std_after_high": 0.06154882731139472,
+          "disagreement_none": 0.03308033895467202,
+          "disagreement_high": 0.048977667970472046,
+          "count_none": 10.0,
+          "count_high": 4.0,
+          "terms_none": {
+            "variance": 0.0038463391940429777,
+            "model_variance": 0.055439431227847905,
+            "disagreement": 0.03308033895467202,
+            "systematic": 0.0015
+          },
+          "terms_high": {
+            "variance": 0.005303252275790121,
+            "model_variance": 0.022440381302290965,
+            "disagreement": 0.048977667970472046,
+            "systematic": 0.0015
+          }
+        },
+        {
+          "scenario": "sc_val_002",
+          "known_none": 164,
+          "known_high": 21,
+          "std_after_none": 0.02219338509473885,
+          "std_after_high": 0.042470850596550785,
+          "disagreement_none": 0.02439085118754032,
+          "disagreement_high": 0.033007007509116455,
+          "count_none": 11.0,
+          "count_high": 7.0,
+          "terms_none": {
+            "variance": 0.002302725339306783,
+            "model_variance": 0.03678417645954889,
+            "disagreement": 0.02439085118754032,
+            "systematic": 0.0015
+          },
+          "terms_high": {
+            "variance": 0.0029018028085230135,
+            "model_variance": 0.03591208816958042,
+            "disagreement": 0.033007007509116455,
+            "systematic": 0.0015
+          }
+        }
+      ]
+    },
+    "H3": {
+      "claim": "验证/测试墙面几何差异（视距、视角）造成有效格差 20 倍",
+      "verdict": "部分成立",
+      "wall_share_dim2": {
+        "val": {
+          "top_wall": "32",
+          "top_share": 0.9457524202325714,
+          "per_wall": {
+            "30": 433,
+            "31": 514,
+            "32": 16510
+          }
+        },
+        "test": {
+          "top_wall": "22",
+          "top_share": 0.21570926143024619,
+          "per_wall": {
+            "20": 328,
+            "21": 238,
+            "22": 368,
+            "23": 206,
+            "24": 250,
+            "25": 316
+          }
+        }
+      },
+      "geometry_none_dim2": [
+        {
+          "scenario": "sc_test_000",
+          "wall": 20,
+          "range": 0.91394129824743,
+          "incidence": 0.9456135508011229,
+          "known": 0
+        },
+        {
+          "scenario": "sc_test_002",
+          "wall": 22,
+          "range": 0.8324548171306767,
+          "incidence": 0.9412257725008671,
+          "known": 0
+        },
+        {
+          "scenario": "sc_val_000",
+          "wall": 30,
+          "range": 0.8840597036082026,
+          "incidence": 0.9416997925501395,
+          "known": 0
+        },
+        {
+          "scenario": "sc_val_002",
+          "wall": 32,
+          "range": 0.7652543559989906,
+          "incidence": 0.9410720464680675,
+          "known": 164
+        }
+      ],
+      "note": "有效格按墙面高度集中（见 top_share）；20 倍差异来自个别墙面在 σ 阈值边缘的存活差异，不是划分级的普遍视距差。"
+    }
+  },
+  "defects_for_agent_d": [
+    {
+      "location": "src/hydromining_sim/scripts/algorithms/perception/alignment.py aligned_sensor（pipeline.build_map 调用处 传 cfg.noise_scale，恒为 1）",
+      "issue": "管线 σ 不含噪声档 gear、光照 noise_gain 与退化放大 1/√T，昏暗×2 档实测噪声是管线 σ 的 6 倍以上，离散度进入 disagreement 后击穿 maximum_sigma=0.04。",
+      "suggestion": "按 D1–D3 新建 degradation.py 接入 σ_有效；滤波与HeightMap 融合必须共用同一个 σ。"
+    },
+    {
+      "location": "src/hydromining_sim/scripts/algorithms/perception/interference_filter.py temporal_filter 第 29–30 行",
+      "issue": "2 帧支撑的射线容差 = 3.5×1.4826×|v1−v2|/2，恒大于两帧间隙，无条件保留 → 高删除率下幸存者方差被截断，出现「高干扰反而更多有效格」的反超（H2 机制）。",
+      "suggestion": "2 帧支撑时容差改用 σ 下限（k×σ）或把 minimum_support 提到 3；改动影响 E3 全部结果，需与主代理确认。"
+    },
+    {
+      "location": "src/hydromining_sim/scripts/algorithms/perception/height_map.py HeightMap.integrate（单点快路径不更新 model_variance_）",
+      "issue": "每格点数决定走哪条方差路径：点多时 model_variance = 逐帧平面残差均方（昏暗×2 档实测中位约 52 mm），把几乎全部格子挡在 maximum_sigma=0.04 之外；点被高干扰打薄后多数格走单点/少点路径，model_variance 中位降到约 29 mm（单点格归零），通过数反而上升——有效格对丢点率反向敏感（H2 反转的真正机制）。",
+      "suggestion": "接入 σ 后重估 model_variance 的语义（当前把测量噪声当模型不确定性），或改为按有效自由度折减；与阈值重定一起评估。"
+    },
+    {
+      "location": "perception_eval.E3_PERCEPTION maximum_sigma=0.04",
+      "issue": "昏暗×2 档真实噪声（约 41 mm@0.8 m）与阈值几乎相等，有效格对视距（σ∝z²）极度敏感，墙面间差异被放大成 20 倍。",
+      "suggestion": "代理 D 接入 σ 后重新评估该阈值与 E3.0 校准，并把「昏暗×2 档样本不足」写入局限。"
+    }
+  ],
+  "runs": [
+    {
+      "split": "test",
+      "scenario": "sc_test_000",
+      "wall": 20,
+      "level": "none",
+      "lighting": "normal",
+      "noise_gear": 1.0,
+      "section": "s100",
+      "section_phi_index": 2,
+      "render": {
+        "baseline": {
+          "depth": {
+            "rendered": 181665,
+            "degraded": 181665,
+            "dropped": 0,
+            "false_return": 0
+          },
+          "lidar": {
+            "rendered": 7425,
+            "degraded": 7425,
+            "dropped": 0,
+            "false_return": 0
+          }
+        },
+        "current": {
+          "depth": {
+            "rendered": 180303,
+            "degraded": 180303,
+            "dropped": 0,
+            "false_return": 0
+          },
+          "lidar": {
+            "rendered": 7371,
+            "degraded": 7371,
+            "dropped": 0,
+            "false_return": 0
+          }
+        }
+      },
+      "filter": {
+        "baseline": {
+          "depth": {
+            "input_finite": 181665,
+            "kept": 181443,
+            "outlier": 222,
+            "low_support": 0,
+            "invalid": 509535,
+            "foreground": 0,
+            "retained": 181443,
+            "deleted_fraction": 0.0012220295599042193,
+            "support2_rays": 222,
+            "support3_rays": 60333,
+            "std_before_median": 0.006632337591360064,
+            "std_after_median": 0.006600312909376451,
+            "pipeline_sigma_median": 0.007964038072349303,
+            "noise_ratio": 0.8327857716284871
+          },
+          "lidar": {
+            "input_finite": 7425,
+            "kept": 7420,
+            "outlier": 5,
+            "low_support": 0,
+            "invalid": 140031,
+            "foreground": 0,
+            "retained": 7420,
+            "deleted_fraction": 0.0006734006734006734,
+            "support2_rays": 5,
+            "support3_rays": 2470,
+            "std_before_median": 0.025462753132379126,
+            "std_after_median": 0.025434141886795852,
+            "pipeline_sigma_median": 0.03,
+            "noise_ratio": 0.8487584377459709
+          }
+        },
+        "current": {
+          "depth": {
+            "input_finite": 180303,
+            "kept": 180090,
+            "outlier": 213,
+            "low_support": 0,
+            "invalid": 510897,
+            "foreground": 29,
+            "retained": 180061,
+            "deleted_fraction": 0.00118134473636046,
+            "support2_rays": 213,
+            "support3_rays": 59888,
+            "std_before_median": 0.006857350718965008,
+            "std_after_median": 0.006821748251267663,
+            "pipeline_sigma_median": 0.008341756816504186,
+            "noise_ratio": 0.8220511422003723
+          },
+          "lidar": {
+            "input_finite": 7371,
+            "kept": 7364,
+            "outlier": 7,
+            "low_support": 0,
+            "invalid": 140085,
+            "foreground": 0,
+            "retained": 7364,
+            "deleted_fraction": 0.000949667616334283,
+            "support2_rays": 7,
+            "support3_rays": 2450,
+            "std_before_median": 0.024772555475515337,
+            "std_after_median": 0.024646587370162155,
+            "pipeline_sigma_median": 0.03,
+            "noise_ratio": 0.8257518491838446
+          }
+        }
+      },
+      "map": {
+        "baseline": {
+          "reliable_grid": 2496,
+          "reliable_region": 1262,
+          "cells_with_points": 2500,
+          "points": 86702,
+          "count_median_region": 10.0,
+          "sigma_median_region": 0.014362073900867738,
+          "sigma_p90_region": 0.022623289400788494,
+          "term_std_region": {
+            "variance": 0.0015286733471899386,
+            "model_variance": 0.01040356975179399,
+            "disagreement": 0.008371218638027145,
+            "systematic": 0.0015
+          }
+        },
+        "current": {
+          "reliable_grid": 2485,
+          "reliable_region": 1260,
+          "cells_with_points": 2500,
+          "points": 85700,
+          "count_median_region": 10.0,
+          "sigma_median_region": 0.01604701549811073,
+          "sigma_p90_region": 0.023423635036119543,
+          "term_std_region": {
+            "variance": 0.0018820313299673951,
+            "model_variance": 0.011958828973840218,
+            "disagreement": 0.008640934746956725,
+            "systematic": 0.0015
+          }
+        }
+      },
+      "geometry": {
+        "baseline": {
+          "depth": {
+            "range_median": 0.9136196226171708,
+            "incidence_median": 0.9436748780770885
+          },
+          "lidar": {
+            "range_median": 1.4885136698441883,
+            "incidence_median": 0.9466638137419844
+          }
+        }
+      },
+      "cells": {
+        "region": 1264,
+        "known": 1258,
+        "known_cached_row": null
+      },
+      "report_filtering": {
+        "depth": {
+          "input": 180303,
+          "retained": 180061,
+          "foreground": 29
+        },
+        "lidar": {
+          "input": 7371,
+          "retained": 7364,
+          "foreground": 0
+        }
+      },
+      "surface_match": true,
+      "wall_time_s": 31.1
+    },
+    {
+      "split": "test",
+      "scenario": "sc_test_000",
+      "wall": 20,
+      "level": "none",
+      "lighting": "normal",
+      "noise_gear": 2.0,
+      "section": "s100",
+      "section_phi_index": 2,
+      "render": {
+        "baseline": {
+          "depth": {
+            "rendered": 181665,
+            "degraded": 181665,
+            "dropped": 0,
+            "false_return": 0
+          },
+          "lidar": {
+            "rendered": 7425,
+            "degraded": 7425,
+            "dropped": 0,
+            "false_return": 0
+          }
+        },
+        "current": {
+          "depth": {
+            "rendered": 180303,
+            "degraded": 180303,
+            "dropped": 0,
+            "false_return": 0
+          },
+          "lidar": {
+            "rendered": 7371,
+            "degraded": 7371,
+            "dropped": 0,
+            "false_return": 0
+          }
+        }
+      },
+      "filter": {
+        "baseline": {
+          "depth": {
+            "input_finite": 181665,
+            "kept": 176048,
+            "outlier": 5617,
+            "low_support": 0,
+            "invalid": 509535,
+            "foreground": 0,
+            "retained": 176048,
+            "deleted_fraction": 0.03091954972063964,
+            "support2_rays": 5617,
+            "support3_rays": 54938,
+            "std_before_median": 0.013264675182719975,
+            "std_after_median": 0.011500084753544745,
+            "pipeline_sigma_median": 0.00796582604632466,
+            "noise_ratio": 1.665197696457374
+          },
+          "lidar": {
+            "input_finite": 7425,
+            "kept": 7205,
+            "outlier": 220,
+            "low_support": 0,
+            "invalid": 140031,
+            "foreground": 0,
+            "retained": 7205,
+            "deleted_fraction": 0.02962962962962963,
+            "support2_rays": 220,
+            "support3_rays": 2255,
+            "std_before_median": 0.05092551140454103,
+            "std_after_median": 0.04409659911064794,
+            "pipeline_sigma_median": 0.03,
+            "noise_ratio": 1.6975170468180345
+          }
+        },
+        "current": {
+          "depth": {
+            "input_finite": 180303,
+            "kept": 174678,
+            "outlier": 5625,
+            "low_support": 0,
+            "invalid": 510897,
+            "foreground": 1010,
+            "retained": 173668,
+            "deleted_fraction": 0.0311974842348713,
+            "support2_rays": 5625,
+            "support3_rays": 54476,
+            "std_before_median": 0.013714701437929749,
+            "std_after_median": 0.011864810928591528,
+            "pipeline_sigma_median": 0.00832925925282831,
+            "noise_ratio": 1.6465691631909212
+          },
+          "lidar": {
+            "input_finite": 7371,
+            "kept": 7164,
+            "outlier": 207,
+            "low_support": 0,
+            "invalid": 140085,
+            "foreground": 84,
+            "retained": 7080,
+            "deleted_fraction": 0.028083028083028084,
+            "support2_rays": 207,
+            "support3_rays": 2250,
+            "std_before_median": 0.04954506852897892,
+            "std_after_median": 0.04349787393072062,
+            "pipeline_sigma_median": 0.03,
+            "noise_ratio": 1.6515022842992975
+          }
+        }
+      },
+      "map": {
+        "baseline": {
+          "reliable_grid": 2133,
+          "reliable_region": 1062,
+          "cells_with_points": 2500,
+          "points": 84167,
+          "count_median_region": 11.0,
+          "sigma_median_region": 0.02721798234553051,
+          "sigma_p90_region": 0.044441366394838214,
+          "term_std_region": {
+            "variance": 0.001973467127943076,
+            "model_variance": 0.019624329471653528,
+            "disagreement": 0.0159834174249463,
+            "systematic": 0.0015
+          }
+        },
+        "current": {
+          "reliable_grid": 2024,
+          "reliable_region": 1085,
+          "cells_with_points": 2500,
+          "points": 81999,
+          "count_median_region": 10.0,
+          "sigma_median_region": 0.029754914933020384,
+          "sigma_p90_region": 0.04296153328939138,
+          "term_std_region": {
+            "variance": 0.002381051386339999,
+            "model_variance": 0.022831894399994238,
+            "disagreement": 0.016090237570297462,
+            "systematic": 0.0015
+          }
+        }
+      },
+      "geometry": {
+        "baseline": {
+          "depth": {
+            "range_median": 0.914166431578556,
+            "incidence_median": 0.943942580400563
+          },
+          "lidar": {
+            "range_median": 1.4862971176605164,
+            "incidence_median": 0.9460672591698224
+          }
+        }
+      },
+      "cells": {
+        "region": 1264,
+        "known": 909,
+        "known_cached_row": null
+      },
+      "report_filtering": {
+        "depth": {
+          "input": 180303,
+          "retained": 173668,
+          "foreground": 1010
+        },
+        "lidar": {
+          "input": 7371,
+          "retained": 7080,
+          "foreground": 84
+        }
+      },
+      "surface_match": true,
+      "wall_time_s": 30.8
+    },
+    {
+      "split": "test",
+      "scenario": "sc_test_000",
+      "wall": 20,
+      "level": "none",
+      "lighting": "dim",
+      "noise_gear": 1.0,
+      "section": "s100",
+      "section_phi_index": 2,
+      "render": {
+        "baseline": {
+          "depth": {
+            "rendered": 181665,
+            "degraded": 178072,
+            "dropped": 3593,
+            "false_return": 0
+          },
+          "lidar": {
+            "rendered": 7425,
+            "degraded": 7425,
+            "dropped": 0,
+            "false_return": 0
+          }
+        },
+        "current": {
+          "depth": {
+            "rendered": 180303,
+            "degraded": 176663,
+            "dropped": 3640,
+            "false_return": 0
+          },
+          "lidar": {
+            "rendered": 7371,
+            "degraded": 7371,
+            "dropped": 0,
+            "false_return": 0
+          }
+        }
+      },
+      "filter": {
+        "baseline": {
+          "depth": {
+            "input_finite": 178072,
+            "kept": 167320,
+            "outlier": 10667,
+            "low_support": 85,
+            "invalid": 513128,
+            "foreground": 0,
+            "retained": 167320,
+            "deleted_fraction": 0.060380070982523924,
+            "support2_rays": 14090,
+            "support3_rays": 46380,
+            "std_before_median": 0.02124187057118951,
+            "std_after_median": 0.015752178363045297,
+            "pipeline_sigma_median": 0.007956995739023028,
+            "noise_ratio": 2.669584258668664
+          },
+          "lidar": {
+            "input_finite": 7425,
+            "kept": 7418,
+            "outlier": 7,
+            "low_support": 0,
+            "invalid": 140031,
+            "foreground": 0,
+            "retained": 7418,
+            "deleted_fraction": 0.0009427609427609427,
+            "support2_rays": 7,
+            "support3_rays": 2468,
+            "std_before_median": 0.024544518186054513,
+            "std_after_median": 0.02445443545606347,
+            "pipeline_sigma_median": 0.03,
+            "noise_ratio": 0.8181506062018171
+          }
+        },
+        "current": {
+          "depth": {
+            "input_finite": 176663,
+            "kept": 165972,
+            "outlier": 10610,
+            "low_support": 81,
+            "invalid": 514537,
+            "foreground": 3755,
+            "retained": 162217,
+            "deleted_fraction": 0.060516350339346665,
+            "support2_rays": 14088,
+            "support3_rays": 45932,
+            "std_before_median": 0.02197439181346624,
+            "std_after_median": 0.01623833278152354,
+            "pipeline_sigma_median": 0.008317952273665687,
+            "noise_ratio": 2.641803065285228
+          },
+          "lidar": {
+            "input_finite": 7371,
+            "kept": 7361,
+            "outlier": 10,
+            "low_support": 0,
+            "invalid": 140085,
+            "foreground": 0,
+            "retained": 7361,
+            "deleted_fraction": 0.00135666802333469,
+            "support2_rays": 10,
+            "support3_rays": 2447,
+            "std_before_median": 0.025368818043382212,
+            "std_after_median": 0.025188875506103613,
+            "pipeline_sigma_median": 0.03,
+            "noise_ratio": 0.8456272681127405
+          }
+        }
+      },
+      "map": {
+        "baseline": {
+          "reliable_grid": 1738,
+          "reliable_region": 889,
+          "cells_with_points": 2500,
+          "points": 80744,
+          "count_median_region": 10.0,
+          "sigma_median_region": 0.03604891734363429,
+          "sigma_p90_region": 0.04604085596140959,
+          "term_std_region": {
+            "variance": 0.002564043297793101,
+            "model_variance": 0.031119494767773336,
+            "disagreement": 0.0165649242906269,
+            "systematic": 0.0015
+          }
+        },
+        "current": {
+          "reliable_grid": 1231,
+          "reliable_region": 631,
+          "cells_with_points": 2500,
+          "points": 75628,
+          "count_median_region": 10.0,
+          "sigma_median_region": 0.04001179861441673,
+          "sigma_p90_region": 0.050882959305646173,
+          "term_std_region": {
+            "variance": 0.0030152693679619744,
+            "model_variance": 0.034569186598854204,
+            "disagreement": 0.018975546089490293,
+            "systematic": 0.0015
+          }
+        }
+      },
+      "geometry": {
+        "baseline": {
+          "depth": {
+            "range_median": 0.9141784734167293,
+            "incidence_median": 0.9443633630765138
+          },
+          "lidar": {
+            "range_median": 1.4888257330016443,
+            "incidence_median": 0.9446312559051665
+          }
+        }
+      },
+      "cells": {
+        "region": 1264,
+        "known": 432,
+        "known_cached_row": null
+      },
+      "report_filtering": {
+        "depth": {
+          "input": 176663,
+          "retained": 162217,
+          "foreground": 3755
+        },
+        "lidar": {
+          "input": 7371,
+          "retained": 7361,
+          "foreground": 0
+        }
+      },
+      "surface_match": true,
+      "wall_time_s": 31.4
+    },
+    {
+      "split": "test",
+      "scenario": "sc_test_000",
+      "wall": 20,
+      "level": "none",
+      "lighting": "dim",
+      "noise_gear": 2.0,
+      "section": "s100",
+      "section_phi_index": 2,
+      "render": {
+        "baseline": {
+          "depth": {
+            "rendered": 181665,
+            "degraded": 178072,
+            "dropped": 3593,
+            "false_return": 0
+          },
+          "lidar": {
+            "rendered": 7425,
+            "degraded": 7425,
+            "dropped": 0,
+            "false_return": 0
+          }
+        },
+        "current": {
+          "depth": {
+            "rendered": 180303,
+            "degraded": 176663,
+            "dropped": 3640,
+            "false_return": 0
+          },
+          "lidar": {
+            "rendered": 7371,
+            "degraded": 7371,
+            "dropped": 0,
+            "false_return": 0
+          }
+        }
+      },
+      "filter": {
+        "baseline": {
+          "depth": {
+            "input_finite": 178072,
+            "kept": 163200,
+            "outlier": 14787,
+            "low_support": 85,
+            "invalid": 513128,
+            "foreground": 0,
+            "retained": 163200,
+            "deleted_fraction": 0.0835167797295476,
+            "support2_rays": 18210,
+            "support3_rays": 42260,
+            "std_before_median": 0.04248368198643866,
+            "std_after_median": 0.03039439256018813,
+            "pipeline_sigma_median": 0.007926628709177975,
+            "noise_ratio": 5.359615486625259
+          },
+          "lidar": {
+            "input_finite": 7425,
+            "kept": 7231,
+            "outlier": 194,
+            "low_support": 0,
+            "invalid": 140031,
+            "foreground": 0,
+            "retained": 7231,
+            "deleted_fraction": 0.02612794612794613,
+            "support2_rays": 194,
+            "support3_rays": 2281,
+            "std_before_median": 0.049089023024334544,
+            "std_after_median": 0.043545800873862624,
+            "pipeline_sigma_median": 0.03,
+            "noise_ratio": 1.6363007674778183
+          }
+        },
+        "current": {
+          "depth": {
+            "input_finite": 176663,
+            "kept": 161862,
+            "outlier": 14720,
+            "low_support": 81,
+            "invalid": 514537,
+            "foreground": 11820,
+            "retained": 150042,
+            "deleted_fraction": 0.08378098413363297,
+            "support2_rays": 18198,
+            "support3_rays": 41822,
+            "std_before_median": 0.043948773896224654,
+            "std_after_median": 0.03117234493634599,
+            "pipeline_sigma_median": 0.008268496568340517,
+            "noise_ratio": 5.315207369680889
+          },
+          "lidar": {
+            "input_finite": 7371,
+            "kept": 7127,
+            "outlier": 244,
+            "low_support": 0,
+            "invalid": 140085,
+            "foreground": 82,
+            "retained": 7045,
+            "deleted_fraction": 0.03310269976936644,
+            "support2_rays": 244,
+            "support3_rays": 2213,
+            "std_before_median": 0.050737603330190825,
+            "std_after_median": 0.04359020789226067,
+            "pipeline_sigma_median": 0.03,
+            "noise_ratio": 1.6912534443396943
+          }
+        }
+      },
+      "map": {
+        "baseline": {
+          "reliable_grid": 6,
+          "reliable_region": 2,
+          "cells_with_points": 2500,
+          "points": 79173,
+          "count_median_region": 10.0,
+          "sigma_median_region": 0.07247632643448969,
+          "sigma_p90_region": 0.09055503683764024,
+          "term_std_region": {
+            "variance": 0.003779698212305442,
+            "model_variance": 0.06191121065435884,
+            "disagreement": 0.03463424865591758,
+            "systematic": 0.0015
+          }
+        },
+        "current": {
+          "reliable_grid": 70,
+          "reliable_region": 25,
+          "cells_with_points": 2500,
+          "points": 62479,
+          "count_median_region": 10.0,
+          "sigma_median_region": 0.0599826203182388,
+          "sigma_p90_region": 0.0754259118546042,
+          "term_std_region": {
+            "variance": 0.0038723883553652754,
+            "model_variance": 0.049932917628811024,
+            "disagreement": 0.031955386380248904,
+            "systematic": 0.0015
+          }
+        }
+      },
+      "geometry": {
+        "baseline": {
+          "depth": {
+            "range_median": 0.91394129824743,
+            "incidence_median": 0.9456135508011229
+          },
+          "lidar": {
+            "range_median": 1.4867643719161967,
+            "incidence_median": 0.9395893315034413
+          }
+        }
+      },
+      "cells": {
+        "region": 1264,
+        "known": 0,
+        "known_cached_row": null
+      },
+      "report_filtering": {
+        "depth": {
+          "input": 176663,
+          "retained": 150042,
+          "foreground": 11820
+        },
+        "lidar": {
+          "input": 7371,
+          "retained": 7045,
+          "foreground": 82
+        }
+      },
+      "surface_match": true,
+      "wall_time_s": 29.8
+    },
+    {
+      "split": "test",
+      "scenario": "sc_test_000",
+      "wall": 20,
+      "level": "high",
+      "lighting": "normal",
+      "noise_gear": 1.0,
+      "section": "s100",
+      "section_phi_index": 2,
+      "render": {
+        "baseline": {
+          "depth": {
+            "rendered": 181665,
+            "degraded": 74098,
+            "dropped": 107567,
+            "false_return": 8133
+          },
+          "lidar": {
+            "rendered": 7425,
+            "degraded": 1738,
+            "dropped": 5687,
+            "false_return": 246
+          }
+        },
+        "current": {
+          "depth": {
+            "rendered": 180303,
+            "degraded": 72298,
+            "dropped": 108005,
+            "false_return": 7893
+          },
+          "lidar": {
+            "rendered": 7371,
+            "degraded": 1731,
+            "dropped": 5640,
+            "false_return": 248
+          }
+        }
+      },
+      "filter": {
+        "baseline": {
+          "depth": {
+            "input_finite": 74098,
+            "kept": 46628,
+            "outlier": 1147,
+            "low_support": 26323,
+            "invalid": 617102,
+            "foreground": 0,
+            "retained": 46628,
+            "deleted_fraction": 0.37072525574239523,
+            "support2_rays": 18925,
+            "support3_rays": 2926,
+            "std_before_median": 0.01360797720308466,
+            "std_after_median": 0.01051059813345644,
+            "pipeline_sigma_median": 0.007801416022825417,
+            "noise_ratio": 1.7442958000535262
+          },
+          "lidar": {
+            "input_finite": 1738,
+            "kept": 727,
+            "outlier": 8,
+            "low_support": 1003,
+            "invalid": 145718,
+            "foreground": 0,
+            "retained": 727,
+            "deleted_fraction": 0.5817031070195627,
+            "support2_rays": 344,
+            "support3_rays": 13,
+            "std_before_median": 0.07666343097351822,
+            "std_after_median": 0.05705522780868937,
+            "pipeline_sigma_median": 0.03,
+            "noise_ratio": 2.555447699117274
+          }
+        },
+        "current": {
+          "depth": {
+            "input_finite": 72298,
+            "kept": 45292,
+            "outlier": 1078,
+            "low_support": 25928,
+            "invalid": 618902,
+            "foreground": 1134,
+            "retained": 44158,
+            "deleted_fraction": 0.3735373039364851,
+            "support2_rays": 18443,
+            "support3_rays": 2802,
+            "std_before_median": 0.014172666993249063,
+            "std_after_median": 0.01096959150174288,
+            "pipeline_sigma_median": 0.008013870644245746,
+            "noise_ratio": 1.768517065274264
+          },
+          "lidar": {
+            "input_finite": 1731,
+            "kept": 716,
+            "outlier": 12,
+            "low_support": 1003,
+            "invalid": 145725,
+            "foreground": 19,
+            "retained": 697,
+            "deleted_fraction": 0.586366262276141,
+            "support2_rays": 316,
+            "support3_rays": 28,
+            "std_before_median": 0.0771146090992707,
+            "std_after_median": 0.059416855129265034,
+            "pipeline_sigma_median": 0.03,
+            "noise_ratio": 2.5704869699756903
+          }
+        }
+      },
+      "map": {
+        "baseline": {
+          "reliable_grid": 1757,
+          "reliable_region": 865,
+          "cells_with_points": 2495,
+          "points": 21132,
+          "count_median_region": 6.0,
+          "sigma_median_region": 0.019471947069279995,
+          "sigma_p90_region": 0.1487793818987637,
+          "term_std_region": {
+            "variance": 0.0032415854957444524,
+            "model_variance": 0.010844266150408816,
+            "disagreement": 0.014017466395086955,
+            "systematic": 0.0015
+          }
+        },
+        "current": {
+          "reliable_grid": 2316,
+          "reliable_region": 1149,
+          "cells_with_points": 2488,
+          "points": 18803,
+          "count_median_region": 5.0,
+          "sigma_median_region": 0.017539960707739513,
+          "sigma_p90_region": 0.030711959647680687,
+          "term_std_region": {
+            "variance": 0.004170646920014077,
+            "model_variance": 0.005869981733288336,
+            "disagreement": 0.012948358165585734,
+            "systematic": 0.0015
+          }
+        }
+      },
+      "geometry": {
+        "baseline": {
+          "depth": {
+            "range_median": 0.9070690007983317,
+            "incidence_median": 0.9447062534040045
+          },
+          "lidar": {
+            "range_median": 1.4692967818999152,
+            "incidence_median": 0.9474380635953402
+          }
+        }
+      },
+      "cells": {
+        "region": 1264,
+        "known": 789,
+        "known_cached_row": null
+      },
+      "report_filtering": {
+        "depth": {
+          "input": 72298,
+          "retained": 44158,
+          "foreground": 1134
+        },
+        "lidar": {
+          "input": 1731,
+          "retained": 697,
+          "foreground": 19
+        }
+      },
+      "surface_match": true,
+      "wall_time_s": 17.5
+    },
+    {
+      "split": "test",
+      "scenario": "sc_test_000",
+      "wall": 20,
+      "level": "high",
+      "lighting": "normal",
+      "noise_gear": 2.0,
+      "section": "s100",
+      "section_phi_index": 2,
+      "render": {
+        "baseline": {
+          "depth": {
+            "rendered": 181665,
+            "degraded": 74098,
+            "dropped": 107567,
+            "false_return": 8133
+          },
+          "lidar": {
+            "rendered": 7425,
+            "degraded": 1738,
+            "dropped": 5687,
+            "false_return": 246
+          }
+        },
+        "current": {
+          "depth": {
+            "rendered": 180303,
+            "degraded": 72298,
+            "dropped": 108005,
+            "false_return": 7893
+          },
+          "lidar": {
+            "rendered": 7371,
+            "degraded": 1731,
+            "dropped": 5640,
+            "false_return": 248
+          }
+        }
+      },
+      "filter": {
+        "baseline": {
+          "depth": {
+            "input_finite": 74098,
+            "kept": 46295,
+            "outlier": 1480,
+            "low_support": 26323,
+            "invalid": 617102,
+            "foreground": 0,
+            "retained": 46295,
+            "deleted_fraction": 0.3752193041647548,
+            "support2_rays": 19258,
+            "support3_rays": 2593,
+            "std_before_median": 0.02704612768227106,
+            "std_after_median": 0.02017682253015288,
+            "pipeline_sigma_median": 0.007779375197260259,
+            "noise_ratio": 3.4766452313286247
+          },
+          "lidar": {
+            "input_finite": 1738,
+            "kept": 730,
+            "outlier": 5,
+            "low_support": 1003,
+            "invalid": 145718,
+            "foreground": 0,
+            "retained": 730,
+            "deleted_fraction": 0.5799769850402762,
+            "support2_rays": 341,
+            "support3_rays": 16,
+            "std_before_median": 0.1507152202238577,
+            "std_after_median": 0.1074585512650985,
+            "pipeline_sigma_median": 0.03,
+            "noise_ratio": 5.02384067412859
+          }
+        },
+        "current": {
+          "depth": {
+            "input_finite": 72298,
+            "kept": 45018,
+            "outlier": 1352,
+            "low_support": 25928,
+            "invalid": 618902,
+            "foreground": 2089,
+            "retained": 42929,
+            "deleted_fraction": 0.3773271736424244,
+            "support2_rays": 18717,
+            "support3_rays": 2528,
+            "std_before_median": 0.027852628325802792,
+            "std_after_median": 0.021198612910877143,
+            "pipeline_sigma_median": 0.008014228159587139,
+            "noise_ratio": 3.475397476983941
+          },
+          "lidar": {
+            "input_finite": 1731,
+            "kept": 713,
+            "outlier": 15,
+            "low_support": 1003,
+            "invalid": 145725,
+            "foreground": 69,
+            "retained": 644,
+            "deleted_fraction": 0.5880993645291739,
+            "support2_rays": 319,
+            "support3_rays": 25,
+            "std_before_median": 0.13908691537000054,
+            "std_after_median": 0.11545165947085209,
+            "pipeline_sigma_median": 0.03,
+            "noise_ratio": 4.636230512333351
+          }
+        }
+      },
+      "map": {
+        "baseline": {
+          "reliable_grid": 1300,
+          "reliable_region": 656,
+          "cells_with_points": 2499,
+          "points": 21078,
+          "count_median_region": 6.0,
+          "sigma_median_region": 0.038480382473811504,
+          "sigma_p90_region": 0.15203236945463144,
+          "term_std_region": {
+            "variance": 0.0037692793208786725,
+            "model_variance": 0.021880288169429933,
+            "disagreement": 0.02653695711786556,
+            "systematic": 0.0015
+          }
+        },
+        "current": {
+          "reliable_grid": 1652,
+          "reliable_region": 852,
+          "cells_with_points": 2490,
+          "points": 17629,
+          "count_median_region": 5.0,
+          "sigma_median_region": 0.032587527404089114,
+          "sigma_p90_region": 0.05174417068679524,
+          "term_std_region": {
+            "variance": 0.004740659845585454,
+            "model_variance": 0.012193117173753425,
+            "disagreement": 0.024319410466594055,
+            "systematic": 0.0015
+          }
+        }
+      },
+      "geometry": {
+        "baseline": {
+          "depth": {
+            "range_median": 0.9056549821435766,
+            "incidence_median": 0.9450135350343091
+          },
+          "lidar": {
+            "range_median": 1.4593148695558265,
+            "incidence_median": 0.9464256993422806
+          }
+        }
+      },
+      "cells": {
+        "region": 1264,
+        "known": 448,
+        "known_cached_row": null
+      },
+      "report_filtering": {
+        "depth": {
+          "input": 72298,
+          "retained": 42929,
+          "foreground": 2089
+        },
+        "lidar": {
+          "input": 1731,
+          "retained": 644,
+          "foreground": 69
+        }
+      },
+      "surface_match": true,
+      "wall_time_s": 16.8
+    },
+    {
+      "split": "test",
+      "scenario": "sc_test_000",
+      "wall": 20,
+      "level": "high",
+      "lighting": "dim",
+      "noise_gear": 1.0,
+      "section": "s100",
+      "section_phi_index": 2,
+      "render": {
+        "baseline": {
+          "depth": {
+            "rendered": 181665,
+            "degraded": 72454,
+            "dropped": 109211,
+            "false_return": 7955
+          },
+          "lidar": {
+            "rendered": 7425,
+            "degraded": 1789,
+            "dropped": 5636,
+            "false_return": 273
+          }
+        },
+        "current": {
+          "depth": {
+            "rendered": 180303,
+            "degraded": 70658,
+            "dropped": 109645,
+            "false_return": 7832
+          },
+          "lidar": {
+            "rendered": 7371,
+            "degraded": 1721,
+            "dropped": 5650,
+            "false_return": 259
+          }
+        }
+      },
+      "filter": {
+        "baseline": {
+          "depth": {
+            "input_finite": 72454,
+            "kept": 44957,
+            "outlier": 1474,
+            "low_support": 26023,
+            "invalid": 618746,
+            "foreground": 0,
+            "retained": 44957,
+            "deleted_fraction": 0.379509757915367,
+            "support2_rays": 18889,
+            "support3_rays": 2393,
+            "std_before_median": 0.04274177388688177,
+            "std_after_median": 0.03199147344005297,
+            "pipeline_sigma_median": 0.007740900127206101,
+            "noise_ratio": 5.521550877095275
+          },
+          "lidar": {
+            "input_finite": 1789,
+            "kept": 794,
+            "outlier": 8,
+            "low_support": 987,
+            "invalid": 145667,
+            "foreground": 0,
+            "retained": 794,
+            "deleted_fraction": 0.5561766349916154,
+            "support2_rays": 367,
+            "support3_rays": 20,
+            "std_before_median": 0.06425253711717588,
+            "std_after_median": 0.05943400094193838,
+            "pipeline_sigma_median": 0.03,
+            "noise_ratio": 2.141751237239196
+          }
+        },
+        "current": {
+          "depth": {
+            "input_finite": 70658,
+            "kept": 43252,
+            "outlier": 1368,
+            "low_support": 26038,
+            "invalid": 620542,
+            "foreground": 3106,
+            "retained": 40146,
+            "deleted_fraction": 0.38786832347363354,
+            "support2_rays": 18167,
+            "support3_rays": 2306,
+            "std_before_median": 0.04550909380714075,
+            "std_after_median": 0.03397949524737464,
+            "pipeline_sigma_median": 0.008005205746955051,
+            "noise_ratio": 5.684937432676367
+          },
+          "lidar": {
+            "input_finite": 1721,
+            "kept": 669,
+            "outlier": 5,
+            "low_support": 1047,
+            "invalid": 145735,
+            "foreground": 18,
+            "retained": 651,
+            "deleted_fraction": 0.6112725159790819,
+            "support2_rays": 300,
+            "support3_rays": 23,
+            "std_before_median": 0.053388336826026145,
+            "std_after_median": 0.05974037632967459,
+            "pipeline_sigma_median": 0.03,
+            "noise_ratio": 1.7796112275342049
+          }
+        }
+      },
+      "map": {
+        "baseline": {
+          "reliable_grid": 499,
+          "reliable_region": 255,
+          "cells_with_points": 2497,
+          "points": 20726,
+          "count_median_region": 6.0,
+          "sigma_median_region": 0.05716232677568379,
+          "sigma_p90_region": 0.1520542733264781,
+          "term_std_region": {
+            "variance": 0.004248443198499494,
+            "model_variance": 0.03269682119582243,
+            "disagreement": 0.041469821822425146,
+            "systematic": 0.0015
+          }
+        },
+        "current": {
+          "reliable_grid": 962,
+          "reliable_region": 515,
+          "cells_with_points": 2482,
+          "points": 15657,
+          "count_median_region": 4.0,
+          "sigma_median_region": 0.04169175269688826,
+          "sigma_p90_region": 0.06594945414717858,
+          "term_std_region": {
+            "variance": 0.005181654342980336,
+            "model_variance": 0.013916480073229973,
+            "disagreement": 0.03205375367189402,
+            "systematic": 0.0015
+          }
+        }
+      },
+      "geometry": {
+        "baseline": {
+          "depth": {
+            "range_median": 0.903770495033877,
+            "incidence_median": 0.9464326079931007
+          },
+          "lidar": {
+            "range_median": 1.4624026426538954,
+            "incidence_median": 0.9446485621672567
+          }
+        }
+      },
+      "cells": {
+        "region": 1264,
+        "known": 96,
+        "known_cached_row": null
+      },
+      "report_filtering": {
+        "depth": {
+          "input": 70658,
+          "retained": 40146,
+          "foreground": 3106
+        },
+        "lidar": {
+          "input": 1721,
+          "retained": 651,
+          "foreground": 18
+        }
+      },
+      "surface_match": true,
+      "wall_time_s": 15.6
+    },
+    {
+      "split": "test",
+      "scenario": "sc_test_000",
+      "wall": 20,
+      "level": "high",
+      "lighting": "dim",
+      "noise_gear": 2.0,
+      "section": "s100",
+      "section_phi_index": 2,
+      "render": {
+        "baseline": {
+          "depth": {
+            "rendered": 181665,
+            "degraded": 72454,
+            "dropped": 109211,
+            "false_return": 7955
+          },
+          "lidar": {
+            "rendered": 7425,
+            "degraded": 1789,
+            "dropped": 5636,
+            "false_return": 273
+          }
+        },
+        "current": {
+          "depth": {
+            "rendered": 180303,
+            "degraded": 70658,
+            "dropped": 109645,
+            "false_return": 7832
+          },
+          "lidar": {
+            "rendered": 7371,
+            "degraded": 1721,
+            "dropped": 5650,
+            "false_return": 259
+          }
+        }
+      },
+      "filter": {
+        "baseline": {
+          "depth": {
+            "input_finite": 72454,
+            "kept": 45104,
+            "outlier": 1327,
+            "low_support": 26023,
+            "invalid": 618746,
+            "foreground": 0,
+            "retained": 45104,
+            "deleted_fraction": 0.37748088442322025,
+            "support2_rays": 18742,
+            "support3_rays": 2540,
+            "std_before_median": 0.08312970167516073,
+            "std_after_median": 0.06275309660517092,
+            "pipeline_sigma_median": 0.007628886696637404,
+            "noise_ratio": 10.896701574005803
+          },
+          "lidar": {
+            "input_finite": 1789,
+            "kept": 793,
+            "outlier": 9,
+            "low_support": 987,
+            "invalid": 145667,
+            "foreground": 0,
+            "retained": 793,
+            "deleted_fraction": 0.5567356064840693,
+            "support2_rays": 368,
+            "support3_rays": 19,
+            "std_before_median": 0.12023747828160483,
+            "std_after_median": 0.11454531451886911,
+            "pipeline_sigma_median": 0.03,
+            "noise_ratio": 4.007915942720161
+          }
+        },
+        "current": {
+          "depth": {
+            "input_finite": 70658,
+            "kept": 43390,
+            "outlier": 1230,
+            "low_support": 26038,
+            "invalid": 620542,
+            "foreground": 5166,
+            "retained": 38224,
+            "deleted_fraction": 0.3859152537575363,
+            "support2_rays": 18029,
+            "support3_rays": 2444,
+            "std_before_median": 0.08858314903971132,
+            "std_after_median": 0.06688895930850805,
+            "pipeline_sigma_median": 0.007887373877672476,
+            "noise_ratio": 11.231006722081718
+          },
+          "lidar": {
+            "input_finite": 1721,
+            "kept": 663,
+            "outlier": 11,
+            "low_support": 1047,
+            "invalid": 145735,
+            "foreground": 48,
+            "retained": 615,
+            "deleted_fraction": 0.6147588611272516,
+            "support2_rays": 306,
+            "support3_rays": 17,
+            "std_before_median": 0.10677666637657797,
+            "std_after_median": 0.1134915915247122,
+            "pipeline_sigma_median": 0.03,
+            "noise_ratio": 3.559222212552599
+          }
+        }
+      },
+      "map": {
+        "baseline": {
+          "reliable_grid": 71,
+          "reliable_region": 45,
+          "cells_with_points": 2496,
+          "points": 20579,
+          "count_median_region": 5.0,
+          "sigma_median_region": 0.1030827324380437,
+          "sigma_p90_region": 0.17455354539133128,
+          "term_std_region": {
+            "variance": 0.004800714533605617,
+            "model_variance": 0.061068385885299004,
+            "disagreement": 0.07657376999796583,
+            "systematic": 0.0015
+          }
+        },
+        "current": {
+          "reliable_grid": 539,
+          "reliable_region": 315,
+          "cells_with_points": 2458,
+          "points": 12441,
+          "count_median_region": 3.0,
+          "sigma_median_region": 0.05157701443023492,
+          "sigma_p90_region": 0.09242773294361156,
+          "term_std_region": {
+            "variance": 0.005877427909378058,
+            "model_variance": 0.0,
+            "disagreement": 0.04064326421971205,
+            "systematic": 0.0015
+          }
+        }
+      },
+      "geometry": {
+        "baseline": {
+          "depth": {
+            "range_median": 0.8979309157697217,
+            "incidence_median": 0.9473712737802065
+          },
+          "lidar": {
+            "range_median": 1.4455862369642984,
+            "incidence_median": 0.9389932258635346
+          }
+        }
+      },
+      "cells": {
+        "region": 1264,
+        "known": 8,
+        "known_cached_row": null
+      },
+      "report_filtering": {
+        "depth": {
+          "input": 70658,
+          "retained": 38224,
+          "foreground": 5166
+        },
+        "lidar": {
+          "input": 1721,
+          "retained": 615,
+          "foreground": 48
+        }
+      },
+      "surface_match": true,
+      "wall_time_s": 14.5
+    },
+    {
+      "split": "test",
+      "scenario": "sc_test_002",
+      "wall": 22,
+      "level": "none",
+      "lighting": "normal",
+      "noise_gear": 1.0,
+      "section": "s100",
+      "section_phi_index": 2,
+      "render": {
+        "baseline": {
+          "depth": {
+            "rendered": 201699,
+            "degraded": 201699,
+            "dropped": 0,
+            "false_return": 0
+          },
+          "lidar": {
+            "rendered": 7983,
+            "degraded": 7983,
+            "dropped": 0,
+            "false_return": 0
+          }
+        },
+        "current": {
+          "depth": {
+            "rendered": 200049,
+            "degraded": 200049,
+            "dropped": 0,
+            "false_return": 0
+          },
+          "lidar": {
+            "rendered": 7911,
+            "degraded": 7911,
+            "dropped": 0,
+            "false_return": 0
+          }
+        }
+      },
+      "filter": {
+        "baseline": {
+          "depth": {
+            "input_finite": 201699,
+            "kept": 201447,
+            "outlier": 252,
+            "low_support": 0,
+            "invalid": 489501,
+            "foreground": 0,
+            "retained": 201447,
+            "deleted_fraction": 0.0012493864620052653,
+            "support2_rays": 252,
+            "support3_rays": 66981,
+            "std_before_median": 0.005472410788592151,
+            "std_after_median": 0.005441344172618216,
+            "pipeline_sigma_median": 0.006547333666896583,
+            "noise_ratio": 0.8358228046724947
+          },
+          "lidar": {
+            "input_finite": 7983,
+            "kept": 7967,
+            "outlier": 16,
+            "low_support": 0,
+            "invalid": 139473,
+            "foreground": 0,
+            "retained": 7967,
+            "deleted_fraction": 0.002004259050482275,
+            "support2_rays": 16,
+            "support3_rays": 2645,
+            "std_before_median": 0.025859435519442947,
+            "std_after_median": 0.025596865760371606,
+            "pipeline_sigma_median": 0.03,
+            "noise_ratio": 0.8619811839814316
+          }
+        },
+        "current": {
+          "depth": {
+            "input_finite": 200049,
+            "kept": 199826,
+            "outlier": 223,
+            "low_support": 0,
+            "invalid": 491151,
+            "foreground": 3,
+            "retained": 199823,
+            "deleted_fraction": 0.0011147268919114816,
+            "support2_rays": 223,
+            "support3_rays": 66460,
+            "std_before_median": 0.005836119494276975,
+            "std_after_median": 0.00580493207964695,
+            "pipeline_sigma_median": 0.007078076939509808,
+            "noise_ratio": 0.8245346220665914
+          },
+          "lidar": {
+            "input_finite": 7911,
+            "kept": 7901,
+            "outlier": 10,
+            "low_support": 0,
+            "invalid": 139545,
+            "foreground": 1,
+            "retained": 7900,
+            "deleted_fraction": 0.0012640626975097965,
+            "support2_rays": 10,
+            "support3_rays": 2627,
+            "std_before_median": 0.024546719023706184,
+            "std_after_median": 0.024460997350543474,
+            "pipeline_sigma_median": 0.03,
+            "noise_ratio": 0.8182239674568729
+          }
+        }
+      },
+      "map": {
+        "baseline": {
+          "reliable_grid": 2479,
+          "reliable_region": 1253,
+          "cells_with_points": 2500,
+          "points": 104114,
+          "count_median_region": 11.0,
+          "sigma_median_region": 0.011652024357046428,
+          "sigma_p90_region": 0.020562718920781115,
+          "term_std_region": {
+            "variance": 0.0010471849414066458,
+            "model_variance": 0.007664110893737424,
+            "disagreement": 0.008259885548850012,
+            "systematic": 0.0015
+          }
+        },
+        "current": {
+          "reliable_grid": 2442,
+          "reliable_region": 1254,
+          "cells_with_points": 2500,
+          "points": 103663,
+          "count_median_region": 11.0,
+          "sigma_median_region": 0.013535000541819688,
+          "sigma_p90_region": 0.021961851304836615,
+          "term_std_region": {
+            "variance": 0.0013471148632357133,
+            "model_variance": 0.009562753662142456,
+            "disagreement": 0.008095048025318099,
+            "systematic": 0.0015
+          }
+        }
+      },
+      "geometry": {
+        "baseline": {
+          "depth": {
+            "range_median": 0.8318094368048159,
+            "incidence_median": 0.9412116708345308
+          },
+          "lidar": {
+            "range_median": 1.3773213991299214,
+            "incidence_median": 0.8847291607950403
+          }
+        }
+      },
+      "cells": {
+        "region": 1264,
+        "known": 1243,
+        "known_cached_row": null
+      },
+      "report_filtering": {
+        "depth": {
+          "input": 200049,
+          "retained": 199823,
+          "foreground": 3
+        },
+        "lidar": {
+          "input": 7911,
+          "retained": 7900,
+          "foreground": 1
+        }
+      },
+      "surface_match": true,
+      "wall_time_s": 32.0
+    },
+    {
+      "split": "test",
+      "scenario": "sc_test_002",
+      "wall": 22,
+      "level": "none",
+      "lighting": "normal",
+      "noise_gear": 2.0,
+      "section": "s100",
+      "section_phi_index": 2,
+      "render": {
+        "baseline": {
+          "depth": {
+            "rendered": 201699,
+            "degraded": 201699,
+            "dropped": 0,
+            "false_return": 0
+          },
+          "lidar": {
+            "rendered": 7983,
+            "degraded": 7983,
+            "dropped": 0,
+            "false_return": 0
+          }
+        },
+        "current": {
+          "depth": {
+            "rendered": 200049,
+            "degraded": 200049,
+            "dropped": 0,
+            "false_return": 0
+          },
+          "lidar": {
+            "rendered": 7911,
+            "degraded": 7911,
+            "dropped": 0,
+            "false_return": 0
+          }
+        }
+      },
+      "filter": {
+        "baseline": {
+          "depth": {
+            "input_finite": 201699,
+            "kept": 195351,
+            "outlier": 6348,
+            "low_support": 0,
+            "invalid": 489501,
+            "foreground": 0,
+            "retained": 195351,
+            "deleted_fraction": 0.03147263992384692,
+            "support2_rays": 6348,
+            "support3_rays": 60885,
+            "std_before_median": 0.010944883906134293,
+            "std_after_median": 0.00944351178412052,
+            "pipeline_sigma_median": 0.006556283612395424,
+            "noise_ratio": 1.6693731621740258
+          },
+          "lidar": {
+            "input_finite": 7983,
+            "kept": 7706,
+            "outlier": 277,
+            "low_support": 0,
+            "invalid": 139473,
+            "foreground": 0,
+            "retained": 7706,
+            "deleted_fraction": 0.03469873481147438,
+            "support2_rays": 277,
+            "support3_rays": 2384,
+            "std_before_median": 0.051718921309181785,
+            "std_after_median": 0.04417724342718895,
+            "pipeline_sigma_median": 0.03,
+            "noise_ratio": 1.7239640436393928
+          }
+        },
+        "current": {
+          "depth": {
+            "input_finite": 200049,
+            "kept": 193815,
+            "outlier": 6234,
+            "low_support": 0,
+            "invalid": 491151,
+            "foreground": 941,
+            "retained": 192874,
+            "deleted_fraction": 0.031162365220520974,
+            "support2_rays": 6234,
+            "support3_rays": 60449,
+            "std_before_median": 0.011672261575437718,
+            "std_after_median": 0.010094013997201,
+            "pipeline_sigma_median": 0.00707046720338772,
+            "noise_ratio": 1.6508472834503933
+          },
+          "lidar": {
+            "input_finite": 7911,
+            "kept": 7667,
+            "outlier": 244,
+            "low_support": 0,
+            "invalid": 139545,
+            "foreground": 80,
+            "retained": 7587,
+            "deleted_fraction": 0.030843129819239035,
+            "support2_rays": 244,
+            "support3_rays": 2393,
+            "std_before_median": 0.0490933916825293,
+            "std_after_median": 0.04262781849527736,
+            "pipeline_sigma_median": 0.03,
+            "noise_ratio": 1.6364463894176433
+          }
+        }
+      },
+      "map": {
+        "baseline": {
+          "reliable_grid": 2166,
+          "reliable_region": 1081,
+          "cells_with_points": 2500,
+          "points": 100818,
+          "count_median_region": 11.0,
+          "sigma_median_region": 0.02323658367547447,
+          "sigma_p90_region": 0.047840284085759695,
+          "term_std_region": {
+            "variance": 0.0014007890250981262,
+            "model_variance": 0.01483976509297576,
+            "disagreement": 0.015140843329795449,
+            "systematic": 0.0015
+          }
+        },
+        "current": {
+          "reliable_grid": 2042,
+          "reliable_region": 1038,
+          "cells_with_points": 2500,
+          "points": 99512,
+          "count_median_region": 11.0,
+          "sigma_median_region": 0.02568993115860893,
+          "sigma_p90_region": 0.04947934953485087,
+          "term_std_region": {
+            "variance": 0.0017615701679345838,
+            "model_variance": 0.01857745540885991,
+            "disagreement": 0.014850018825850499,
+            "systematic": 0.0015
+          }
+        }
+      },
+      "geometry": {
+        "baseline": {
+          "depth": {
+            "range_median": 0.8317900323539092,
+            "incidence_median": 0.9412189753668037
+          },
+          "lidar": {
+            "range_median": 1.3815425598051014,
+            "incidence_median": 0.8848081679042137
+          }
+        }
+      },
+      "cells": {
+        "region": 1264,
+        "known": 886,
+        "known_cached_row": null
+      },
+      "report_filtering": {
+        "depth": {
+          "input": 200049,
+          "retained": 192874,
+          "foreground": 941
+        },
+        "lidar": {
+          "input": 7911,
+          "retained": 7587,
+          "foreground": 80
+        }
+      },
+      "surface_match": true,
+      "wall_time_s": 31.7
+    },
+    {
+      "split": "test",
+      "scenario": "sc_test_002",
+      "wall": 22,
+      "level": "none",
+      "lighting": "dim",
+      "noise_gear": 1.0,
+      "section": "s100",
+      "section_phi_index": 2,
+      "render": {
+        "baseline": {
+          "depth": {
+            "rendered": 201699,
+            "degraded": 197673,
+            "dropped": 4026,
+            "false_return": 0
+          },
+          "lidar": {
+            "rendered": 7983,
+            "degraded": 7983,
+            "dropped": 0,
+            "false_return": 0
+          }
+        },
+        "current": {
+          "depth": {
+            "rendered": 200049,
+            "degraded": 195995,
+            "dropped": 4054,
+            "false_return": 0
+          },
+          "lidar": {
+            "rendered": 7911,
+            "degraded": 7911,
+            "dropped": 0,
+            "false_return": 0
+          }
+        }
+      },
+      "filter": {
+        "baseline": {
+          "depth": {
+            "input_finite": 197673,
+            "kept": 185751,
+            "outlier": 11835,
+            "low_support": 87,
+            "invalid": 493527,
+            "foreground": 0,
+            "retained": 185751,
+            "deleted_fraction": 0.06031172694298159,
+            "support2_rays": 15684,
+            "support3_rays": 51461,
+            "std_before_median": 0.017600405802364116,
+            "std_after_median": 0.013101693994828098,
+            "pipeline_sigma_median": 0.0065609816203275,
+            "noise_ratio": 2.6825872744154355
+          },
+          "lidar": {
+            "input_finite": 7983,
+            "kept": 7973,
+            "outlier": 10,
+            "low_support": 0,
+            "invalid": 139473,
+            "foreground": 0,
+            "retained": 7973,
+            "deleted_fraction": 0.0012526619065514218,
+            "support2_rays": 10,
+            "support3_rays": 2651,
+            "std_before_median": 0.02478915019085448,
+            "std_after_median": 0.02467537369290921,
+            "pipeline_sigma_median": 0.03,
+            "noise_ratio": 0.826305006361816
+          }
+        },
+        "current": {
+          "depth": {
+            "input_finite": 195995,
+            "kept": 184311,
+            "outlier": 11587,
+            "low_support": 97,
+            "invalid": 495205,
+            "foreground": 3642,
+            "retained": 180669,
+            "deleted_fraction": 0.059613765657287175,
+            "support2_rays": 15441,
+            "support3_rays": 51143,
+            "std_before_median": 0.01859265480497671,
+            "std_after_median": 0.013753722512769564,
+            "pipeline_sigma_median": 0.007057363880389359,
+            "noise_ratio": 2.6345042029986616
+          },
+          "lidar": {
+            "input_finite": 7911,
+            "kept": 7902,
+            "outlier": 9,
+            "low_support": 0,
+            "invalid": 139545,
+            "foreground": 0,
+            "retained": 7902,
+            "deleted_fraction": 0.0011376564277588168,
+            "support2_rays": 9,
+            "support3_rays": 2628,
+            "std_before_median": 0.024880386810433853,
+            "std_after_median": 0.024751379306065722,
+            "pipeline_sigma_median": 0.03,
+            "noise_ratio": 0.8293462270144618
+          }
+        }
+      },
+      "map": {
+        "baseline": {
+          "reliable_grid": 2430,
+          "reliable_region": 1235,
+          "cells_with_points": 2500,
+          "points": 96412,
+          "count_median_region": 11.0,
+          "sigma_median_region": 0.027167665177424874,
+          "sigma_p90_region": 0.03430309489606222,
+          "term_std_region": {
+            "variance": 0.0018772088694698087,
+            "model_variance": 0.022924105827708124,
+            "disagreement": 0.012560664625851935,
+            "systematic": 0.0015
+          }
+        },
+        "current": {
+          "reliable_grid": 1994,
+          "reliable_region": 1052,
+          "cells_with_points": 2500,
+          "points": 92415,
+          "count_median_region": 11.0,
+          "sigma_median_region": 0.03268695574154469,
+          "sigma_p90_region": 0.042744419782475125,
+          "term_std_region": {
+            "variance": 0.002317319520962368,
+            "model_variance": 0.02828147166293692,
+            "disagreement": 0.014615313257162714,
+            "systematic": 0.0015
+          }
+        }
+      },
+      "geometry": {
+        "baseline": {
+          "depth": {
+            "range_median": 0.831893802059368,
+            "incidence_median": 0.941231912622553
+          },
+          "lidar": {
+            "range_median": 1.3767848857272145,
+            "incidence_median": 0.8848665456837917
+          }
+        }
+      },
+      "cells": {
+        "region": 1264,
+        "known": 1023,
+        "known_cached_row": null
+      },
+      "report_filtering": {
+        "depth": {
+          "input": 195995,
+          "retained": 180669,
+          "foreground": 3642
+        },
+        "lidar": {
+          "input": 7911,
+          "retained": 7902,
+          "foreground": 0
+        }
+      },
+      "surface_match": true,
+      "wall_time_s": 31.7
+    },
+    {
+      "split": "test",
+      "scenario": "sc_test_002",
+      "wall": 22,
+      "level": "none",
+      "lighting": "dim",
+      "noise_gear": 2.0,
+      "section": "s100",
+      "section_phi_index": 2,
+      "render": {
+        "baseline": {
+          "depth": {
+            "rendered": 201699,
+            "degraded": 197673,
+            "dropped": 4026,
+            "false_return": 0
+          },
+          "lidar": {
+            "rendered": 7983,
+            "degraded": 7983,
+            "dropped": 0,
+            "false_return": 0
+          }
+        },
+        "current": {
+          "depth": {
+            "rendered": 200049,
+            "degraded": 195995,
+            "dropped": 4054,
+            "false_return": 0
+          },
+          "lidar": {
+            "rendered": 7911,
+            "degraded": 7911,
+            "dropped": 0,
+            "false_return": 0
+          }
+        }
+      },
+      "filter": {
+        "baseline": {
+          "depth": {
+            "input_finite": 197673,
+            "kept": 181280,
+            "outlier": 16306,
+            "low_support": 87,
+            "invalid": 493527,
+            "foreground": 0,
+            "retained": 181280,
+            "deleted_fraction": 0.08292988926155823,
+            "support2_rays": 20155,
+            "support3_rays": 46990,
+            "std_before_median": 0.03520079077331609,
+            "std_after_median": 0.025352006172917756,
+            "pipeline_sigma_median": 0.006560526134581455,
+            "noise_ratio": 5.365543868161392
+          },
+          "lidar": {
+            "input_finite": 7983,
+            "kept": 7729,
+            "outlier": 254,
+            "low_support": 0,
+            "invalid": 139473,
+            "foreground": 0,
+            "retained": 7729,
+            "deleted_fraction": 0.031817612426406114,
+            "support2_rays": 254,
+            "support3_rays": 2407,
+            "std_before_median": 0.04957839491235684,
+            "std_after_median": 0.04311596572567041,
+            "pipeline_sigma_median": 0.03,
+            "noise_ratio": 1.6526131637452282
+          }
+        },
+        "current": {
+          "depth": {
+            "input_finite": 195995,
+            "kept": 179713,
+            "outlier": 16185,
+            "low_support": 97,
+            "invalid": 495205,
+            "foreground": 11367,
+            "retained": 168346,
+            "deleted_fraction": 0.0830735477945866,
+            "support2_rays": 20039,
+            "support3_rays": 46545,
+            "std_before_median": 0.03718532609062211,
+            "std_after_median": 0.02645895522583013,
+            "pipeline_sigma_median": 0.007012752350888994,
+            "noise_ratio": 5.3025294820097555
+          },
+          "lidar": {
+            "input_finite": 7911,
+            "kept": 7648,
+            "outlier": 263,
+            "low_support": 0,
+            "invalid": 139545,
+            "foreground": 66,
+            "retained": 7582,
+            "deleted_fraction": 0.033244848944507646,
+            "support2_rays": 263,
+            "support3_rays": 2374,
+            "std_before_median": 0.049760773490807396,
+            "std_after_median": 0.04289954649892709,
+            "pipeline_sigma_median": 0.03,
+            "noise_ratio": 1.65869244969358
+          }
+        }
+      },
+      "map": {
+        "baseline": {
+          "reliable_grid": 106,
+          "reliable_region": 48,
+          "cells_with_points": 2500,
+          "points": 94845,
+          "count_median_region": 11.0,
+          "sigma_median_region": 0.05547311978299089,
+          "sigma_p90_region": 0.06823666497823166,
+          "term_std_region": {
+            "variance": 0.0029337275000991285,
+            "model_variance": 0.04679908044948485,
+            "disagreement": 0.026536369389328428,
+            "systematic": 0.0015
+          }
+        },
+        "current": {
+          "reliable_grid": 154,
+          "reliable_region": 13,
+          "cells_with_points": 2500,
+          "points": 82739,
+          "count_median_region": 10.0,
+          "sigma_median_region": 0.062145337392998976,
+          "sigma_p90_region": 0.0785564257137593,
+          "term_std_region": {
+            "variance": 0.003405560787542097,
+            "model_variance": 0.05327585887035334,
+            "disagreement": 0.029742366792134853,
+            "systematic": 0.0015
+          }
+        }
+      },
+      "geometry": {
+        "baseline": {
+          "depth": {
+            "range_median": 0.8324548171306767,
+            "incidence_median": 0.9412257725008671
+          },
+          "lidar": {
+            "range_median": 1.3816815886200182,
+            "incidence_median": 0.8847025432998354
+          }
+        }
+      },
+      "cells": {
+        "region": 1264,
+        "known": 0,
+        "known_cached_row": null
+      },
+      "report_filtering": {
+        "depth": {
+          "input": 195995,
+          "retained": 168346,
+          "foreground": 11367
+        },
+        "lidar": {
+          "input": 7911,
+          "retained": 7582,
+          "foreground": 66
+        }
+      },
+      "surface_match": true,
+      "wall_time_s": 30.9
+    },
+    {
+      "split": "test",
+      "scenario": "sc_test_002",
+      "wall": 22,
+      "level": "high",
+      "lighting": "normal",
+      "noise_gear": 1.0,
+      "section": "s100",
+      "section_phi_index": 2,
+      "render": {
+        "baseline": {
+          "depth": {
+            "rendered": 201699,
+            "degraded": 88688,
+            "dropped": 113011,
+            "false_return": 8808
+          },
+          "lidar": {
+            "rendered": 7983,
+            "degraded": 2096,
+            "dropped": 5887,
+            "false_return": 319
+          }
+        },
+        "current": {
+          "depth": {
+            "rendered": 200049,
+            "degraded": 86309,
+            "dropped": 113740,
+            "false_return": 8950
+          },
+          "lidar": {
+            "rendered": 7911,
+            "degraded": 1949,
+            "dropped": 5962,
+            "false_return": 307
+          }
+        }
+      },
+      "filter": {
+        "baseline": {
+          "depth": {
+            "input_finite": 88688,
+            "kept": 59428,
+            "outlier": 1505,
+            "low_support": 27755,
+            "invalid": 602512,
+            "foreground": 0,
+            "retained": 59428,
+            "deleted_fraction": 0.3299206206025618,
+            "support2_rays": 23411,
+            "support3_rays": 4202,
+            "std_before_median": 0.010428007359486876,
+            "std_after_median": 0.008261227681213963,
+            "pipeline_sigma_median": 0.006455019701520846,
+            "noise_ratio": 1.6154880762067956
+          },
+          "lidar": {
+            "input_finite": 2096,
+            "kept": 921,
+            "outlier": 11,
+            "low_support": 1164,
+            "invalid": 145360,
+            "foreground": 0,
+            "retained": 921,
+            "deleted_fraction": 0.5605916030534351,
+            "support2_rays": 408,
+            "support3_rays": 35,
+            "std_before_median": 0.0539470127286218,
+            "std_after_median": 0.053704195706609,
+            "pipeline_sigma_median": 0.03,
+            "noise_ratio": 1.7982337576207266
+          }
+        },
+        "current": {
+          "depth": {
+            "input_finite": 86309,
+            "kept": 56941,
+            "outlier": 1443,
+            "low_support": 27925,
+            "invalid": 604891,
+            "foreground": 1100,
+            "retained": 55841,
+            "deleted_fraction": 0.34026578919927236,
+            "support2_rays": 22616,
+            "support3_rays": 3903,
+            "std_before_median": 0.011433107540548883,
+            "std_after_median": 0.008955024978796121,
+            "pipeline_sigma_median": 0.006920589425768868,
+            "noise_ratio": 1.652042454357662
+          },
+          "lidar": {
+            "input_finite": 1949,
+            "kept": 817,
+            "outlier": 14,
+            "low_support": 1118,
+            "invalid": 145507,
+            "foreground": 17,
+            "retained": 800,
+            "deleted_fraction": 0.5808106721395587,
+            "support2_rays": 371,
+            "support3_rays": 25,
+            "std_before_median": 0.07078522449804753,
+            "std_after_median": 0.06278113093335355,
+            "pipeline_sigma_median": 0.03,
+            "noise_ratio": 2.359507483268251
+          }
+        }
+      },
+      "map": {
+        "baseline": {
+          "reliable_grid": 2011,
+          "reliable_region": 1009,
+          "cells_with_points": 2500,
+          "points": 29815,
+          "count_median_region": 7.0,
+          "sigma_median_region": 0.014510252128270874,
+          "sigma_p90_region": 0.07957922785309399,
+          "term_std_region": {
+            "variance": 0.0019817346611473233,
+            "model_variance": 0.009934993176023263,
+            "disagreement": 0.008926525393635708,
+            "systematic": 0.0015
+          }
+        },
+        "current": {
+          "reliable_grid": 2413,
+          "reliable_region": 1205,
+          "cells_with_points": 2500,
+          "points": 26576,
+          "count_median_region": 6.0,
+          "sigma_median_region": 0.015377391670856128,
+          "sigma_p90_region": 0.02863560504240608,
+          "term_std_region": {
+            "variance": 0.002704101179672417,
+            "model_variance": 0.009247907554042187,
+            "disagreement": 0.009969816373414781,
+            "systematic": 0.0015
+          }
+        }
+      },
+      "geometry": {
+        "baseline": {
+          "depth": {
+            "range_median": 0.8229069704650007,
+            "incidence_median": 0.9432730346512183
+          },
+          "lidar": {
+            "range_median": 1.3496878397247238,
+            "incidence_median": 0.8884489362428077
+          }
+        }
+      },
+      "cells": {
+        "region": 1264,
+        "known": 958,
+        "known_cached_row": null
+      },
+      "report_filtering": {
+        "depth": {
+          "input": 86309,
+          "retained": 55841,
+          "foreground": 1100
+        },
+        "lidar": {
+          "input": 1949,
+          "retained": 800,
+          "foreground": 17
+        }
+      },
+      "surface_match": true,
+      "wall_time_s": 20.9
+    },
+    {
+      "split": "test",
+      "scenario": "sc_test_002",
+      "wall": 22,
+      "level": "high",
+      "lighting": "normal",
+      "noise_gear": 2.0,
+      "section": "s100",
+      "section_phi_index": 2,
+      "render": {
+        "baseline": {
+          "depth": {
+            "rendered": 201699,
+            "degraded": 88688,
+            "dropped": 113011,
+            "false_return": 8808
+          },
+          "lidar": {
+            "rendered": 7983,
+            "degraded": 2096,
+            "dropped": 5887,
+            "false_return": 319
+          }
+        },
+        "current": {
+          "depth": {
+            "rendered": 200049,
+            "degraded": 86309,
+            "dropped": 113740,
+            "false_return": 8950
+          },
+          "lidar": {
+            "rendered": 7911,
+            "degraded": 1949,
+            "dropped": 5962,
+            "false_return": 307
+          }
+        }
+      },
+      "filter": {
+        "baseline": {
+          "depth": {
+            "input_finite": 88688,
+            "kept": 58952,
+            "outlier": 1981,
+            "low_support": 27755,
+            "invalid": 602512,
+            "foreground": 0,
+            "retained": 58952,
+            "deleted_fraction": 0.3352877503157135,
+            "support2_rays": 23887,
+            "support3_rays": 3726,
+            "std_before_median": 0.02073301375197276,
+            "std_after_median": 0.015827490056675636,
+            "pipeline_sigma_median": 0.00644632636070075,
+            "noise_ratio": 3.2162525742365564
+          },
+          "lidar": {
+            "input_finite": 2096,
+            "kept": 923,
+            "outlier": 9,
+            "low_support": 1164,
+            "invalid": 145360,
+            "foreground": 0,
+            "retained": 923,
+            "deleted_fraction": 0.5596374045801527,
+            "support2_rays": 406,
+            "support3_rays": 37,
+            "std_before_median": 0.1078940340041332,
+            "std_after_median": 0.10219009107620414,
+            "pipeline_sigma_median": 0.03,
+            "noise_ratio": 3.5964678001377735
+          }
+        },
+        "current": {
+          "depth": {
+            "input_finite": 86309,
+            "kept": 56509,
+            "outlier": 1875,
+            "low_support": 27925,
+            "invalid": 604891,
+            "foreground": 2028,
+            "retained": 54481,
+            "deleted_fraction": 0.34527106095540444,
+            "support2_rays": 23048,
+            "support3_rays": 3471,
+            "std_before_median": 0.0226441845057214,
+            "std_after_median": 0.017192819747965247,
+            "pipeline_sigma_median": 0.00690267806855868,
+            "noise_ratio": 3.280492626313317
+          },
+          "lidar": {
+            "input_finite": 1949,
+            "kept": 813,
+            "outlier": 18,
+            "low_support": 1118,
+            "invalid": 145507,
+            "foreground": 66,
+            "retained": 747,
+            "deleted_fraction": 0.5828630066700872,
+            "support2_rays": 375,
+            "support3_rays": 21,
+            "std_before_median": 0.14157038734771643,
+            "std_after_median": 0.12131913354038971,
+            "pipeline_sigma_median": 0.03,
+            "noise_ratio": 4.719012911590548
+          }
+        }
+      },
+      "map": {
+        "baseline": {
+          "reliable_grid": 1767,
+          "reliable_region": 864,
+          "cells_with_points": 2500,
+          "points": 29554,
+          "count_median_region": 7.0,
+          "sigma_median_region": 0.02847540903849999,
+          "sigma_p90_region": 0.08809878300543424,
+          "term_std_region": {
+            "variance": 0.002390861488470424,
+            "model_variance": 0.019947136076920436,
+            "disagreement": 0.017640552665676525,
+            "systematic": 0.0015
+          }
+        },
+        "current": {
+          "reliable_grid": 1964,
+          "reliable_region": 995,
+          "cells_with_points": 2500,
+          "points": 25424,
+          "count_median_region": 6.0,
+          "sigma_median_region": 0.029765744311876154,
+          "sigma_p90_region": 0.04732948166694958,
+          "term_std_region": {
+            "variance": 0.003174825203275984,
+            "model_variance": 0.018810141255923295,
+            "disagreement": 0.01960499362902949,
+            "systematic": 0.0015
+          }
+        }
+      },
+      "geometry": {
+        "baseline": {
+          "depth": {
+            "range_median": 0.8225805667473645,
+            "incidence_median": 0.94327119744302
+          },
+          "lidar": {
+            "range_median": 1.3421128384623828,
+            "incidence_median": 0.8883968910495907
+          }
+        }
+      },
+      "cells": {
+        "region": 1264,
+        "known": 688,
+        "known_cached_row": null
+      },
+      "report_filtering": {
+        "depth": {
+          "input": 86309,
+          "retained": 54481,
+          "foreground": 2028
+        },
+        "lidar": {
+          "input": 1949,
+          "retained": 747,
+          "foreground": 66
+        }
+      },
+      "surface_match": true,
+      "wall_time_s": 20.6
+    },
+    {
+      "split": "test",
+      "scenario": "sc_test_002",
+      "wall": 22,
+      "level": "high",
+      "lighting": "dim",
+      "noise_gear": 1.0,
+      "section": "s100",
+      "section_phi_index": 2,
+      "render": {
+        "baseline": {
+          "depth": {
+            "rendered": 201699,
+            "degraded": 87325,
+            "dropped": 114374,
+            "false_return": 9023
+          },
+          "lidar": {
+            "rendered": 7983,
+            "degraded": 2117,
+            "dropped": 5866,
+            "false_return": 329
+          }
+        },
+        "current": {
+          "depth": {
+            "rendered": 200049,
+            "degraded": 84522,
+            "dropped": 115527,
+            "false_return": 8779
+          },
+          "lidar": {
+            "rendered": 7911,
+            "degraded": 1952,
+            "dropped": 5959,
+            "false_return": 281
+          }
+        }
+      },
+      "filter": {
+        "baseline": {
+          "depth": {
+            "input_finite": 87325,
+            "kept": 57063,
+            "outlier": 2114,
+            "low_support": 28148,
+            "invalid": 603875,
+            "foreground": 0,
+            "retained": 57063,
+            "deleted_fraction": 0.34654451760664184,
+            "support2_rays": 23397,
+            "support3_rays": 3423,
+            "std_before_median": 0.033592043566976565,
+            "std_after_median": 0.025276857684489812,
+            "pipeline_sigma_median": 0.0064174293226306215,
+            "noise_ratio": 5.2345015236111045
+          },
+          "lidar": {
+            "input_finite": 2117,
+            "kept": 971,
+            "outlier": 14,
+            "low_support": 1132,
+            "invalid": 145339,
+            "foreground": 0,
+            "retained": 971,
+            "deleted_fraction": 0.5413320736891828,
+            "support2_rays": 436,
+            "support3_rays": 33,
+            "std_before_median": 0.06935685227838462,
+            "std_after_median": 0.05628972700160697,
+            "pipeline_sigma_median": 0.03,
+            "noise_ratio": 2.311895075946154
+          }
+        },
+        "current": {
+          "depth": {
+            "input_finite": 84522,
+            "kept": 54614,
+            "outlier": 1837,
+            "low_support": 28071,
+            "invalid": 606678,
+            "foreground": 3280,
+            "retained": 51334,
+            "deleted_fraction": 0.3538487021130593,
+            "support2_rays": 22573,
+            "support3_rays": 3156,
+            "std_before_median": 0.03580121873885582,
+            "std_after_median": 0.027427165683445595,
+            "pipeline_sigma_median": 0.006857829666902014,
+            "noise_ratio": 5.220488183257666
+          },
+          "lidar": {
+            "input_finite": 1952,
+            "kept": 804,
+            "outlier": 17,
+            "low_support": 1131,
+            "invalid": 145504,
+            "foreground": 18,
+            "retained": 786,
+            "deleted_fraction": 0.5881147540983607,
+            "support2_rays": 348,
+            "support3_rays": 36,
+            "std_before_median": 0.06560569202585488,
+            "std_after_median": 0.05561859055734805,
+            "pipeline_sigma_median": 0.03,
+            "noise_ratio": 2.1868564008618296
+          }
+        }
+      },
+      "map": {
+        "baseline": {
+          "reliable_grid": 1078,
+          "reliable_region": 535,
+          "cells_with_points": 2500,
+          "points": 29227,
+          "count_median_region": 7.0,
+          "sigma_median_region": 0.04284144267705511,
+          "sigma_p90_region": 0.09304674728245624,
+          "term_std_region": {
+            "variance": 0.002842599591092507,
+            "model_variance": 0.03092975622782116,
+            "disagreement": 0.027191123137365956,
+            "systematic": 0.0015
+          }
+        },
+        "current": {
+          "reliable_grid": 1106,
+          "reliable_region": 506,
+          "cells_with_points": 2498,
+          "points": 23467,
+          "count_median_region": 6.0,
+          "sigma_median_region": 0.04391486416821724,
+          "sigma_p90_region": 0.06334757088785314,
+          "term_std_region": {
+            "variance": 0.0036572938024599638,
+            "model_variance": 0.027785391507274798,
+            "disagreement": 0.030167220476078154,
+            "systematic": 0.0015
+          }
+        }
+      },
+      "geometry": {
+        "baseline": {
+          "depth": {
+            "range_median": 0.8217486311573923,
+            "incidence_median": 0.9432043840923559
+          },
+          "lidar": {
+            "range_median": 1.3509990730165817,
+            "incidence_median": 0.8872648109223961
+          }
+        }
+      },
+      "cells": {
+        "region": 1264,
+        "known": 211,
+        "known_cached_row": null
+      },
+      "report_filtering": {
+        "depth": {
+          "input": 84522,
+          "retained": 51334,
+          "foreground": 3280
+        },
+        "lidar": {
+          "input": 1952,
+          "retained": 786,
+          "foreground": 18
+        }
+      },
+      "surface_match": true,
+      "wall_time_s": 19.3
+    },
+    {
+      "split": "test",
+      "scenario": "sc_test_002",
+      "wall": 22,
+      "level": "high",
+      "lighting": "dim",
+      "noise_gear": 2.0,
+      "section": "s100",
+      "section_phi_index": 2,
+      "render": {
+        "baseline": {
+          "depth": {
+            "rendered": 201699,
+            "degraded": 87325,
+            "dropped": 114374,
+            "false_return": 9023
+          },
+          "lidar": {
+            "rendered": 7983,
+            "degraded": 2117,
+            "dropped": 5866,
+            "false_return": 329
+          }
+        },
+        "current": {
+          "depth": {
+            "rendered": 200049,
+            "degraded": 84522,
+            "dropped": 115527,
+            "false_return": 8779
+          },
+          "lidar": {
+            "rendered": 7911,
+            "degraded": 1952,
+            "dropped": 5959,
+            "false_return": 281
+          }
+        }
+      },
+      "filter": {
+        "baseline": {
+          "depth": {
+            "input_finite": 87325,
+            "kept": 57182,
+            "outlier": 1995,
+            "low_support": 28148,
+            "invalid": 603875,
+            "foreground": 0,
+            "retained": 57182,
+            "deleted_fraction": 0.3451817921557401,
+            "support2_rays": 23278,
+            "support3_rays": 3542,
+            "std_before_median": 0.06579955280555339,
+            "std_after_median": 0.04949595001981377,
+            "pipeline_sigma_median": 0.00634710863524273,
+            "noise_ratio": 10.366854671463653
+          },
+          "lidar": {
+            "input_finite": 2117,
+            "kept": 975,
+            "outlier": 10,
+            "low_support": 1132,
+            "invalid": 145339,
+            "foreground": 0,
+            "retained": 975,
+            "deleted_fraction": 0.5394426074633916,
+            "support2_rays": 432,
+            "support3_rays": 37,
+            "std_before_median": 0.10937625486707359,
+            "std_after_median": 0.10937625486707359,
+            "pipeline_sigma_median": 0.03,
+            "noise_ratio": 3.6458751622357863
+          }
+        },
+        "current": {
+          "depth": {
+            "input_finite": 84522,
+            "kept": 54706,
+            "outlier": 1745,
+            "low_support": 28071,
+            "invalid": 606678,
+            "foreground": 6240,
+            "retained": 48466,
+            "deleted_fraction": 0.3527602281062919,
+            "support2_rays": 22481,
+            "support3_rays": 3248,
+            "std_before_median": 0.07010113599169206,
+            "std_after_median": 0.05384558750539337,
+            "pipeline_sigma_median": 0.006739585784692322,
+            "noise_ratio": 10.401401247968883
+          },
+          "lidar": {
+            "input_finite": 1952,
+            "kept": 801,
+            "outlier": 20,
+            "low_support": 1131,
+            "invalid": 145504,
+            "foreground": 54,
+            "retained": 747,
+            "deleted_fraction": 0.5896516393442623,
+            "support2_rays": 351,
+            "support3_rays": 33,
+            "std_before_median": 0.13121125823676058,
+            "std_after_median": 0.10359328315053486,
+            "pipeline_sigma_median": 0.03,
+            "noise_ratio": 4.373708607892019
+          }
+        }
+      },
+      "map": {
+        "baseline": {
+          "reliable_grid": 71,
+          "reliable_region": 32,
+          "cells_with_points": 2500,
+          "points": 29530,
+          "count_median_region": 7.0,
+          "sigma_median_region": 0.08308069081208247,
+          "sigma_p90_region": 0.12397647039160806,
+          "term_std_region": {
+            "variance": 0.0035318622641671658,
+            "model_variance": 0.06055448473027984,
+            "disagreement": 0.054088121857111315,
+            "systematic": 0.0015
+          }
+        },
+        "current": {
+          "reliable_grid": 293,
+          "reliable_region": 109,
+          "cells_with_points": 2499,
+          "points": 20566,
+          "count_median_region": 5.0,
+          "sigma_median_region": 0.07054657396821754,
+          "sigma_p90_region": 0.10547280985714215,
+          "term_std_region": {
+            "variance": 0.004328002529651655,
+            "model_variance": 0.041788400877214624,
+            "disagreement": 0.04964511229652671,
+            "systematic": 0.0015
+          }
+        }
+      },
+      "geometry": {
+        "baseline": {
+          "depth": {
+            "range_median": 0.8192058288991908,
+            "incidence_median": 0.9432398718238638
+          },
+          "lidar": {
+            "range_median": 1.3439108276713907,
+            "incidence_median": 0.8854559802687653
+          }
+        }
+      },
+      "cells": {
+        "region": 1264,
+        "known": 1,
+        "known_cached_row": null
+      },
+      "report_filtering": {
+        "depth": {
+          "input": 84522,
+          "retained": 48466,
+          "foreground": 6240
+        },
+        "lidar": {
+          "input": 1952,
+          "retained": 747,
+          "foreground": 54
+        }
+      },
+      "surface_match": true,
+      "wall_time_s": 18.3
+    },
+    {
+      "split": "val",
+      "scenario": "sc_val_000",
+      "wall": 30,
+      "level": "none",
+      "lighting": "normal",
+      "noise_gear": 1.0,
+      "section": "s100",
+      "section_phi_index": 2,
+      "render": {
+        "baseline": {
+          "depth": {
+            "rendered": 191235,
+            "degraded": 191235,
+            "dropped": 0,
+            "false_return": 0
+          },
+          "lidar": {
+            "rendered": 7749,
+            "degraded": 7749,
+            "dropped": 0,
+            "false_return": 0
+          }
+        },
+        "current": {
+          "depth": {
+            "rendered": 189720,
+            "degraded": 189720,
+            "dropped": 0,
+            "false_return": 0
+          },
+          "lidar": {
+            "rendered": 7731,
+            "degraded": 7731,
+            "dropped": 0,
+            "false_return": 0
+          }
+        }
+      },
+      "filter": {
+        "baseline": {
+          "depth": {
+            "input_finite": 191235,
+            "kept": 191011,
+            "outlier": 224,
+            "low_support": 0,
+            "invalid": 499965,
+            "foreground": 0,
+            "retained": 191011,
+            "deleted_fraction": 0.0011713336993751143,
+            "support2_rays": 224,
+            "support3_rays": 63521,
+            "std_before_median": 0.006151142052139525,
+            "std_after_median": 0.006118075744997645,
+            "pipeline_sigma_median": 0.007442312560730435,
+            "noise_ratio": 0.8265095025162198
+          },
+          "lidar": {
+            "input_finite": 7749,
+            "kept": 7738,
+            "outlier": 11,
+            "low_support": 0,
+            "invalid": 139707,
+            "foreground": 0,
+            "retained": 7738,
+            "deleted_fraction": 0.0014195380049038585,
+            "support2_rays": 11,
+            "support3_rays": 2572,
+            "std_before_median": 0.024092066729707765,
+            "std_after_median": 0.023957389260147562,
+            "pipeline_sigma_median": 0.03,
+            "noise_ratio": 0.8030688909902589
+          }
+        },
+        "current": {
+          "depth": {
+            "input_finite": 189720,
+            "kept": 189464,
+            "outlier": 256,
+            "low_support": 0,
+            "invalid": 501480,
+            "foreground": 16,
+            "retained": 189448,
+            "deleted_fraction": 0.0013493569470799072,
+            "support2_rays": 256,
+            "support3_rays": 62984,
+            "std_before_median": 0.006442668779870387,
+            "std_after_median": 0.006407195901760081,
+            "pipeline_sigma_median": 0.007812901960080953,
+            "noise_ratio": 0.8246191764325725
+          },
+          "lidar": {
+            "input_finite": 7731,
+            "kept": 7722,
+            "outlier": 9,
+            "low_support": 0,
+            "invalid": 139725,
+            "foreground": 0,
+            "retained": 7722,
+            "deleted_fraction": 0.0011641443538998836,
+            "support2_rays": 9,
+            "support3_rays": 2568,
+            "std_before_median": 0.024394330628873598,
+            "std_after_median": 0.02424274342664586,
+            "pipeline_sigma_median": 0.03,
+            "noise_ratio": 0.8131443542957866
+          }
+        }
+      },
+      "map": {
+        "baseline": {
+          "reliable_grid": 2495,
+          "reliable_region": 1260,
+          "cells_with_points": 2500,
+          "points": 93113,
+          "count_median_region": 10.0,
+          "sigma_median_region": 0.01309897809157289,
+          "sigma_p90_region": 0.022099351316711743,
+          "term_std_region": {
+            "variance": 0.0013412877659785619,
+            "model_variance": 0.00951907949898246,
+            "disagreement": 0.0080505361078656,
+            "systematic": 0.0015
+          }
+        },
+        "current": {
+          "reliable_grid": 2487,
+          "reliable_region": 1263,
+          "cells_with_points": 2500,
+          "points": 92251,
+          "count_median_region": 10.0,
+          "sigma_median_region": 0.015216430256668745,
+          "sigma_p90_region": 0.023260115522653498,
+          "term_std_region": {
+            "variance": 0.0016699336585070696,
+            "model_variance": 0.011083154794302245,
+            "disagreement": 0.008561667271900015,
+            "systematic": 0.0015
+          }
+        }
+      },
+      "geometry": {
+        "baseline": {
+          "depth": {
+            "range_median": 0.8840164867920218,
+            "incidence_median": 0.9409437781250574
+          },
+          "lidar": {
+            "range_median": 1.4527722918431596,
+            "incidence_median": 0.9385209424737798
+          }
+        }
+      },
+      "cells": {
+        "region": 1264,
+        "known": 1259,
+        "known_cached_row": null
+      },
+      "report_filtering": {
+        "depth": {
+          "input": 189720,
+          "retained": 189448,
+          "foreground": 16
+        },
+        "lidar": {
+          "input": 7731,
+          "retained": 7722,
+          "foreground": 0
+        }
+      },
+      "surface_match": true,
+      "wall_time_s": 31.6
+    },
+    {
+      "split": "val",
+      "scenario": "sc_val_000",
+      "wall": 30,
+      "level": "none",
+      "lighting": "normal",
+      "noise_gear": 2.0,
+      "section": "s100",
+      "section_phi_index": 2,
+      "render": {
+        "baseline": {
+          "depth": {
+            "rendered": 191235,
+            "degraded": 191235,
+            "dropped": 0,
+            "false_return": 0
+          },
+          "lidar": {
+            "rendered": 7749,
+            "degraded": 7749,
+            "dropped": 0,
+            "false_return": 0
+          }
+        },
+        "current": {
+          "depth": {
+            "rendered": 189720,
+            "degraded": 189720,
+            "dropped": 0,
+            "false_return": 0
+          },
+          "lidar": {
+            "rendered": 7731,
+            "degraded": 7731,
+            "dropped": 0,
+            "false_return": 0
+          }
+        }
+      },
+      "filter": {
+        "baseline": {
+          "depth": {
+            "input_finite": 191235,
+            "kept": 185230,
+            "outlier": 6005,
+            "low_support": 0,
+            "invalid": 499965,
+            "foreground": 0,
+            "retained": 185230,
+            "deleted_fraction": 0.03140115564619447,
+            "support2_rays": 6005,
+            "support3_rays": 57740,
+            "std_before_median": 0.012302312356945672,
+            "std_after_median": 0.010631302085967955,
+            "pipeline_sigma_median": 0.0074319691630796,
+            "noise_ratio": 1.6553233856325553
+          },
+          "lidar": {
+            "input_finite": 7749,
+            "kept": 7508,
+            "outlier": 241,
+            "low_support": 0,
+            "invalid": 139707,
+            "foreground": 0,
+            "retained": 7508,
+            "deleted_fraction": 0.031100787198348172,
+            "support2_rays": 241,
+            "support3_rays": 2342,
+            "std_before_median": 0.04818406722157308,
+            "std_after_median": 0.041705406352258785,
+            "pipeline_sigma_median": 0.03,
+            "noise_ratio": 1.6061355740524361
+          }
+        },
+        "current": {
+          "depth": {
+            "input_finite": 189720,
+            "kept": 183785,
+            "outlier": 5935,
+            "low_support": 0,
+            "invalid": 501480,
+            "foreground": 1072,
+            "retained": 182713,
+            "deleted_fraction": 0.03128294328484082,
+            "support2_rays": 5935,
+            "support3_rays": 57305,
+            "std_before_median": 0.012885326727581014,
+            "std_after_median": 0.011149895766567388,
+            "pipeline_sigma_median": 0.007807145304063082,
+            "noise_ratio": 1.6504530434287021
+          },
+          "lidar": {
+            "input_finite": 7731,
+            "kept": 7508,
+            "outlier": 223,
+            "low_support": 0,
+            "invalid": 139725,
+            "foreground": 76,
+            "retained": 7432,
+            "deleted_fraction": 0.028844910102186004,
+            "support2_rays": 223,
+            "support3_rays": 2354,
+            "std_before_median": 0.04878865829120911,
+            "std_after_median": 0.043518460759424234,
+            "pipeline_sigma_median": 0.03,
+            "noise_ratio": 1.6262886097069704
+          }
+        }
+      },
+      "map": {
+        "baseline": {
+          "reliable_grid": 2148,
+          "reliable_region": 1062,
+          "cells_with_points": 2500,
+          "points": 90331,
+          "count_median_region": 11.0,
+          "sigma_median_region": 0.026046930803668912,
+          "sigma_p90_region": 0.04421400824879528,
+          "term_std_region": {
+            "variance": 0.0017560413321772985,
+            "model_variance": 0.018053159773681986,
+            "disagreement": 0.01635864236190012,
+            "systematic": 0.0015
+          }
+        },
+        "current": {
+          "reliable_grid": 2049,
+          "reliable_region": 1073,
+          "cells_with_points": 2500,
+          "points": 88526,
+          "count_median_region": 10.0,
+          "sigma_median_region": 0.028771891692335967,
+          "sigma_p90_region": 0.04299483769730585,
+          "term_std_region": {
+            "variance": 0.002139496911315748,
+            "model_variance": 0.020927526031214838,
+            "disagreement": 0.01640678326656584,
+            "systematic": 0.0015
+          }
+        }
+      },
+      "geometry": {
+        "baseline": {
+          "depth": {
+            "range_median": 0.8836828255050704,
+            "incidence_median": 0.9409786712616006
+          },
+          "lidar": {
+            "range_median": 1.4515004895344805,
+            "incidence_median": 0.9384342192008628
+          }
+        }
+      },
+      "cells": {
+        "region": 1264,
+        "known": 897,
+        "known_cached_row": null
+      },
+      "report_filtering": {
+        "depth": {
+          "input": 189720,
+          "retained": 182713,
+          "foreground": 1072
+        },
+        "lidar": {
+          "input": 7731,
+          "retained": 7432,
+          "foreground": 76
+        }
+      },
+      "surface_match": true,
+      "wall_time_s": 31.4
+    },
+    {
+      "split": "val",
+      "scenario": "sc_val_000",
+      "wall": 30,
+      "level": "none",
+      "lighting": "dim",
+      "noise_gear": 1.0,
+      "section": "s100",
+      "section_phi_index": 2,
+      "render": {
+        "baseline": {
+          "depth": {
+            "rendered": 191235,
+            "degraded": 187438,
+            "dropped": 3797,
+            "false_return": 0
+          },
+          "lidar": {
+            "rendered": 7749,
+            "degraded": 7749,
+            "dropped": 0,
+            "false_return": 0
+          }
+        },
+        "current": {
+          "depth": {
+            "rendered": 189720,
+            "degraded": 185863,
+            "dropped": 3857,
+            "false_return": 0
+          },
+          "lidar": {
+            "rendered": 7731,
+            "degraded": 7731,
+            "dropped": 0,
+            "false_return": 0
+          }
+        }
+      },
+      "filter": {
+        "baseline": {
+          "depth": {
+            "input_finite": 187438,
+            "kept": 176093,
+            "outlier": 11269,
+            "low_support": 76,
+            "invalid": 503762,
+            "foreground": 0,
+            "retained": 176093,
+            "deleted_fraction": 0.06052668082245863,
+            "support2_rays": 14911,
+            "support3_rays": 48757,
+            "std_before_median": 0.01977968998385561,
+            "std_after_median": 0.01461490663712979,
+            "pipeline_sigma_median": 0.00742098696695304,
+            "noise_ratio": 2.6653718800394137
+          },
+          "lidar": {
+            "input_finite": 7749,
+            "kept": 7741,
+            "outlier": 8,
+            "low_support": 0,
+            "invalid": 139707,
+            "foreground": 0,
+            "retained": 7741,
+            "deleted_fraction": 0.0010323912762937152,
+            "support2_rays": 8,
+            "support3_rays": 2575,
+            "std_before_median": 0.024946114667838033,
+            "std_after_median": 0.02485041280495664,
+            "pipeline_sigma_median": 0.03,
+            "noise_ratio": 0.8315371555946012
+          }
+        },
+        "current": {
+          "depth": {
+            "input_finite": 185863,
+            "kept": 174626,
+            "outlier": 11167,
+            "low_support": 70,
+            "invalid": 505337,
+            "foreground": 3796,
+            "retained": 170830,
+            "deleted_fraction": 0.06045850976256705,
+            "support2_rays": 14878,
+            "support3_rays": 48290,
+            "std_before_median": 0.020650913768365677,
+            "std_after_median": 0.01532476099215713,
+            "pipeline_sigma_median": 0.007792807941459467,
+            "noise_ratio": 2.6499964997851717
+          },
+          "lidar": {
+            "input_finite": 7731,
+            "kept": 7722,
+            "outlier": 9,
+            "low_support": 0,
+            "invalid": 139725,
+            "foreground": 2,
+            "retained": 7720,
+            "deleted_fraction": 0.0011641443538998836,
+            "support2_rays": 9,
+            "support3_rays": 2568,
+            "std_before_median": 0.025528755597631493,
+            "std_after_median": 0.025371945401793262,
+            "pipeline_sigma_median": 0.03,
+            "noise_ratio": 0.8509585199210498
+          }
+        }
+      },
+      "map": {
+        "baseline": {
+          "reliable_grid": 2139,
+          "reliable_region": 1077,
+          "cells_with_points": 2500,
+          "points": 86487,
+          "count_median_region": 10.0,
+          "sigma_median_region": 0.03305962044666733,
+          "sigma_p90_region": 0.04183648953164441,
+          "term_std_region": {
+            "variance": 0.002343256287836902,
+            "model_variance": 0.02824349664250489,
+            "disagreement": 0.015229273106719232,
+            "systematic": 0.0015
+          }
+        },
+        "current": {
+          "reliable_grid": 1482,
+          "reliable_region": 753,
+          "cells_with_points": 2500,
+          "points": 81864,
+          "count_median_region": 10.0,
+          "sigma_median_region": 0.03811355979740462,
+          "sigma_p90_region": 0.05018289401319291,
+          "term_std_region": {
+            "variance": 0.002753568649243322,
+            "model_variance": 0.032859952649573795,
+            "disagreement": 0.018039237514282654,
+            "systematic": 0.0015
+          }
+        }
+      },
+      "geometry": {
+        "baseline": {
+          "depth": {
+            "range_median": 0.8836776301404661,
+            "incidence_median": 0.941120016224029
+          },
+          "lidar": {
+            "range_median": 1.4526826005147342,
+            "incidence_median": 0.938567613707389
+          }
+        }
+      },
+      "cells": {
+        "region": 1264,
+        "known": 656,
+        "known_cached_row": null
+      },
+      "report_filtering": {
+        "depth": {
+          "input": 185863,
+          "retained": 170830,
+          "foreground": 3796
+        },
+        "lidar": {
+          "input": 7731,
+          "retained": 7720,
+          "foreground": 2
+        }
+      },
+      "surface_match": true,
+      "wall_time_s": 31.3
+    },
+    {
+      "split": "val",
+      "scenario": "sc_val_000",
+      "wall": 30,
+      "level": "none",
+      "lighting": "dim",
+      "noise_gear": 2.0,
+      "section": "s100",
+      "section_phi_index": 2,
+      "render": {
+        "baseline": {
+          "depth": {
+            "rendered": 191235,
+            "degraded": 187438,
+            "dropped": 3797,
+            "false_return": 0
+          },
+          "lidar": {
+            "rendered": 7749,
+            "degraded": 7749,
+            "dropped": 0,
+            "false_return": 0
+          }
+        },
+        "current": {
+          "depth": {
+            "rendered": 189720,
+            "degraded": 185863,
+            "dropped": 3857,
+            "false_return": 0
+          },
+          "lidar": {
+            "rendered": 7731,
+            "degraded": 7731,
+            "dropped": 0,
+            "false_return": 0
+          }
+        }
+      },
+      "filter": {
+        "baseline": {
+          "depth": {
+            "input_finite": 187438,
+            "kept": 171743,
+            "outlier": 15619,
+            "low_support": 76,
+            "invalid": 503762,
+            "foreground": 0,
+            "retained": 171743,
+            "deleted_fraction": 0.08373435482666268,
+            "support2_rays": 19261,
+            "support3_rays": 44407,
+            "std_before_median": 0.039559362478993845,
+            "std_after_median": 0.02813715126736551,
+            "pipeline_sigma_median": 0.00739794642049116,
+            "noise_ratio": 5.347343739800625
+          },
+          "lidar": {
+            "input_finite": 7749,
+            "kept": 7497,
+            "outlier": 252,
+            "low_support": 0,
+            "invalid": 139707,
+            "foreground": 0,
+            "retained": 7497,
+            "deleted_fraction": 0.032520325203252036,
+            "support2_rays": 252,
+            "support3_rays": 2331,
+            "std_before_median": 0.04989229773497331,
+            "std_after_median": 0.04292436279153435,
+            "pipeline_sigma_median": 0.03,
+            "noise_ratio": 1.663076591165777
+          }
+        },
+        "current": {
+          "depth": {
+            "input_finite": 185863,
+            "kept": 170343,
+            "outlier": 15450,
+            "low_support": 70,
+            "invalid": 505337,
+            "foreground": 12200,
+            "retained": 158143,
+            "deleted_fraction": 0.08350236464492664,
+            "support2_rays": 19161,
+            "support3_rays": 44007,
+            "std_before_median": 0.04130179359120636,
+            "std_after_median": 0.029422744494109025,
+            "pipeline_sigma_median": 0.007747735467670031,
+            "noise_ratio": 5.330821343030057
+          },
+          "lidar": {
+            "input_finite": 7731,
+            "kept": 7493,
+            "outlier": 238,
+            "low_support": 0,
+            "invalid": 139725,
+            "foreground": 70,
+            "retained": 7423,
+            "deleted_fraction": 0.030785150692019144,
+            "support2_rays": 238,
+            "support3_rays": 2339,
+            "std_before_median": 0.05105750396768529,
+            "std_after_median": 0.04395997139519689,
+            "pipeline_sigma_median": 0.03,
+            "noise_ratio": 1.701916798922843
+          }
+        }
+      },
+      "map": {
+        "baseline": {
+          "reliable_grid": 7,
+          "reliable_region": 2,
+          "cells_with_points": 2500,
+          "points": 85160,
+          "count_median_region": 11.0,
+          "sigma_median_region": 0.06689971393477728,
+          "sigma_p90_region": 0.08505397129369621,
+          "term_std_region": {
+            "variance": 0.0034825526615903024,
+            "model_variance": 0.05671374732563341,
+            "disagreement": 0.031548232771000786,
+            "systematic": 0.0015
+          }
+        },
+        "current": {
+          "reliable_grid": 65,
+          "reliable_region": 9,
+          "cells_with_points": 2500,
+          "points": 71309,
+          "count_median_region": 10.0,
+          "sigma_median_region": 0.06583588100729672,
+          "sigma_p90_region": 0.08195092828172768,
+          "term_std_region": {
+            "variance": 0.0038463391940429777,
+            "model_variance": 0.055439431227847905,
+            "disagreement": 0.03308033895467202,
+            "systematic": 0.0015
+          }
+        }
+      },
+      "geometry": {
+        "baseline": {
+          "depth": {
+            "range_median": 0.8840597036082026,
+            "incidence_median": 0.9416997925501395
+          },
+          "lidar": {
+            "range_median": 1.4517217305832382,
+            "incidence_median": 0.9371318813943249
+          }
+        }
+      },
+      "cells": {
+        "region": 1264,
+        "known": 0,
+        "known_cached_row": null
+      },
+      "report_filtering": {
+        "depth": {
+          "input": 185863,
+          "retained": 158143,
+          "foreground": 12200
+        },
+        "lidar": {
+          "input": 7731,
+          "retained": 7423,
+          "foreground": 70
+        }
+      },
+      "surface_match": true,
+      "wall_time_s": 30.5
+    },
+    {
+      "split": "val",
+      "scenario": "sc_val_000",
+      "wall": 30,
+      "level": "high",
+      "lighting": "normal",
+      "noise_gear": 1.0,
+      "section": "s100",
+      "section_phi_index": 2,
+      "render": {
+        "baseline": {
+          "depth": {
+            "rendered": 191235,
+            "degraded": 80070,
+            "dropped": 111165,
+            "false_return": 8253
+          },
+          "lidar": {
+            "rendered": 7749,
+            "degraded": 1826,
+            "dropped": 5923,
+            "false_return": 285
+          }
+        },
+        "current": {
+          "depth": {
+            "rendered": 189720,
+            "degraded": 78052,
+            "dropped": 111668,
+            "false_return": 8324
+          },
+          "lidar": {
+            "rendered": 7731,
+            "degraded": 1816,
+            "dropped": 5915,
+            "false_return": 272
+          }
+        }
+      },
+      "filter": {
+        "baseline": {
+          "depth": {
+            "input_finite": 80070,
+            "kept": 51895,
+            "outlier": 1245,
+            "low_support": 26930,
+            "invalid": 611130,
+            "foreground": 0,
+            "retained": 51895,
+            "deleted_fraction": 0.35187960534532287,
+            "support2_rays": 20852,
+            "support3_rays": 3397,
+            "std_before_median": 0.01226596572821735,
+            "std_after_median": 0.009579921023059199,
+            "pipeline_sigma_median": 0.007302174755735175,
+            "noise_ratio": 1.6797688549679781
+          },
+          "lidar": {
+            "input_finite": 1826,
+            "kept": 738,
+            "outlier": 9,
+            "low_support": 1079,
+            "invalid": 145630,
+            "foreground": 0,
+            "retained": 738,
+            "deleted_fraction": 0.5958378970427163,
+            "support2_rays": 339,
+            "support3_rays": 20,
+            "std_before_median": 0.07761945887454495,
+            "std_after_median": 0.05480127948847562,
+            "pipeline_sigma_median": 0.03,
+            "noise_ratio": 2.5873152958181653
+          }
+        },
+        "current": {
+          "depth": {
+            "input_finite": 78052,
+            "kept": 49850,
+            "outlier": 1156,
+            "low_support": 27046,
+            "invalid": 613148,
+            "foreground": 1155,
+            "retained": 48695,
+            "deleted_fraction": 0.3613232204171578,
+            "support2_rays": 20113,
+            "support3_rays": 3208,
+            "std_before_median": 0.012745718087773496,
+            "std_after_median": 0.010306737273701223,
+            "pipeline_sigma_median": 0.0075697654029845424,
+            "noise_ratio": 1.6837665910687567
+          },
+          "lidar": {
+            "input_finite": 1816,
+            "kept": 787,
+            "outlier": 11,
+            "low_support": 1018,
+            "invalid": 145640,
+            "foreground": 22,
+            "retained": 765,
+            "deleted_fraction": 0.5666299559471366,
+            "support2_rays": 374,
+            "support3_rays": 13,
+            "std_before_median": 0.11382558816515392,
+            "std_after_median": 0.060068007151332765,
+            "pipeline_sigma_median": 0.03,
+            "noise_ratio": 3.7941862721717974
+          }
+        }
+      },
+      "map": {
+        "baseline": {
+          "reliable_grid": 1861,
+          "reliable_region": 901,
+          "cells_with_points": 2499,
+          "points": 24196,
+          "count_median_region": 6.0,
+          "sigma_median_region": 0.017697219423705935,
+          "sigma_p90_region": 0.1258152450197919,
+          "term_std_region": {
+            "variance": 0.002773202922945892,
+            "model_variance": 0.010415516874739824,
+            "disagreement": 0.012312953723849813,
+            "systematic": 0.0015
+          }
+        },
+        "current": {
+          "reliable_grid": 2361,
+          "reliable_region": 1187,
+          "cells_with_points": 2492,
+          "points": 21402,
+          "count_median_region": 5.0,
+          "sigma_median_region": 0.017078952871829613,
+          "sigma_p90_region": 0.028855778861126006,
+          "term_std_region": {
+            "variance": 0.0035703610511268694,
+            "model_variance": 0.007893694586882403,
+            "disagreement": 0.011794668030742143,
+            "systematic": 0.0015
+          }
+        }
+      },
+      "geometry": {
+        "baseline": {
+          "depth": {
+            "range_median": 0.8774647852322899,
+            "incidence_median": 0.9427529000483204
+          },
+          "lidar": {
+            "range_median": 1.4254678728526122,
+            "incidence_median": 0.9434065478412571
+          }
+        }
+      },
+      "cells": {
+        "region": 1264,
+        "known": 848,
+        "known_cached_row": null
+      },
+      "report_filtering": {
+        "depth": {
+          "input": 78052,
+          "retained": 48695,
+          "foreground": 1155
+        },
+        "lidar": {
+          "input": 1816,
+          "retained": 765,
+          "foreground": 22
+        }
+      },
+      "surface_match": true,
+      "wall_time_s": 18.7
+    },
+    {
+      "split": "val",
+      "scenario": "sc_val_000",
+      "wall": 30,
+      "level": "high",
+      "lighting": "normal",
+      "noise_gear": 2.0,
+      "section": "s100",
+      "section_phi_index": 2,
+      "render": {
+        "baseline": {
+          "depth": {
+            "rendered": 191235,
+            "degraded": 80070,
+            "dropped": 111165,
+            "false_return": 8253
+          },
+          "lidar": {
+            "rendered": 7749,
+            "degraded": 1826,
+            "dropped": 5923,
+            "false_return": 285
+          }
+        },
+        "current": {
+          "depth": {
+            "rendered": 189720,
+            "degraded": 78052,
+            "dropped": 111668,
+            "false_return": 8324
+          },
+          "lidar": {
+            "rendered": 7731,
+            "degraded": 1816,
+            "dropped": 5915,
+            "false_return": 272
+          }
+        }
+      },
+      "filter": {
+        "baseline": {
+          "depth": {
+            "input_finite": 80070,
+            "kept": 51508,
+            "outlier": 1632,
+            "low_support": 26930,
+            "invalid": 611130,
+            "foreground": 0,
+            "retained": 51508,
+            "deleted_fraction": 0.35671287623329584,
+            "support2_rays": 21239,
+            "support3_rays": 3010,
+            "std_before_median": 0.024258170392727096,
+            "std_after_median": 0.01835853512773414,
+            "pipeline_sigma_median": 0.0072749209066405255,
+            "noise_ratio": 3.334492663773748
+          },
+          "lidar": {
+            "input_finite": 1826,
+            "kept": 738,
+            "outlier": 9,
+            "low_support": 1079,
+            "invalid": 145630,
+            "foreground": 0,
+            "retained": 738,
+            "deleted_fraction": 0.5958378970427163,
+            "support2_rays": 339,
+            "support3_rays": 20,
+            "std_before_median": 0.13102116554961327,
+            "std_after_median": 0.10732174743663347,
+            "pipeline_sigma_median": 0.03,
+            "noise_ratio": 4.367372184987109
+          }
+        },
+        "current": {
+          "depth": {
+            "input_finite": 78052,
+            "kept": 49510,
+            "outlier": 1496,
+            "low_support": 27046,
+            "invalid": 613148,
+            "foreground": 2069,
+            "retained": 47441,
+            "deleted_fraction": 0.3656792907292574,
+            "support2_rays": 20453,
+            "support3_rays": 2868,
+            "std_before_median": 0.025369006652619493,
+            "std_after_median": 0.01978295004463518,
+            "pipeline_sigma_median": 0.007557485246279265,
+            "noise_ratio": 3.3568053163066742
+          },
+          "lidar": {
+            "input_finite": 1816,
+            "kept": 785,
+            "outlier": 13,
+            "low_support": 1018,
+            "invalid": 145640,
+            "foreground": 83,
+            "retained": 702,
+            "deleted_fraction": 0.5677312775330396,
+            "support2_rays": 376,
+            "support3_rays": 11,
+            "std_before_median": 0.20518604360040882,
+            "std_after_median": 0.11731124592814937,
+            "pipeline_sigma_median": 0.03,
+            "noise_ratio": 6.839534786680294
+          }
+        }
+      },
+      "map": {
+        "baseline": {
+          "reliable_grid": 1510,
+          "reliable_region": 729,
+          "cells_with_points": 2498,
+          "points": 24039,
+          "count_median_region": 6.0,
+          "sigma_median_region": 0.03489564313467929,
+          "sigma_p90_region": 0.1308069497946767,
+          "term_std_region": {
+            "variance": 0.0032596015680776648,
+            "model_variance": 0.02087778416108706,
+            "disagreement": 0.024127593478020723,
+            "systematic": 0.0015
+          }
+        },
+        "current": {
+          "reliable_grid": 1716,
+          "reliable_region": 873,
+          "cells_with_points": 2498,
+          "points": 20312,
+          "count_median_region": 5.0,
+          "sigma_median_region": 0.03253746189774383,
+          "sigma_p90_region": 0.051387621757397625,
+          "term_std_region": {
+            "variance": 0.004080717389482926,
+            "model_variance": 0.01583922379103894,
+            "disagreement": 0.022917869031106625,
+            "systematic": 0.0015
+          }
+        }
+      },
+      "geometry": {
+        "baseline": {
+          "depth": {
+            "range_median": 0.8756744813873271,
+            "incidence_median": 0.9428740617209883
+          },
+          "lidar": {
+            "range_median": 1.4147039952087863,
+            "incidence_median": 0.9429842733399878
+          }
+        }
+      },
+      "cells": {
+        "region": 1264,
+        "known": 510,
+        "known_cached_row": null
+      },
+      "report_filtering": {
+        "depth": {
+          "input": 78052,
+          "retained": 47441,
+          "foreground": 2069
+        },
+        "lidar": {
+          "input": 1816,
+          "retained": 702,
+          "foreground": 83
+        }
+      },
+      "surface_match": true,
+      "wall_time_s": 18.1
+    },
+    {
+      "split": "val",
+      "scenario": "sc_val_000",
+      "wall": 30,
+      "level": "high",
+      "lighting": "dim",
+      "noise_gear": 1.0,
+      "section": "s100",
+      "section_phi_index": 2,
+      "render": {
+        "baseline": {
+          "depth": {
+            "rendered": 191235,
+            "degraded": 78787,
+            "dropped": 112448,
+            "false_return": 8455
+          },
+          "lidar": {
+            "rendered": 7749,
+            "degraded": 1914,
+            "dropped": 5835,
+            "false_return": 302
+          }
+        },
+        "current": {
+          "depth": {
+            "rendered": 189720,
+            "degraded": 76469,
+            "dropped": 113251,
+            "false_return": 8361
+          },
+          "lidar": {
+            "rendered": 7731,
+            "degraded": 1936,
+            "dropped": 5795,
+            "false_return": 305
+          }
+        }
+      },
+      "filter": {
+        "baseline": {
+          "depth": {
+            "input_finite": 78787,
+            "kept": 49992,
+            "outlier": 1660,
+            "low_support": 27135,
+            "invalid": 612413,
+            "foreground": 0,
+            "retained": 49992,
+            "deleted_fraction": 0.3654790764973917,
+            "support2_rays": 20820,
+            "support3_rays": 2784,
+            "std_before_median": 0.03934890625349729,
+            "std_after_median": 0.02998750622758927,
+            "pipeline_sigma_median": 0.007242492844091998,
+            "noise_ratio": 5.433061115910639
+          },
+          "lidar": {
+            "input_finite": 1914,
+            "kept": 809,
+            "outlier": 14,
+            "low_support": 1091,
+            "invalid": 145542,
+            "foreground": 0,
+            "retained": 809,
+            "deleted_fraction": 0.577324973876698,
+            "support2_rays": 370,
+            "support3_rays": 23,
+            "std_before_median": 0.07483146996866877,
+            "std_after_median": 0.056763463990144924,
+            "pipeline_sigma_median": 0.03,
+            "noise_ratio": 2.494382332288959
+          }
+        },
+        "current": {
+          "depth": {
+            "input_finite": 76469,
+            "kept": 47676,
+            "outlier": 1640,
+            "low_support": 27153,
+            "invalid": 614731,
+            "foreground": 3237,
+            "retained": 44439,
+            "deleted_fraction": 0.3765316664269181,
+            "support2_rays": 19893,
+            "support3_rays": 2630,
+            "std_before_median": 0.041197326971400175,
+            "std_after_median": 0.03128757007871357,
+            "pipeline_sigma_median": 0.00751353635924184,
+            "noise_ratio": 5.483080802653789
+          },
+          "lidar": {
+            "input_finite": 1936,
+            "kept": 845,
+            "outlier": 24,
+            "low_support": 1067,
+            "invalid": 145520,
+            "foreground": 11,
+            "retained": 834,
+            "deleted_fraction": 0.5635330578512396,
+            "support2_rays": 379,
+            "support3_rays": 29,
+            "std_before_median": 0.10077067276780012,
+            "std_after_median": 0.06002060961255067,
+            "pipeline_sigma_median": 0.03,
+            "noise_ratio": 3.3590224255933374
+          }
+        }
+      },
+      "map": {
+        "baseline": {
+          "reliable_grid": 640,
+          "reliable_region": 287,
+          "cells_with_points": 2499,
+          "points": 23322,
+          "count_median_region": 6.0,
+          "sigma_median_region": 0.05546905677936516,
+          "sigma_p90_region": 0.13784052957400877,
+          "term_std_region": {
+            "variance": 0.0038095464702191497,
+            "model_variance": 0.03587120906426937,
+            "disagreement": 0.037471801034227696,
+            "systematic": 0.0015
+          }
+        },
+        "current": {
+          "reliable_grid": 887,
+          "reliable_region": 424,
+          "cells_with_points": 2492,
+          "points": 18465,
+          "count_median_region": 5.0,
+          "sigma_median_region": 0.046335558601627316,
+          "sigma_p90_region": 0.06999657717926512,
+          "term_std_region": {
+            "variance": 0.004653041119331062,
+            "model_variance": 0.023769983760516436,
+            "disagreement": 0.033153422242648806,
+            "systematic": 0.0015
+          }
+        }
+      },
+      "geometry": {
+        "baseline": {
+          "depth": {
+            "range_median": 0.8743049053467999,
+            "incidence_median": 0.9430938346438983
+          },
+          "lidar": {
+            "range_median": 1.4289002270552345,
+            "incidence_median": 0.941966928500146
+          }
+        }
+      },
+      "cells": {
+        "region": 1264,
+        "known": 92,
+        "known_cached_row": null
+      },
+      "report_filtering": {
+        "depth": {
+          "input": 76469,
+          "retained": 44439,
+          "foreground": 3237
+        },
+        "lidar": {
+          "input": 1936,
+          "retained": 834,
+          "foreground": 11
+        }
+      },
+      "surface_match": true,
+      "wall_time_s": 17.1
+    },
+    {
+      "split": "val",
+      "scenario": "sc_val_000",
+      "wall": 30,
+      "level": "high",
+      "lighting": "dim",
+      "noise_gear": 2.0,
+      "section": "s100",
+      "section_phi_index": 2,
+      "render": {
+        "baseline": {
+          "depth": {
+            "rendered": 191235,
+            "degraded": 78787,
+            "dropped": 112448,
+            "false_return": 8455
+          },
+          "lidar": {
+            "rendered": 7749,
+            "degraded": 1914,
+            "dropped": 5835,
+            "false_return": 302
+          }
+        },
+        "current": {
+          "depth": {
+            "rendered": 189720,
+            "degraded": 76469,
+            "dropped": 113251,
+            "false_return": 8361
+          },
+          "lidar": {
+            "rendered": 7731,
+            "degraded": 1936,
+            "dropped": 5795,
+            "false_return": 305
+          }
+        }
+      },
+      "filter": {
+        "baseline": {
+          "depth": {
+            "input_finite": 78787,
+            "kept": 50166,
+            "outlier": 1486,
+            "low_support": 27135,
+            "invalid": 612413,
+            "foreground": 0,
+            "retained": 50166,
+            "deleted_fraction": 0.36327059032581516,
+            "support2_rays": 20646,
+            "support3_rays": 2958,
+            "std_before_median": 0.07588157340327754,
+            "std_after_median": 0.058820014980541166,
+            "pipeline_sigma_median": 0.007143885068784171,
+            "noise_ratio": 10.621891683959012
+          },
+          "lidar": {
+            "input_finite": 1914,
+            "kept": 808,
+            "outlier": 15,
+            "low_support": 1091,
+            "invalid": 145542,
+            "foreground": 0,
+            "retained": 808,
+            "deleted_fraction": 0.5778474399164054,
+            "support2_rays": 371,
+            "support3_rays": 22,
+            "std_before_median": 0.14567949296126143,
+            "std_after_median": 0.10542185773838358,
+            "pipeline_sigma_median": 0.03,
+            "noise_ratio": 4.855983098708714
+          }
+        },
+        "current": {
+          "depth": {
+            "input_finite": 76469,
+            "kept": 47839,
+            "outlier": 1477,
+            "low_support": 27153,
+            "invalid": 614731,
+            "foreground": 5819,
+            "retained": 42020,
+            "deleted_fraction": 0.3744000836940459,
+            "support2_rays": 19730,
+            "support3_rays": 2793,
+            "std_before_median": 0.07938847573099128,
+            "std_after_median": 0.06154882731139472,
+            "pipeline_sigma_median": 0.007412136124080829,
+            "noise_ratio": 10.710606821300946
+          },
+          "lidar": {
+            "input_finite": 1936,
+            "kept": 844,
+            "outlier": 25,
+            "low_support": 1067,
+            "invalid": 145520,
+            "foreground": 57,
+            "retained": 787,
+            "deleted_fraction": 0.5640495867768595,
+            "support2_rays": 380,
+            "support3_rays": 28,
+            "std_before_median": 0.19301551278095366,
+            "std_after_median": 0.11420861331685185,
+            "pipeline_sigma_median": 0.03,
+            "noise_ratio": 6.433850426031789
+          }
+        }
+      },
+      "map": {
+        "baseline": {
+          "reliable_grid": 54,
+          "reliable_region": 32,
+          "cells_with_points": 2499,
+          "points": 23633,
+          "count_median_region": 6.0,
+          "sigma_median_region": 0.1024654968718615,
+          "sigma_p90_region": 0.1571195785761679,
+          "term_std_region": {
+            "variance": 0.00443087656874888,
+            "model_variance": 0.0664878425770642,
+            "disagreement": 0.07110976264045812,
+            "systematic": 0.0015
+          }
+        },
+        "current": {
+          "reliable_grid": 394,
+          "reliable_region": 214,
+          "cells_with_points": 2479,
+          "points": 15233,
+          "count_median_region": 4.0,
+          "sigma_median_region": 0.06278002913687838,
+          "sigma_p90_region": 0.1020127133038163,
+          "term_std_region": {
+            "variance": 0.005303252275790121,
+            "model_variance": 0.022440381302290965,
+            "disagreement": 0.048977667970472046,
+            "systematic": 0.0015
+          }
+        }
+      },
+      "geometry": {
+        "baseline": {
+          "depth": {
+            "range_median": 0.8700010216437839,
+            "incidence_median": 0.9442221802668961
+          },
+          "lidar": {
+            "range_median": 1.4146251717152003,
+            "incidence_median": 0.9390377227902129
+          }
+        }
+      },
+      "cells": {
+        "region": 1264,
+        "known": 7,
+        "known_cached_row": null
+      },
+      "report_filtering": {
+        "depth": {
+          "input": 76469,
+          "retained": 42020,
+          "foreground": 5819
+        },
+        "lidar": {
+          "input": 1936,
+          "retained": 787,
+          "foreground": 57
+        }
+      },
+      "surface_match": true,
+      "wall_time_s": 16.3
+    },
+    {
+      "split": "val",
+      "scenario": "sc_val_002",
+      "wall": 32,
+      "level": "none",
+      "lighting": "normal",
+      "noise_gear": 1.0,
+      "section": "s100",
+      "section_phi_index": 2,
+      "render": {
+        "baseline": {
+          "depth": {
+            "rendered": 207018,
+            "degraded": 207018,
+            "dropped": 0,
+            "false_return": 0
+          },
+          "lidar": {
+            "rendered": 8190,
+            "degraded": 8190,
+            "dropped": 0,
+            "false_return": 0
+          }
+        },
+        "current": {
+          "depth": {
+            "rendered": 205224,
+            "degraded": 205224,
+            "dropped": 0,
+            "false_return": 0
+          },
+          "lidar": {
+            "rendered": 8127,
+            "degraded": 8127,
+            "dropped": 0,
+            "false_return": 0
+          }
+        }
+      },
+      "filter": {
+        "baseline": {
+          "depth": {
+            "input_finite": 207018,
+            "kept": 206767,
+            "outlier": 251,
+            "low_support": 0,
+            "invalid": 484182,
+            "foreground": 0,
+            "retained": 206767,
+            "deleted_fraction": 0.0012124549556077249,
+            "support2_rays": 251,
+            "support3_rays": 68755,
+            "std_before_median": 0.004631877211332937,
+            "std_after_median": 0.004607540634955661,
+            "pipeline_sigma_median": 0.005522453769352181,
+            "noise_ratio": 0.8387353529400908
+          },
+          "lidar": {
+            "input_finite": 8190,
+            "kept": 8180,
+            "outlier": 10,
+            "low_support": 0,
+            "invalid": 139266,
+            "foreground": 0,
+            "retained": 8180,
+            "deleted_fraction": 0.001221001221001221,
+            "support2_rays": 10,
+            "support3_rays": 2720,
+            "std_before_median": 0.024619499209457923,
+            "std_after_median": 0.02454421760384151,
+            "pipeline_sigma_median": 0.03,
+            "noise_ratio": 0.8206499736485975
+          }
+        },
+        "current": {
+          "depth": {
+            "input_finite": 205224,
+            "kept": 205014,
+            "outlier": 210,
+            "low_support": 0,
+            "invalid": 485976,
+            "foreground": 6,
+            "retained": 205008,
+            "deleted_fraction": 0.001023272131914396,
+            "support2_rays": 210,
+            "support3_rays": 68198,
+            "std_before_median": 0.004844574163975997,
+            "std_after_median": 0.004822431948721631,
+            "pipeline_sigma_median": 0.00592318908319435,
+            "noise_ratio": 0.8178996307447506
+          },
+          "lidar": {
+            "input_finite": 8127,
+            "kept": 8116,
+            "outlier": 11,
+            "low_support": 0,
+            "invalid": 139329,
+            "foreground": 0,
+            "retained": 8116,
+            "deleted_fraction": 0.0013535129814199582,
+            "support2_rays": 11,
+            "support3_rays": 2698,
+            "std_before_median": 0.02577820704249289,
+            "std_after_median": 0.025636098888124906,
+            "pipeline_sigma_median": 0.03,
+            "noise_ratio": 0.8592735680830963
+          }
+        }
+      },
+      "map": {
+        "baseline": {
+          "reliable_grid": 2495,
+          "reliable_region": 1260,
+          "cells_with_points": 2500,
+          "points": 118223,
+          "count_median_region": 11.0,
+          "sigma_median_region": 0.01023699167304198,
+          "sigma_p90_region": 0.019924268219852888,
+          "term_std_region": {
+            "variance": 0.0007320406946595625,
+            "model_variance": 0.005447562178618172,
+            "disagreement": 0.008279144340014552,
+            "systematic": 0.0015
+          }
+        },
+        "current": {
+          "reliable_grid": 2412,
+          "reliable_region": 1203,
+          "cells_with_points": 2500,
+          "points": 118098,
+          "count_median_region": 11.0,
+          "sigma_median_region": 0.013122451540367383,
+          "sigma_p90_region": 0.030037348682318648,
+          "term_std_region": {
+            "variance": 0.0009898193641813301,
+            "model_variance": 0.007911327423388124,
+            "disagreement": 0.008749667909731997,
+            "systematic": 0.0015
+          }
+        }
+      },
+      "geometry": {
+        "baseline": {
+          "depth": {
+            "range_median": 0.7661676291197353,
+            "incidence_median": 0.9411669755140487
+          },
+          "lidar": {
+            "range_median": 1.2910387709417503,
+            "incidence_median": 0.9193146821750457
+          }
+        }
+      },
+      "cells": {
+        "region": 1264,
+        "known": 1199,
+        "known_cached_row": null
+      },
+      "report_filtering": {
+        "depth": {
+          "input": 205224,
+          "retained": 205008,
+          "foreground": 6
+        },
+        "lidar": {
+          "input": 8127,
+          "retained": 8116,
+          "foreground": 0
+        }
+      },
+      "surface_match": true,
+      "wall_time_s": 32.1
+    },
+    {
+      "split": "val",
+      "scenario": "sc_val_002",
+      "wall": 32,
+      "level": "none",
+      "lighting": "normal",
+      "noise_gear": 2.0,
+      "section": "s100",
+      "section_phi_index": 2,
+      "render": {
+        "baseline": {
+          "depth": {
+            "rendered": 207018,
+            "degraded": 207018,
+            "dropped": 0,
+            "false_return": 0
+          },
+          "lidar": {
+            "rendered": 8190,
+            "degraded": 8190,
+            "dropped": 0,
+            "false_return": 0
+          }
+        },
+        "current": {
+          "depth": {
+            "rendered": 205224,
+            "degraded": 205224,
+            "dropped": 0,
+            "false_return": 0
+          },
+          "lidar": {
+            "rendered": 8127,
+            "degraded": 8127,
+            "dropped": 0,
+            "false_return": 0
+          }
+        }
+      },
+      "filter": {
+        "baseline": {
+          "depth": {
+            "input_finite": 207018,
+            "kept": 200580,
+            "outlier": 6438,
+            "low_support": 0,
+            "invalid": 484182,
+            "foreground": 0,
+            "retained": 200580,
+            "deleted_fraction": 0.03109874503666348,
+            "support2_rays": 6438,
+            "support3_rays": 62568,
+            "std_before_median": 0.009263797403744979,
+            "std_after_median": 0.007993728045502514,
+            "pipeline_sigma_median": 0.005522830874780131,
+            "noise_ratio": 1.6773639486314669
+          },
+          "lidar": {
+            "input_finite": 8190,
+            "kept": 7939,
+            "outlier": 251,
+            "low_support": 0,
+            "invalid": 139266,
+            "foreground": 0,
+            "retained": 7939,
+            "deleted_fraction": 0.030647130647130646,
+            "support2_rays": 251,
+            "support3_rays": 2479,
+            "std_before_median": 0.04923897833777574,
+            "std_after_median": 0.04266161447343536,
+            "pipeline_sigma_median": 0.03,
+            "noise_ratio": 1.6412992779258582
+          }
+        },
+        "current": {
+          "depth": {
+            "input_finite": 205224,
+            "kept": 198817,
+            "outlier": 6407,
+            "low_support": 0,
+            "invalid": 485976,
+            "foreground": 1131,
+            "retained": 197686,
+            "deleted_fraction": 0.03121954547226445,
+            "support2_rays": 6407,
+            "support3_rays": 62001,
+            "std_before_median": 0.00968914755090948,
+            "std_after_median": 0.00836525216000824,
+            "pipeline_sigma_median": 0.0059135849616704424,
+            "noise_ratio": 1.638455795208958
+          },
+          "lidar": {
+            "input_finite": 8127,
+            "kept": 7817,
+            "outlier": 310,
+            "low_support": 0,
+            "invalid": 139329,
+            "foreground": 93,
+            "retained": 7724,
+            "deleted_fraction": 0.038144456749107915,
+            "support2_rays": 310,
+            "support3_rays": 2399,
+            "std_before_median": 0.0515563456517749,
+            "std_after_median": 0.042300904526544704,
+            "pipeline_sigma_median": 0.03,
+            "noise_ratio": 1.7185448550591635
+          }
+        }
+      },
+      "map": {
+        "baseline": {
+          "reliable_grid": 2190,
+          "reliable_region": 1091,
+          "cells_with_points": 2500,
+          "points": 113978,
+          "count_median_region": 11.0,
+          "sigma_median_region": 0.019553833299183407,
+          "sigma_p90_region": 0.04769038827650411,
+          "term_std_region": {
+            "variance": 0.000994184949346168,
+            "model_variance": 0.010615694114302611,
+            "disagreement": 0.014679210696644287,
+            "systematic": 0.0015
+          }
+        },
+        "current": {
+          "reliable_grid": 2024,
+          "reliable_region": 956,
+          "cells_with_points": 2500,
+          "points": 112875,
+          "count_median_region": 11.0,
+          "sigma_median_region": 0.02459633506310227,
+          "sigma_p90_region": 0.05800897716999721,
+          "term_std_region": {
+            "variance": 0.0013033492389345623,
+            "model_variance": 0.013627206882167092,
+            "disagreement": 0.01751706680808492,
+            "systematic": 0.0015
+          }
+        }
+      },
+      "geometry": {
+        "baseline": {
+          "depth": {
+            "range_median": 0.7659752237436666,
+            "incidence_median": 0.941092200454356
+          },
+          "lidar": {
+            "range_median": 1.2979627584801632,
+            "incidence_median": 0.9171500337484177
+          }
+        }
+      },
+      "cells": {
+        "region": 1264,
+        "known": 831,
+        "known_cached_row": null
+      },
+      "report_filtering": {
+        "depth": {
+          "input": 205224,
+          "retained": 197686,
+          "foreground": 1131
+        },
+        "lidar": {
+          "input": 8127,
+          "retained": 7724,
+          "foreground": 93
+        }
+      },
+      "surface_match": true,
+      "wall_time_s": 31.8
+    },
+    {
+      "split": "val",
+      "scenario": "sc_val_002",
+      "wall": 32,
+      "level": "none",
+      "lighting": "dim",
+      "noise_gear": 1.0,
+      "section": "s100",
+      "section_phi_index": 2,
+      "render": {
+        "baseline": {
+          "depth": {
+            "rendered": 207018,
+            "degraded": 202848,
+            "dropped": 4170,
+            "false_return": 0
+          },
+          "lidar": {
+            "rendered": 8190,
+            "degraded": 8190,
+            "dropped": 0,
+            "false_return": 0
+          }
+        },
+        "current": {
+          "depth": {
+            "rendered": 205224,
+            "degraded": 201141,
+            "dropped": 4083,
+            "false_return": 0
+          },
+          "lidar": {
+            "rendered": 8127,
+            "degraded": 8127,
+            "dropped": 0,
+            "false_return": 0
+          }
+        }
+      },
+      "filter": {
+        "baseline": {
+          "depth": {
+            "input_finite": 202848,
+            "kept": 190868,
+            "outlier": 11884,
+            "low_support": 96,
+            "invalid": 488352,
+            "foreground": 0,
+            "retained": 190868,
+            "deleted_fraction": 0.05905899984224641,
+            "support2_rays": 15856,
+            "support3_rays": 53052,
+            "std_before_median": 0.014875422003229288,
+            "std_after_median": 0.011096351276676502,
+            "pipeline_sigma_median": 0.005525193579885946,
+            "noise_ratio": 2.6922897430023354
+          },
+          "lidar": {
+            "input_finite": 8190,
+            "kept": 8181,
+            "outlier": 9,
+            "low_support": 0,
+            "invalid": 139266,
+            "foreground": 0,
+            "retained": 8181,
+            "deleted_fraction": 0.001098901098901099,
+            "support2_rays": 9,
+            "support3_rays": 2721,
+            "std_before_median": 0.02444716789318467,
+            "std_after_median": 0.024353070326591356,
+            "pipeline_sigma_median": 0.03,
+            "noise_ratio": 0.814905596439489
+          }
+        },
+        "current": {
+          "depth": {
+            "input_finite": 201141,
+            "kept": 189178,
+            "outlier": 11882,
+            "low_support": 81,
+            "invalid": 490059,
+            "foreground": 5602,
+            "retained": 183576,
+            "deleted_fraction": 0.05947569118180779,
+            "support2_rays": 15800,
+            "support3_rays": 52526,
+            "std_before_median": 0.015488630220856427,
+            "std_after_median": 0.011567634753067196,
+            "pipeline_sigma_median": 0.005903329312322549,
+            "noise_ratio": 2.623711028372688
+          },
+          "lidar": {
+            "input_finite": 8127,
+            "kept": 8120,
+            "outlier": 7,
+            "low_support": 0,
+            "invalid": 139329,
+            "foreground": 0,
+            "retained": 8120,
+            "deleted_fraction": 0.0008613264427217916,
+            "support2_rays": 7,
+            "support3_rays": 2702,
+            "std_before_median": 0.02472364006335498,
+            "std_after_median": 0.024639607954314847,
+            "pipeline_sigma_median": 0.03,
+            "noise_ratio": 0.824121335445166
+          }
+        }
+      },
+      "map": {
+        "baseline": {
+          "reliable_grid": 2483,
+          "reliable_region": 1250,
+          "cells_with_points": 2500,
+          "points": 108951,
+          "count_median_region": 11.0,
+          "sigma_median_region": 0.020488386196709243,
+          "sigma_p90_region": 0.028031859934700268,
+          "term_std_region": {
+            "variance": 0.0013607652404046546,
+            "model_variance": 0.016501837474669868,
+            "disagreement": 0.010230809136071082,
+            "systematic": 0.0015
+          }
+        },
+        "current": {
+          "reliable_grid": 2273,
+          "reliable_region": 1135,
+          "cells_with_points": 2500,
+          "points": 103419,
+          "count_median_region": 11.0,
+          "sigma_median_region": 0.025473117940198423,
+          "sigma_p90_region": 0.039783180972133264,
+          "term_std_region": {
+            "variance": 0.0016573336760154474,
+            "model_variance": 0.019794523215361334,
+            "disagreement": 0.012195303599283402,
+            "systematic": 0.0015
+          }
+        }
+      },
+      "geometry": {
+        "baseline": {
+          "depth": {
+            "range_median": 0.7658791906618845,
+            "incidence_median": 0.9410873294331651
+          },
+          "lidar": {
+            "range_median": 1.2911547147434927,
+            "incidence_median": 0.9167543361067829
+          }
+        }
+      },
+      "cells": {
+        "region": 1264,
+        "known": 1122,
+        "known_cached_row": null
+      },
+      "report_filtering": {
+        "depth": {
+          "input": 201141,
+          "retained": 183576,
+          "foreground": 5602
+        },
+        "lidar": {
+          "input": 8127,
+          "retained": 8120,
+          "foreground": 0
+        }
+      },
+      "surface_match": true,
+      "wall_time_s": 31.9
+    },
+    {
+      "split": "val",
+      "scenario": "sc_val_002",
+      "wall": 32,
+      "level": "none",
+      "lighting": "dim",
+      "noise_gear": 2.0,
+      "section": "s100",
+      "section_phi_index": 2,
+      "render": {
+        "baseline": {
+          "depth": {
+            "rendered": 207018,
+            "degraded": 202848,
+            "dropped": 4170,
+            "false_return": 0
+          },
+          "lidar": {
+            "rendered": 8190,
+            "degraded": 8190,
+            "dropped": 0,
+            "false_return": 0
+          }
+        },
+        "current": {
+          "depth": {
+            "rendered": 205224,
+            "degraded": 201141,
+            "dropped": 4083,
+            "false_return": 0
+          },
+          "lidar": {
+            "rendered": 8127,
+            "degraded": 8127,
+            "dropped": 0,
+            "false_return": 0
+          }
+        }
+      },
+      "filter": {
+        "baseline": {
+          "depth": {
+            "input_finite": 202848,
+            "kept": 186168,
+            "outlier": 16584,
+            "low_support": 96,
+            "invalid": 488352,
+            "foreground": 0,
+            "retained": 186168,
+            "deleted_fraction": 0.0822290582110743,
+            "support2_rays": 20556,
+            "support3_rays": 48352,
+            "std_before_median": 0.029750891157929164,
+            "std_after_median": 0.02133922585655165,
+            "pipeline_sigma_median": 0.005518026594364723,
+            "noise_ratio": 5.3915816912358165
+          },
+          "lidar": {
+            "input_finite": 8190,
+            "kept": 7940,
+            "outlier": 250,
+            "low_support": 0,
+            "invalid": 139266,
+            "foreground": 0,
+            "retained": 7940,
+            "deleted_fraction": 0.030525030525030524,
+            "support2_rays": 250,
+            "support3_rays": 2480,
+            "std_before_median": 0.04889431670688873,
+            "std_after_median": 0.04258852106094392,
+            "pipeline_sigma_median": 0.03,
+            "noise_ratio": 1.629810556896291
+          }
+        },
+        "current": {
+          "depth": {
+            "input_finite": 201141,
+            "kept": 184483,
+            "outlier": 16577,
+            "low_support": 81,
+            "invalid": 490059,
+            "foreground": 16661,
+            "retained": 167822,
+            "deleted_fraction": 0.08281752601408962,
+            "support2_rays": 20495,
+            "support3_rays": 47831,
+            "std_before_median": 0.030977273853175724,
+            "std_after_median": 0.02219338509473885,
+            "pipeline_sigma_median": 0.005856886944946737,
+            "noise_ratio": 5.289033943177374
+          },
+          "lidar": {
+            "input_finite": 8127,
+            "kept": 7850,
+            "outlier": 277,
+            "low_support": 0,
+            "invalid": 139329,
+            "foreground": 95,
+            "retained": 7755,
+            "deleted_fraction": 0.03408391780484804,
+            "support2_rays": 277,
+            "support3_rays": 2432,
+            "std_before_median": 0.04944714660238416,
+            "std_after_median": 0.042367266735672204,
+            "pipeline_sigma_median": 0.03,
+            "noise_ratio": 1.648238220079472
+          }
+        }
+      },
+      "map": {
+        "baseline": {
+          "reliable_grid": 1052,
+          "reliable_region": 525,
+          "cells_with_points": 2500,
+          "points": 106767,
+          "count_median_region": 11.0,
+          "sigma_median_region": 0.04158825427280734,
+          "sigma_p90_region": 0.0583320928139062,
+          "term_std_region": {
+            "variance": 0.0022653046893600748,
+            "model_variance": 0.03416501164777466,
+            "disagreement": 0.02018161597245225,
+            "systematic": 0.0015
+          }
+        },
+        "current": {
+          "reliable_grid": 1002,
+          "reliable_region": 404,
+          "cells_with_points": 2500,
+          "points": 89966,
+          "count_median_region": 11.0,
+          "sigma_median_region": 0.04762922927479865,
+          "sigma_p90_region": 0.06949089106286839,
+          "term_std_region": {
+            "variance": 0.002302725339306783,
+            "model_variance": 0.03678417645954889,
+            "disagreement": 0.02439085118754032,
+            "systematic": 0.0015
+          }
+        }
+      },
+      "geometry": {
+        "baseline": {
+          "depth": {
+            "range_median": 0.7652543559989906,
+            "incidence_median": 0.9410720464680675
+          },
+          "lidar": {
+            "range_median": 1.2986965597732716,
+            "incidence_median": 0.9165543232859044
+          }
+        }
+      },
+      "cells": {
+        "region": 1264,
+        "known": 164,
+        "known_cached_row": null
+      },
+      "report_filtering": {
+        "depth": {
+          "input": 201141,
+          "retained": 167822,
+          "foreground": 16661
+        },
+        "lidar": {
+          "input": 8127,
+          "retained": 7755,
+          "foreground": 95
+        }
+      },
+      "surface_match": true,
+      "wall_time_s": 31.7
+    },
+    {
+      "split": "val",
+      "scenario": "sc_val_002",
+      "wall": 32,
+      "level": "high",
+      "lighting": "normal",
+      "noise_gear": 1.0,
+      "section": "s100",
+      "section_phi_index": 2,
+      "render": {
+        "baseline": {
+          "depth": {
+            "rendered": 207018,
+            "degraded": 96527,
+            "dropped": 110491,
+            "false_return": 9088
+          },
+          "lidar": {
+            "rendered": 8190,
+            "degraded": 2234,
+            "dropped": 5956,
+            "false_return": 309
+          }
+        },
+        "current": {
+          "depth": {
+            "rendered": 205224,
+            "degraded": 94487,
+            "dropped": 110737,
+            "false_return": 9205
+          },
+          "lidar": {
+            "rendered": 8127,
+            "degraded": 2164,
+            "dropped": 5963,
+            "false_return": 331
+          }
+        }
+      },
+      "filter": {
+        "baseline": {
+          "depth": {
+            "input_finite": 96527,
+            "kept": 67449,
+            "outlier": 1806,
+            "low_support": 27272,
+            "invalid": 594673,
+            "foreground": 0,
+            "retained": 67449,
+            "deleted_fraction": 0.30124213950500894,
+            "support2_rays": 25794,
+            "support3_rays": 5287,
+            "std_before_median": 0.008412288655461996,
+            "std_after_median": 0.006615400390031378,
+            "pipeline_sigma_median": 0.005314658655696464,
+            "noise_ratio": 1.5828464630452546
+          },
+          "lidar": {
+            "input_finite": 2234,
+            "kept": 1016,
+            "outlier": 18,
+            "low_support": 1200,
+            "invalid": 145222,
+            "foreground": 0,
+            "retained": 1016,
+            "deleted_fraction": 0.5452103849597135,
+            "support2_rays": 466,
+            "support3_rays": 28,
+            "std_before_median": 0.09532187648018386,
+            "std_after_median": 0.04891228375023054,
+            "pipeline_sigma_median": 0.03,
+            "noise_ratio": 3.1773958826727955
+          }
+        },
+        "current": {
+          "depth": {
+            "input_finite": 94487,
+            "kept": 65303,
+            "outlier": 1743,
+            "low_support": 27441,
+            "invalid": 596713,
+            "foreground": 826,
+            "retained": 64477,
+            "deleted_fraction": 0.3088678865875729,
+            "support2_rays": 25003,
+            "support3_rays": 5099,
+            "std_before_median": 0.008874944582455108,
+            "std_after_median": 0.007016711337919187,
+            "pipeline_sigma_median": 0.005730471441988468,
+            "noise_ratio": 1.5487285247469116
+          },
+          "lidar": {
+            "input_finite": 2164,
+            "kept": 1007,
+            "outlier": 12,
+            "low_support": 1145,
+            "invalid": 145292,
+            "foreground": 17,
+            "retained": 990,
+            "deleted_fraction": 0.5346580406654344,
+            "support2_rays": 442,
+            "support3_rays": 41,
+            "std_before_median": 0.06325640350514773,
+            "std_after_median": 0.05360921506744588,
+            "pipeline_sigma_median": 0.03,
+            "noise_ratio": 2.1085467835049245
+          }
+        }
+      },
+      "map": {
+        "baseline": {
+          "reliable_grid": 2237,
+          "reliable_region": 1155,
+          "cells_with_points": 2500,
+          "points": 37713,
+          "count_median_region": 8.0,
+          "sigma_median_region": 0.010032750533872054,
+          "sigma_p90_region": 0.03684215639698861,
+          "term_std_region": {
+            "variance": 0.0012747078031547835,
+            "model_variance": 0.007407753567466225,
+            "disagreement": 0.00550821824081727,
+            "systematic": 0.0015
+          }
+        },
+        "current": {
+          "reliable_grid": 2427,
+          "reliable_region": 1212,
+          "cells_with_points": 2498,
+          "points": 35499,
+          "count_median_region": 8.0,
+          "sigma_median_region": 0.01270253863290726,
+          "sigma_p90_region": 0.02741229618172272,
+          "term_std_region": {
+            "variance": 0.0017198184080401125,
+            "model_variance": 0.00886965518761015,
+            "disagreement": 0.007374060228029275,
+            "systematic": 0.0015
+          }
+        }
+      },
+      "geometry": {
+        "baseline": {
+          "depth": {
+            "range_median": 0.7485815077786816,
+            "incidence_median": 0.9441881825563828
+          },
+          "lidar": {
+            "range_median": 1.2757675835681153,
+            "incidence_median": 0.9206219526776842
+          }
+        }
+      },
+      "cells": {
+        "region": 1264,
+        "known": 1108,
+        "known_cached_row": null
+      },
+      "report_filtering": {
+        "depth": {
+          "input": 94487,
+          "retained": 64477,
+          "foreground": 826
+        },
+        "lidar": {
+          "input": 2164,
+          "retained": 990,
+          "foreground": 17
+        }
+      },
+      "surface_match": true,
+      "wall_time_s": 23.4
+    },
+    {
+      "split": "val",
+      "scenario": "sc_val_002",
+      "wall": 32,
+      "level": "high",
+      "lighting": "normal",
+      "noise_gear": 2.0,
+      "section": "s100",
+      "section_phi_index": 2,
+      "render": {
+        "baseline": {
+          "depth": {
+            "rendered": 207018,
+            "degraded": 96527,
+            "dropped": 110491,
+            "false_return": 9088
+          },
+          "lidar": {
+            "rendered": 8190,
+            "degraded": 2234,
+            "dropped": 5956,
+            "false_return": 309
+          }
+        },
+        "current": {
+          "depth": {
+            "rendered": 205224,
+            "degraded": 94487,
+            "dropped": 110737,
+            "false_return": 9205
+          },
+          "lidar": {
+            "rendered": 8127,
+            "degraded": 2164,
+            "dropped": 5963,
+            "false_return": 331
+          }
+        }
+      },
+      "filter": {
+        "baseline": {
+          "depth": {
+            "input_finite": 96527,
+            "kept": 66929,
+            "outlier": 2326,
+            "low_support": 27272,
+            "invalid": 594673,
+            "foreground": 0,
+            "retained": 66929,
+            "deleted_fraction": 0.30662923327151986,
+            "support2_rays": 26314,
+            "support3_rays": 4767,
+            "std_before_median": 0.016682969220347392,
+            "std_after_median": 0.012638131121814318,
+            "pipeline_sigma_median": 0.00531459063029548,
+            "noise_ratio": 3.13908829124998
+          },
+          "lidar": {
+            "input_finite": 2234,
+            "kept": 1020,
+            "outlier": 14,
+            "low_support": 1200,
+            "invalid": 145222,
+            "foreground": 0,
+            "retained": 1020,
+            "deleted_fraction": 0.5434198746642793,
+            "support2_rays": 462,
+            "support3_rays": 32,
+            "std_before_median": 0.16040186987089255,
+            "std_after_median": 0.09674040647471333,
+            "pipeline_sigma_median": 0.03,
+            "noise_ratio": 5.346728995696418
+          }
+        },
+        "current": {
+          "depth": {
+            "input_finite": 94487,
+            "kept": 64732,
+            "outlier": 2314,
+            "low_support": 27441,
+            "invalid": 596713,
+            "foreground": 2382,
+            "retained": 62350,
+            "deleted_fraction": 0.31491104596399505,
+            "support2_rays": 25574,
+            "support3_rays": 4528,
+            "std_before_median": 0.017675236460841307,
+            "std_after_median": 0.013344463110938842,
+            "pipeline_sigma_median": 0.005711098866812811,
+            "noise_ratio": 3.094892396899673
+          },
+          "lidar": {
+            "input_finite": 2164,
+            "kept": 1007,
+            "outlier": 12,
+            "low_support": 1145,
+            "invalid": 145292,
+            "foreground": 64,
+            "retained": 943,
+            "deleted_fraction": 0.5346580406654344,
+            "support2_rays": 442,
+            "support3_rays": 41,
+            "std_before_median": 0.12651282347233003,
+            "std_after_median": 0.10186415073199309,
+            "pipeline_sigma_median": 0.03,
+            "noise_ratio": 4.2170941157443345
+          }
+        }
+      },
+      "map": {
+        "baseline": {
+          "reliable_grid": 2040,
+          "reliable_region": 1049,
+          "cells_with_points": 2500,
+          "points": 37205,
+          "count_median_region": 8.0,
+          "sigma_median_region": 0.019660644613125652,
+          "sigma_p90_region": 0.05211546471186638,
+          "term_std_region": {
+            "variance": 0.0016095398871832794,
+            "model_variance": 0.014789339614915697,
+            "disagreement": 0.010907953637861272,
+            "systematic": 0.0015
+          }
+        },
+        "current": {
+          "reliable_grid": 2219,
+          "reliable_region": 1115,
+          "cells_with_points": 2499,
+          "points": 33622,
+          "count_median_region": 7.0,
+          "sigma_median_region": 0.02198745107202774,
+          "sigma_p90_region": 0.042480509656926416,
+          "term_std_region": {
+            "variance": 0.0020521192855562243,
+            "model_variance": 0.01525468340454782,
+            "disagreement": 0.01216194286000253,
+            "systematic": 0.0015
+          }
+        }
+      },
+      "geometry": {
+        "baseline": {
+          "depth": {
+            "range_median": 0.7486033162268255,
+            "incidence_median": 0.944063906230009
+          },
+          "lidar": {
+            "range_median": 1.275215861128871,
+            "incidence_median": 0.9181918302006351
+          }
+        }
+      },
+      "cells": {
+        "region": 1264,
+        "known": 924,
+        "known_cached_row": null
+      },
+      "report_filtering": {
+        "depth": {
+          "input": 94487,
+          "retained": 62350,
+          "foreground": 2382
+        },
+        "lidar": {
+          "input": 2164,
+          "retained": 943,
+          "foreground": 64
+        }
+      },
+      "surface_match": true,
+      "wall_time_s": 22.8
+    },
+    {
+      "split": "val",
+      "scenario": "sc_val_002",
+      "wall": 32,
+      "level": "high",
+      "lighting": "dim",
+      "noise_gear": 1.0,
+      "section": "s100",
+      "section_phi_index": 2,
+      "render": {
+        "baseline": {
+          "depth": {
+            "rendered": 207018,
+            "degraded": 95459,
+            "dropped": 111559,
+            "false_return": 9228
+          },
+          "lidar": {
+            "rendered": 8190,
+            "degraded": 2323,
+            "dropped": 5867,
+            "false_return": 322
+          }
+        },
+        "current": {
+          "depth": {
+            "rendered": 205224,
+            "degraded": 93308,
+            "dropped": 111916,
+            "false_return": 9294
+          },
+          "lidar": {
+            "rendered": 8127,
+            "degraded": 2216,
+            "dropped": 5911,
+            "false_return": 312
+          }
+        }
+      },
+      "filter": {
+        "baseline": {
+          "depth": {
+            "input_finite": 95459,
+            "kept": 65258,
+            "outlier": 2593,
+            "low_support": 27608,
+            "invalid": 595741,
+            "foreground": 0,
+            "retained": 65258,
+            "deleted_fraction": 0.3163766643270933,
+            "support2_rays": 26191,
+            "support3_rays": 4292,
+            "std_before_median": 0.025960870575665592,
+            "std_after_median": 0.019939522766631725,
+            "pipeline_sigma_median": 0.005308213797970487,
+            "noise_ratio": 4.890697994415999
+          },
+          "lidar": {
+            "input_finite": 2323,
+            "kept": 1134,
+            "outlier": 26,
+            "low_support": 1163,
+            "invalid": 145133,
+            "foreground": 0,
+            "retained": 1134,
+            "deleted_fraction": 0.5118381403357727,
+            "support2_rays": 480,
+            "support3_rays": 58,
+            "std_before_median": 0.06716516545553755,
+            "std_after_median": 0.05004945504935564,
+            "pipeline_sigma_median": 0.03,
+            "noise_ratio": 2.2388388485179185
+          }
+        },
+        "current": {
+          "depth": {
+            "input_finite": 93308,
+            "kept": 63298,
+            "outlier": 2441,
+            "low_support": 27569,
+            "invalid": 597892,
+            "foreground": 4717,
+            "retained": 58581,
+            "deleted_fraction": 0.3216230119603892,
+            "support2_rays": 25511,
+            "support3_rays": 4092,
+            "std_before_median": 0.02869709330972161,
+            "std_after_median": 0.021533818217625556,
+            "pipeline_sigma_median": 0.005677164367555134,
+            "noise_ratio": 5.054828687667535
+          },
+          "lidar": {
+            "input_finite": 2216,
+            "kept": 1039,
+            "outlier": 16,
+            "low_support": 1161,
+            "invalid": 145240,
+            "foreground": 23,
+            "retained": 1016,
+            "deleted_fraction": 0.5311371841155235,
+            "support2_rays": 461,
+            "support3_rays": 39,
+            "std_before_median": 0.07981073508129148,
+            "std_after_median": 0.055761481122593035,
+            "pipeline_sigma_median": 0.03,
+            "noise_ratio": 2.6603578360430493
+          }
+        }
+      },
+      "map": {
+        "baseline": {
+          "reliable_grid": 1867,
+          "reliable_region": 964,
+          "cells_with_points": 2500,
+          "points": 36740,
+          "count_median_region": 8.0,
+          "sigma_median_region": 0.030664338672827786,
+          "sigma_p90_region": 0.05230839831643969,
+          "term_std_region": {
+            "variance": 0.0019501385007709856,
+            "model_variance": 0.023739410562068325,
+            "disagreement": 0.016973240996994213,
+            "systematic": 0.0015
+          }
+        },
+        "current": {
+          "reliable_grid": 1843,
+          "reliable_region": 897,
+          "cells_with_points": 2497,
+          "points": 30423,
+          "count_median_region": 7.0,
+          "sigma_median_region": 0.030996748015089087,
+          "sigma_p90_region": 0.0520334485990006,
+          "term_std_region": {
+            "variance": 0.0023707111190899126,
+            "model_variance": 0.021431382727855428,
+            "disagreement": 0.018664614318506377,
+            "systematic": 0.0015
+          }
+        }
+      },
+      "geometry": {
+        "baseline": {
+          "depth": {
+            "range_median": 0.7478417319695545,
+            "incidence_median": 0.9442104239914271
+          },
+          "lidar": {
+            "range_median": 1.2701349128961266,
+            "incidence_median": 0.9173982259220375
+          }
+        }
+      },
+      "cells": {
+        "region": 1264,
+        "known": 695,
+        "known_cached_row": null
+      },
+      "report_filtering": {
+        "depth": {
+          "input": 93308,
+          "retained": 58581,
+          "foreground": 4717
+        },
+        "lidar": {
+          "input": 2216,
+          "retained": 1016,
+          "foreground": 23
+        }
+      },
+      "surface_match": true,
+      "wall_time_s": 22.1
+    },
+    {
+      "split": "val",
+      "scenario": "sc_val_002",
+      "wall": 32,
+      "level": "high",
+      "lighting": "dim",
+      "noise_gear": 2.0,
+      "section": "s100",
+      "section_phi_index": 2,
+      "render": {
+        "baseline": {
+          "depth": {
+            "rendered": 207018,
+            "degraded": 95459,
+            "dropped": 111559,
+            "false_return": 9228
+          },
+          "lidar": {
+            "rendered": 8190,
+            "degraded": 2323,
+            "dropped": 5867,
+            "false_return": 322
+          }
+        },
+        "current": {
+          "depth": {
+            "rendered": 205224,
+            "degraded": 93308,
+            "dropped": 111916,
+            "false_return": 9294
+          },
+          "lidar": {
+            "rendered": 8127,
+            "degraded": 2216,
+            "dropped": 5911,
+            "false_return": 312
+          }
+        }
+      },
+      "filter": {
+        "baseline": {
+          "depth": {
+            "input_finite": 95459,
+            "kept": 65352,
+            "outlier": 2499,
+            "low_support": 27608,
+            "invalid": 595741,
+            "foreground": 0,
+            "retained": 65352,
+            "deleted_fraction": 0.31539194837574247,
+            "support2_rays": 26097,
+            "support3_rays": 4386,
+            "std_before_median": 0.05078213716892121,
+            "std_after_median": 0.03938973507939856,
+            "pipeline_sigma_median": 0.005293075310516421,
+            "noise_ratio": 9.594070401383847
+          },
+          "lidar": {
+            "input_finite": 2323,
+            "kept": 1132,
+            "outlier": 28,
+            "low_support": 1163,
+            "invalid": 145133,
+            "foreground": 0,
+            "retained": 1132,
+            "deleted_fraction": 0.5126990959965562,
+            "support2_rays": 482,
+            "support3_rays": 56,
+            "std_before_median": 0.13357248597940613,
+            "std_after_median": 0.09944529241032751,
+            "pipeline_sigma_median": 0.03,
+            "noise_ratio": 4.452416199313538
+          }
+        },
+        "current": {
+          "depth": {
+            "input_finite": 93308,
+            "kept": 63470,
+            "outlier": 2269,
+            "low_support": 27569,
+            "invalid": 597892,
+            "foreground": 8765,
+            "retained": 54705,
+            "deleted_fraction": 0.31977965447764395,
+            "support2_rays": 25339,
+            "support3_rays": 4264,
+            "std_before_median": 0.05613584709890492,
+            "std_after_median": 0.042470850596550785,
+            "pipeline_sigma_median": 0.00559265710224178,
+            "noise_ratio": 10.037419793965777
+          },
+          "lidar": {
+            "input_finite": 2216,
+            "kept": 1042,
+            "outlier": 13,
+            "low_support": 1161,
+            "invalid": 145240,
+            "foreground": 61,
+            "retained": 981,
+            "deleted_fraction": 0.529783393501805,
+            "support2_rays": 458,
+            "support3_rays": 42,
+            "std_before_median": 0.14971087453760834,
+            "std_after_median": 0.10831474622437107,
+            "pipeline_sigma_median": 0.03,
+            "noise_ratio": 4.990362484586945
+          }
+        }
+      },
+      "map": {
+        "baseline": {
+          "reliable_grid": 203,
+          "reliable_region": 90,
+          "cells_with_points": 2500,
+          "points": 36955,
+          "count_median_region": 8.0,
+          "sigma_median_region": 0.0587707804756419,
+          "sigma_p90_region": 0.08099089616193902,
+          "term_std_region": {
+            "variance": 0.002609788505618444,
+            "model_variance": 0.046176387583539494,
+            "disagreement": 0.03287039336600748,
+            "systematic": 0.0015
+          }
+        },
+        "current": {
+          "reliable_grid": 767,
+          "reliable_region": 329,
+          "cells_with_points": 2497,
+          "points": 26693,
+          "count_median_region": 7.0,
+          "sigma_median_region": 0.05236189837260748,
+          "sigma_p90_region": 0.08476895687761486,
+          "term_std_region": {
+            "variance": 0.0029018028085230135,
+            "model_variance": 0.03591208816958042,
+            "disagreement": 0.033007007509116455,
+            "systematic": 0.0015
+          }
+        }
+      },
+      "geometry": {
+        "baseline": {
+          "depth": {
+            "range_median": 0.747111412722263,
+            "incidence_median": 0.9442321416535906
+          },
+          "lidar": {
+            "range_median": 1.266234696773742,
+            "incidence_median": 0.9165758511279456
+          }
+        }
+      },
+      "cells": {
+        "region": 1264,
+        "known": 21,
+        "known_cached_row": null
+      },
+      "report_filtering": {
+        "depth": {
+          "input": 93308,
+          "retained": 54705,
+          "foreground": 8765
+        },
+        "lidar": {
+          "input": 2216,
+          "retained": 981,
+          "foreground": 61
+        }
+      },
+      "surface_match": true,
+      "wall_time_s": 20.6
+    }
+  ],
+  "conclusion": [
+    "1. H1（σ 未接入 + 滤波删点）：H1a 成立；H1b 不成立。实测噪声比（跨帧标准差/管线σ）相机 昏暗×2 档 7.7×、正常×1 档 1.2×；LiDAR 昏暗×2 档 2.6×。",
+    "2. 昏暗×2 档时序滤波删点率：相机 20%、LiDAR 28%；删点不是多数，H1 的删点子项不成立。",
+    "3. H2（高干扰反超）：格数反超 成立；幸存点更集中 不成立；综合 部分成立。",
+    "4. 反超机制（实测方差项）：none|dim|2 每格中位点数 10，model_variance 项中位 52 mm 主导 σ；high|dim|2 点数降至 4，多数格走单点/少点路径，model_variance 中位降到 29 mm，σ 由 disagreement（45 mm）决定，反而有格通过阈值。",
+    "5. 幸存点集中度：滤波后逐射线跨帧 std 中位 none 28 mm vs high 58 mm；'剩余点更集中' 子项见 H2 verdict。",
+    "6. H3（墙面几何）：部分成立。有效格高度集中在个别墙面，视距经 σ∝z² 放大后在阈值边缘翻转，形成 20 倍差。",
+    "7. 本次观测（32 次）复现塌缩与反转：昏暗×2 档下 sc_test_000 有效格 0（none）/8（high），sc_val_002 164/21。",
+    "8. 结论：F8 主因是 F1（σ 未接入）使真实噪声超过 maximum_sigma=0.04，叠加'点数决定方差项路径'的阈值脆弱性；代理 D 接入 σ 后必须重定阈值并重跑校准。",
+    "9. 附带缺陷（详见 defects）：2 帧时序支撑无条件保留、model_variance 在单点格归零造成通过数对丢点率反向敏感，建议代理 D 一并评估。"
+  ]
+}

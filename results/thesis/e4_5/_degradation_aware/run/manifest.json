@@ -1,0 +1,43 @@
+{
+  "experiment": "E4.5",
+  "command": [
+    "experiments/ch4_nbv/e4_5_degradation_aware.py",
+    "--workers",
+    "4",
+    "--output",
+    "results/thesis/e4_5/_degradation_aware/run"
+  ],
+  "created_unix": 1793852056.4865823,
+  "git_commit": "2d0bfc331f2edd8a9da15d0fcbe855d928aa6c40",
+  "code_sha256": "426eee5f2e6cc5f9c05ae514402da66f4c9f13676bf976db29d881f8e2abb2b1",
+  "seed": 0,
+  "episodes": 180,
+  "config": {
+    "split": "test",
+    "sections": [
+      "s0",
+      "s100",
+      "near_above"
+    ],
+    "levels": [
+      "none",
+      "high"
+    ],
+    "lighting": [
+      "normal"
+    ],
+    "gears": [
+      1.0
+    ],
+    "budget": 3,
+    "limit": 15,
+    "workers": 4,
+    "initial_view": "front_0p8",
+    "stop_gain_min": 0.02,
+    "smoke": false
+  },
+  "policies": [
+    "full",
+    "full_no_degradation"
+  ]
+}

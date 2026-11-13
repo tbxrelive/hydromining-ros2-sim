@@ -1,0 +1,30 @@
+{
+  "volume_removed_m3": 3.7946756826137085e-05,
+  "cumulative_volume_m3": 0.001707604057176169,
+  "max_depth_m": 0.012237250804901123,
+  "cumulative_depth_m": 0.045655667781829834,
+  "elapsed_s": 3.1471776512137226,
+  "steps": 16,
+  "max_speed_m_s": 0.004403119906783104,
+  "spacing_m": 0.03360404477777778,
+  "shot": 9,
+  "calibrated": false,
+  "solve_wall_s": 1.8309942599735223,
+  "position_mesh": [
+    -0.7335147639046589,
+    0.12042621798830927,
+    0.8846831784511684
+  ],
+  "direction_mesh": [
+    0.02351083465772147,
+    0.010602767412773086,
+    -0.9996673556623166
+  ],
+  "pressure_mpa": 20.0,
+  "nozzle_diameter_m": 0.002,
+  "outlet_velocity_m_s": 190.0,
+  "flow_m3_s": 0.0005969026041820607,
+  "hydraulic_power_w": 11938.052083641214,
+  "water_used_m3": 0.001878558535833052,
+  "hydraulic_energy_j": 37571.17071666104
+}

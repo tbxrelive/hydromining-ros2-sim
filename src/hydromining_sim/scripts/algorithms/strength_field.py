@@ -2,12 +2,14 @@
 
 默认**不启用**：L0 与 Level Set 的破煤路径在 `strength_field=None` 时与当前
 结果逐位一致。启用后 R_c 乘以空间强度场（对数正态起伏 + 相关长度 + 硬块/
-夹矸），用于阶段 5 的"强度未知、非均质煤体"实验。
+夹矸），用于阶段 5 的"强度未知、非均质煤体"实验。语义为**破煤速率乘子**：
+>1 破得更快（煤更软），<1 更难破（如夹矸）。
 
 场定义（局部墙面坐标，u,v 沿墙、z 指向观察者）：
     multiplier(x) = exp(σ_f · g(x)) · Π(1 − 硬块掩码 + 硬块强度·硬块掩码)
 g(x) 为若干随机 Fourier 模叠加，截断到 0 附近（近似对数正态），相关长度由
-波数尺度给出；同一种子必得同一场。硬块为轴对齐盒，强度 >1 表示夹矸更难破煤。
+波数尺度给出；同一种子必得同一场。硬块为轴对齐盒，strength 为该处的破煤
+速率乘子（>1 更软、破得更快；<1 更硬、更难破）。
 """
 import numpy as np
 
@@ -23,7 +25,7 @@ class StrengthField:
             sigma: 对数正态起伏的标准差（0 表示均质）。
             modes: Fourier 模数。
             inclusions: 硬块列表，每项 (u0, v0, half_u, half_v, strength)，
-                strength 为乘子（>1 更难破煤）。
+                strength 为破煤速率乘子（>1 更软、破得更快；<1 更硬、更难破）。
             location: 场的平移（便于不同墙面对齐）。
         """
         if isinstance(seed, bool) or not isinstance(seed, (int, np.integer)) or seed < 0:

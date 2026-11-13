@@ -1,0 +1,44 @@
+{
+  "experiment": "E2.4",
+  "episodes": 12,
+  "mean_absolute_depth_error_m_mean": 4.752749873659923e-05,
+  "mean_absolute_depth_error_m_std": 5.181672258597945e-05,
+  "mean_absolute_depth_error_m_n": 12,
+  "rms_depth_error_m_mean": 0.00011832668105901468,
+  "rms_depth_error_m_std": 0.00014119863477451234,
+  "rms_depth_error_m_n": 12,
+  "relative_volume_error_mean": 0.006262699357245252,
+  "relative_volume_error_std": 0.004104609937862388,
+  "relative_volume_error_n": 12,
+  "max_depth_difference_m_mean": 0.0009816276530424755,
+  "max_depth_difference_m_std": 0.0008621951532925273,
+  "max_depth_difference_m_n": 12,
+  "passed": true,
+  "by_condition": {
+    "control": {
+      "passed": true,
+      "cases": 6,
+      "rms_depth_error_m_max": 0.00047007390368112586,
+      "max_depth_difference_m_max": 0.002932228147983551
+    },
+    "heterogeneous": {
+      "passed": true,
+      "cases": 6,
+      "rms_depth_error_m_max": 0.00034435839999404007,
+      "max_depth_difference_m_max": 0.0015620067715644836
+    }
+  },
+  "setup_s": {
+    "control": 22.553082687983988,
+    "heterogeneous": 23.18351773597533
+  },
+  "grid_spacing_m": 0.005,
+  "grid_shape": [
+    150,
+    150,
+    115
+  ],
+  "signature": "eab9ec3f4717d22eca0eef3277eaddb9b2d2c81b64c57aca99b929ddad0dc10f",
+  "training_performed": false,
+  "wall_time_s": 231.71446013698005
+}

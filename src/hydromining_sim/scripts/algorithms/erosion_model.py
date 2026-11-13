@@ -110,6 +110,7 @@ class DefaultErosionKernel(ErosionKernel):
         'beta': 2.0,                  # R_c 的靶距指数（充分发展射流：v∝1/s，动压∝1/s²）
         'pressure_threshold': 5.0,    # 阈值破煤压力 [MPa]；工程取值（见标定依据 4.2）
         'min_distance': 0.01,         # 靶距下限，避免除零 [m]
+        'max_distance': float('inf'), # 射流有效射程 [m]；超出后不再破煤（inf = 不截止）
         'b_base': 0.001,              # 喷嘴半宽 [m]（2 mm 喷嘴）
         'b_pressure': 0.0,            # 文献：半宽与压力无关；参数保留供敏感性检验
         'b_distance': 0.22,           # 射流半宽增长系数（Zhang & Zou：b = 0.22x）
@@ -134,6 +135,7 @@ class DefaultErosionKernel(ErosionKernel):
         self.beta = values['beta']
         self.pressure_threshold = values['pressure_threshold']
         self.min_distance = values['min_distance']
+        self.max_distance = values['max_distance']
         self.b_base = values['b_base']
         self.b_pressure = values['b_pressure']
         self.b_distance = values['b_distance']
@@ -175,12 +177,15 @@ class DefaultErosionKernel(ErosionKernel):
         Returns:
             中心冲蚀速度 [m/s]
         """
-        if distance < self.min_distance:
-            distance = self.min_distance  # 避免除以零
+        distance = np.maximum(np.asarray(distance, dtype=float), self.min_distance)
         effective = pressure - self.threshold(coal_strength_mpa)
         if effective <= 0:
-            return 0.0
-        return self.k*(effective**self.alpha)/(distance**self.beta)
+            rate = np.zeros_like(distance)
+        else:
+            rate = self.k*(effective**self.alpha)/(distance**self.beta)
+        # 超出射流有效射程：动压不足以破煤（sim-v2.5；max_distance 默认 inf）。
+        rate = np.where(distance > self.max_distance, 0., rate)
+        return float(rate) if np.ndim(rate) == 0 else rate
 
     def b(self, pressure: float, distance: float) -> float:
         """
@@ -207,16 +212,21 @@ class ErosionModel:
     occluders in the same coordinate frame. No angular attenuation is invented.
     """
 
-    def __init__(self, erosion_kernel, strength_field=None):
+    def __init__(self, erosion_kernel, strength_field=None, elementwise_standoff=False):
         """strength_field 为可选的空间强度乘子（E3-v2 3.3 节，默认关闭）。
 
         可调用对象，输入与模拟网格同坐标系的点 (..., 3)，返回逐点乘子；
         None 时 R_c 不变，与当前结果逐位一致。
+
+        elementwise_standoff（sim-v2.5，默认 False）：True 时每个表面点用自身
+        到喷嘴的距离计算 R_c 与射流半宽，深坑里的点靶距更大、冲刷更弱，超过
+        kernel.max_distance 后停止破煤。False 时与旧行为逐位一致。
         """
         if strength_field is not None and not callable(strength_field):
             raise ValueError('strength_field must be callable or None')
         self.kernel = erosion_kernel
         self.strength_field = strength_field
+        self.elementwise_standoff = bool(elementwise_standoff)
         self.last_hit_distance = None
 
     @staticmethod
@@ -303,7 +313,13 @@ class ErosionModel:
         exposed = (np.abs(first-distances) < 0.05*spacing) & (np.sum(outward*directions, axis=1) < -1e-4)
         forward = delta@action.direction > 0
         r = self.compute_radial_distance(surface, action.position, action.direction)
-        response = exposed*forward*rc*self.kernel.kernel_F(r/radius)
+        if self.elementwise_standoff:
+            # 逐点靶距：用每个表面点到喷嘴的距离，而不是中心命中点的标量。
+            rates = self.kernel.R_c(action.pressure, distances)
+            radii = np.maximum(self.kernel.b(action.pressure, distances), 1e-9)
+            response = exposed*forward*rates*self.kernel.kernel_F(r/radii)
+        else:
+            response = exposed*forward*rc*self.kernel.kernel_F(r/radius)
         if self.strength_field is not None:
             # 非均质强度场：R_c 逐点乘以乘子（默认关闭，开启时影响下游结果）。
             response = response*self.strength_field(selected)

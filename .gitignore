@@ -153,3 +153,13 @@ results/gui_demo_*/
 
 # 阶段 6 无 GUI 验收的临时网格/日志（可由脚本重建）
 results/thesis/**/phase6_acceptance/
+
+# 大体积实验产物（2026-11 清理）：训练过程目录、点云/高度场快照、模型权重与网格。
+# 约定：results 下只提交 manifest / summary / figures；这些都能由脚本复算。
+results/phase7_training/
+results/thesis/**/collect/
+results/**/*.npz
+results/**/*.pkl
+results/**/*.zip
+results/**/*.obj
+results/**/*.npy

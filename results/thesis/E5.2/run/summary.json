@@ -1,0 +1,21 @@
+{
+  "experiment": "E5.2",
+  "episodes": 8,
+  "return_mean": -199.3817804607426,
+  "return_std": 170.05894658441528,
+  "return_n": 8,
+  "steps_mean": 25.0,
+  "steps_std": 5.42481072744215,
+  "steps_n": 8,
+  "seed": 0,
+  "success_rate": {
+    "rule": 0.0,
+    "drl": 0.0
+  },
+  "false_achieved": {
+    "rule": 0,
+    "drl": 0
+  },
+  "drl_skipped": null,
+  "note": "非均质强度场对策略不可见；好坏如实记录"
+}

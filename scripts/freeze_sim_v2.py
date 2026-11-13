@@ -20,16 +20,18 @@ sys.path.insert(0, str(ROOT))
 from freeze_sim_v1 import LOCKED_FILES, digest  # noqa: E402
 
 LOCK = ROOT/'configs/sim_v2.lock.json'
-VERSION = 'sim-v2'
+VERSION = 'sim-v2.5'
 
 
 def build():
     """构造锁文件内容。"""
     return {'version': VERSION,
-            'frozen_at': '2026-11-03',
-            'supersedes': 'sim-v1b',
-            'note': '传感器模型 v2 + 动态水雾 + Level Set 提速（数值等价）+ 验证集 ≥30 工况；'
-                    '破煤核物理不变',
+            'frozen_at': '2026-11-06',
+            'supersedes': 'sim-v2.4',
+            'note': 'sim-v2.4 + 三处默认关闭的物理/规则增量：蚀除核新增射流有效射程 '
+                    'max_distance（默认 inf，不截止）；L0 规则可按时长=缺口/R_c 推导 '
+                    '（rule_duration_from_kernel，默认 False）；L0 规则可选防重复喷射 '
+                    '（repel_radius，默认 None）。三个默认值下既有任务数值逐位不变',
             'files': {path: digest(path) for path in LOCKED_FILES}}
 
 

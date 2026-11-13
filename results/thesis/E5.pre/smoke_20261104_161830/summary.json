@@ -1,0 +1,64 @@
+{
+  "experiment": "E5.pre",
+  "episodes": 4,
+  "water_m3_mean": 0.15158970234896857,
+  "water_m3_std": 0.004376641645682881,
+  "water_m3_n": 4,
+  "duration_s_mean": 207.35790530079976,
+  "duration_s_std": 5.986760511026376,
+  "duration_s_n": 4,
+  "removed_volume_m3_mean": 0.008788298603577384,
+  "removed_volume_m3_std": 0.0010534883899099509,
+  "removed_volume_m3_n": 4,
+  "truth_fraction_mean": 0.9718183576480992,
+  "truth_fraction_std": 0.02414908283649691,
+  "truth_fraction_n": 4,
+  "seed": 10000,
+  "gate": {
+    "conditions": {
+      "homogeneous": {
+        "episodes": 2,
+        "success_rate": 1.0,
+        "success_wilson_ci": [
+          0.34238022750665303,
+          1.0
+        ],
+        "through_cut_rate": 0.0,
+        "water_m3_mean": 0.14785672342171197,
+        "duration_s_mean": 202.2516040224582,
+        "sprays_mean": 40.0
+      },
+      "heterogeneous": {
+        "episodes": 2,
+        "success_rate": 1.0,
+        "success_wilson_ci": [
+          0.34238022750665303,
+          1.0
+        ],
+        "through_cut_rate": 0.0,
+        "water_m3_mean": 0.15532268127622517,
+        "duration_s_mean": 212.46420657914132,
+        "sprays_mean": 43.5
+      }
+    },
+    "success_drop_pp": 0.0,
+    "water_increase_pct": 0.050494544189370716,
+    "duration_increase_pct": 0.050494544189370716,
+    "criteria": {
+      "success_drop": 0.15,
+      "relative_increase": 0.2
+    },
+    "gate_pass": false,
+    "tests": {
+      "mcnemar_success": {
+        "b": 0,
+        "c": 0,
+        "p_value": 1.0,
+        "n_discordant": 0
+      },
+      "wilcoxon_water": null,
+      "wilcoxon_duration": null
+    }
+  },
+  "wall_time_s": 20.21606852900004
+}

@@ -1,0 +1,307 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.9">
+  <world name="hydromining_world">
+
+    <physics name="physics" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics" />
+
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands" />
+
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster" />
+
+    
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+
+    <plugin filename="gz-sim-particle-emitter-system" name="gz::sim::systems::ParticleEmitter" />
+    <plugin filename="libWaterJetEffects.so" name="hydromining::WaterJetEffects" />
+
+    <gravity>0 0 -9.81</gravity>
+
+    <scene>
+      <ambient>.055 .05 .045 1</ambient>
+      <background>.02 .02 .025 1</background>
+      <shadows>true</shadows>
+    </scene>
+
+    <light name="sun" type="directional">
+      <pose>0 0 6 0 0 0</pose>
+      <cast_shadows>true</cast_shadows>
+      <diffuse>.30 .27 .22 1</diffuse>
+      <specular>.05 .04 .03 1</specular>
+      <direction>-0.3 0.4 -1</direction>
+    </light>
+
+    
+    <light name="side_light" type="point">
+      <pose>-1.5 1.0 2.0 0 0 0</pose>
+      <diffuse>.55 .43 .30 1</diffuse>
+      <specular>.08 .06 .04 1</specular>
+      <attenuation>
+        <range>8</range>
+        <linear>0.1</linear>
+        <constant>0.2</constant>
+        <quadratic>0.01</quadratic>
+      </attenuation>
+    </light>
+
+    <model name="ground">
+      <static>true</static>
+      <link name="ground_link">
+        <collision name="ground_collision">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>20 20</size>
+            </plane>
+          </geometry>
+        </collision>
+        <visual name="ground_visual">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>20 20</size>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>.09 .08 .07 1</ambient>
+            <diffuse>.09 .08 .07 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    
+    <include>
+      <uri>model://coal_wall</uri>
+      <name>coal_wall</name>
+      <pose>1.5 0 1.5 0 -1.9198621771937625 0</pose>
+    </include>
+
+  <light name="headlamp" type="point"><pose>0.2 0 1.25 0 0 0</pose><diffuse>0.55 0.48 0.38 1</diffuse><specular>0.15 0.12 0.08 1</specular><attenuation><range>4.5</range><linear>0.35</linear><constant>0.35</constant><quadratic>0.08</quadratic></attenuation></light><model name="tunnel_floor"><static>true</static><link name="link"><collision name="c"><geometry><box><size>7 3.6 0.02</size></box></geometry></collision><visual name="v"><geometry><box><size>7 3.6 0.02</size></box></geometry><material><ambient>0.08 0.07 0.06 1</ambient><diffuse>0.13 0.115 0.10 1</diffuse><specular>0.02 0.02 0.02 1</specular></material></visual></link><pose>0.6 0 -0.01 0 0 0</pose></model><model name="tunnel_wall_left"><static>true</static><link name="link"><collision name="c"><geometry><box><size>7 0.25 3.2</size></box></geometry></collision><visual name="v"><geometry><box><size>7 0.25 3.2</size></box></geometry><material><ambient>0.09 0.085 0.08 1</ambient><diffuse>0.16 0.15 0.14 1</diffuse><specular>0.03 0.03 0.03 1</specular></material></visual></link><pose>0.6 1.75 1.6 0 0 0</pose></model><model name="tunnel_wall_right"><static>true</static><link name="link"><collision name="c"><geometry><box><size>7 0.25 3.2</size></box></geometry></collision><visual name="v"><geometry><box><size>7 0.25 3.2</size></box></geometry><material><ambient>0.09 0.085 0.08 1</ambient><diffuse>0.16 0.15 0.14 1</diffuse><specular>0.03 0.03 0.03 1</specular></material></visual></link><pose>0.6 -1.75 1.6 0 0 0</pose></model><model name="tunnel_roof"><static>true</static><link name="link"><collision name="c"><geometry><box><size>7 3.6 0.25</size></box></geometry></collision><visual name="v"><geometry><box><size>7 3.6 0.25</size></box></geometry><material><ambient>0.09 0.085 0.08 1</ambient><diffuse>0.16 0.15 0.14 1</diffuse><specular>0.03 0.03 0.03 1</specular></material></visual></link><pose>0.6 0 3.2 0 0 0</pose></model><model name="tunnel_back"><static>true</static><link name="link"><collision name="c"><geometry><box><size>0.3 3.6 3.2</size></box></geometry></collision><visual name="v"><geometry><box><size>0.3 3.6 3.2</size></box></geometry><material><ambient>0.09 0.085 0.08 1</ambient><diffuse>0.16 0.15 0.14 1</diffuse><specular>0.03 0.03 0.03 1</specular></material></visual></link><pose>2.9 0 1.6 0 0 0</pose></model><model name="conveyor"><static>true</static><link name="link"><collision name="c"><geometry><box><size>5.5 0.6 0.18</size></box></geometry></collision><visual name="v"><geometry><box><size>5.5 0.6 0.18</size></box></geometry><material><ambient>0.10 0.09 0.08 1</ambient><diffuse>0.18 0.16 0.14 1</diffuse></material></visual></link><pose>0.8 -1.25 0.35 0 0 0</pose></model><model name="post_0_l"><static>true</static><link name="link"><collision name="c"><geometry><cylinder><radius>0.07</radius><length>3.0</length></cylinder></geometry></collision><visual name="v"><geometry><cylinder><radius>0.07</radius><length>3.0</length></cylinder></geometry><material><ambient>0.12 0.10 0.07 1</ambient><diffuse>0.22 0.18 0.10 1</diffuse><specular>0.25 0.22 0.15 1</specular></material></visual></link><pose>-0.6 1.45 1.5 0 0 0</pose></model><model name="post_0_r"><static>true</static><link name="link"><collision name="c"><geometry><cylinder><radius>0.07</radius><length>3.0</length></cylinder></geometry></collision><visual name="v"><geometry><cylinder><radius>0.07</radius><length>3.0</length></cylinder></geometry><material><ambient>0.12 0.10 0.07 1</ambient><diffuse>0.22 0.18 0.10 1</diffuse><specular>0.25 0.22 0.15 1</specular></material></visual></link><pose>-0.6 -1.45 1.5 0 0 0</pose></model><model name="post_1_l"><static>true</static><link name="link"><collision name="c"><geometry><cylinder><radius>0.07</radius><length>3.0</length></cylinder></geometry></collision><visual name="v"><geometry><cylinder><radius>0.07</radius><length>3.0</length></cylinder></geometry><material><ambient>0.12 0.10 0.07 1</ambient><diffuse>0.22 0.18 0.10 1</diffuse><specular>0.25 0.22 0.15 1</specular></material></visual></link><pose>0.4 1.45 1.5 0 0 0</pose></model><model name="post_1_r"><static>true</static><link name="link"><collision name="c"><geometry><cylinder><radius>0.07</radius><length>3.0</length></cylinder></geometry></collision><visual name="v"><geometry><cylinder><radius>0.07</radius><length>3.0</length></cylinder></geometry><material><ambient>0.12 0.10 0.07 1</ambient><diffuse>0.22 0.18 0.10 1</diffuse><specular>0.25 0.22 0.15 1</specular></material></visual></link><pose>0.4 -1.45 1.5 0 0 0</pose></model><model name="post_2_l"><static>true</static><link name="link"><collision name="c"><geometry><cylinder><radius>0.07</radius><length>3.0</length></cylinder></geometry></collision><visual name="v"><geometry><cylinder><radius>0.07</radius><length>3.0</length></cylinder></geometry><material><ambient>0.12 0.10 0.07 1</ambient><diffuse>0.22 0.18 0.10 1</diffuse><specular>0.25 0.22 0.15 1</specular></material></visual></link><pose>1.4 1.45 1.5 0 0 0</pose></model><model name="post_2_r"><static>true</static><link name="link"><collision name="c"><geometry><cylinder><radius>0.07</radius><length>3.0</length></cylinder></geometry></collision><visual name="v"><geometry><cylinder><radius>0.07</radius><length>3.0</length></cylinder></geometry><material><ambient>0.12 0.10 0.07 1</ambient><diffuse>0.22 0.18 0.10 1</diffuse><specular>0.25 0.22 0.15 1</specular></material></visual></link><pose>1.4 -1.45 1.5 0 0 0</pose></model><model name="beam_0"><static>true</static><link name="link"><collision name="c"><geometry><box><size>0.18 3.0 0.12</size></box></geometry></collision><visual name="v"><geometry><box><size>0.18 3.0 0.12</size></box></geometry><material><ambient>0.12 0.10 0.07 1</ambient><diffuse>0.22 0.18 0.10 1</diffuse></material></visual></link><pose>-0.6 0 2.95 0 0 0</pose></model><model name="beam_1"><static>true</static><link name="link"><collision name="c"><geometry><box><size>0.18 3.0 0.12</size></box></geometry></collision><visual name="v"><geometry><box><size>0.18 3.0 0.12</size></box></geometry><material><ambient>0.12 0.10 0.07 1</ambient><diffuse>0.22 0.18 0.10 1</diffuse></material></visual></link><pose>0.4 0 2.95 0 0 0</pose></model><model name="beam_2"><static>true</static><link name="link"><collision name="c"><geometry><box><size>0.18 3.0 0.12</size></box></geometry></collision><visual name="v"><geometry><box><size>0.18 3.0 0.12</size></box></geometry><material><ambient>0.12 0.10 0.07 1</ambient><diffuse>0.22 0.18 0.10 1</diffuse></material></visual></link><pose>1.4 0 2.95 0 0 0</pose></model><model name="dust"><static>true</static><link name="dust_link"><particle_emitter name="dust_emitter" type="point"><emitting>true</emitting><size>0.8 3.0 0.8</size><particle_size>0.03 0.03 0.03</particle_size><lifetime>8</lifetime><rate>18</rate><color_start>0.55 0.50 0.44 0.25</color_start><color_end>0.35 0.33 0.30 0.0</color_end><min_velocity>0.01</min_velocity><max_velocity>0.05</max_velocity><velocity>0.02 0.0 0.01</velocity></particle_emitter></link><pose>0.9 0 2.1 0 0 0</pose></model><gui fullscreen="0"><plugin filename="MinimalScene" name="3D View">
+  <gz-gui>
+    <title>3D View</title>
+    <property type="bool" key="showTitleBar">false</property>
+    <property type="string" key="state">docked</property>
+  </gz-gui>
+
+  <engine>ogre2</engine>
+  <scene>scene</scene>
+  <ambient_light>0.4 0.4 0.4</ambient_light>
+  <background_color>0.8 0.8 0.8</background_color>
+  <camera_pose>-6 0 6 0 0.5 0</camera_pose>
+</plugin>
+
+
+<plugin filename="EntityContextMenuPlugin" name="Entity context menu">
+  <gz-gui>
+    <property key="state" type="string">floating</property>
+    <property key="width" type="double">5</property>
+    <property key="height" type="double">5</property>
+    <property key="showTitleBar" type="bool">false</property>
+  </gz-gui>
+</plugin>
+<plugin filename="GzSceneManager" name="Scene Manager">
+  <gz-gui>
+    <property key="resizable" type="bool">false</property>
+    <property key="width" type="double">5</property>
+    <property key="height" type="double">5</property>
+    <property key="state" type="string">floating</property>
+    <property key="showTitleBar" type="bool">false</property>
+  </gz-gui>
+</plugin>
+<plugin filename="InteractiveViewControl" name="Interactive view control">
+  <gz-gui>
+    <property key="resizable" type="bool">false</property>
+    <property key="width" type="double">5</property>
+    <property key="height" type="double">5</property>
+    <property key="state" type="string">floating</property>
+    <property key="showTitleBar" type="bool">false</property>
+  </gz-gui>
+</plugin>
+<plugin filename="CameraTracking" name="Camera Tracking">
+  <gz-gui>
+    <property key="resizable" type="bool">false</property>
+    <property key="width" type="double">5</property>
+    <property key="height" type="double">5</property>
+    <property key="state" type="string">floating</property>
+    <property key="showTitleBar" type="bool">false</property>
+  </gz-gui>
+</plugin>
+<plugin filename="MarkerManager" name="Marker manager">
+  <gz-gui>
+    <property key="resizable" type="bool">false</property>
+    <property key="width" type="double">5</property>
+    <property key="height" type="double">5</property>
+    <property key="state" type="string">floating</property>
+    <property key="showTitleBar" type="bool">false</property>
+  </gz-gui>
+</plugin>
+<plugin filename="SelectEntities" name="Select Entities">
+  <gz-gui>
+    <property key="resizable" type="bool">false</property>
+    <property key="width" type="double">5</property>
+    <property key="height" type="double">5</property>
+    <property key="state" type="string">floating</property>
+    <property key="showTitleBar" type="bool">false</property>
+  </gz-gui>
+</plugin>
+
+<plugin filename="Spawn" name="Spawn Entities">
+  <gz-gui>
+    <property key="resizable" type="bool">false</property>
+    <property key="width" type="double">5</property>
+    <property key="height" type="double">5</property>
+    <property key="state" type="string">floating</property>
+    <property key="showTitleBar" type="bool">false</property>
+  </gz-gui>
+</plugin>
+
+<plugin filename="VisualizationCapabilities" name="Visualization Capabilities">
+  <gz-gui>
+    <property key="resizable" type="bool">false</property>
+    <property key="width" type="double">5</property>
+    <property key="height" type="double">5</property>
+    <property key="state" type="string">floating</property>
+    <property key="showTitleBar" type="bool">false</property>
+  </gz-gui>
+</plugin>
+
+
+<plugin filename="WorldControl" name="World control">
+  <gz-gui>
+    <title>World control</title>
+    <property type="bool" key="showTitleBar">false</property>
+    <property type="bool" key="resizable">false</property>
+    <property type="double" key="height">72</property>
+    <property type="double" key="z">1</property>
+
+    <property type="string" key="state">floating</property>
+    <anchors target="3D View">
+      <line own="left" target="left" />
+      <line own="bottom" target="bottom" />
+    </anchors>
+  </gz-gui>
+
+  <play_pause>true</play_pause>
+  <step>true</step>
+  <start_paused>true</start_paused>
+  <use_event>true</use_event>
+
+</plugin>
+
+
+<plugin filename="WorldStats" name="World stats">
+  <gz-gui>
+    <title>World stats</title>
+    <property type="bool" key="showTitleBar">false</property>
+    <property type="bool" key="resizable">false</property>
+    <property type="double" key="height">110</property>
+    <property type="double" key="width">290</property>
+    <property type="double" key="z">1</property>
+
+    <property type="string" key="state">floating</property>
+    <anchors target="3D View">
+      <line own="right" target="right" />
+      <line own="bottom" target="bottom" />
+    </anchors>
+  </gz-gui>
+
+  <sim_time>true</sim_time>
+  <real_time>true</real_time>
+  <real_time_factor>true</real_time_factor>
+  <iterations>true</iterations>
+</plugin>
+
+
+<plugin filename="Shapes" name="Shapes">
+  <gz-gui>
+    <property key="resizable" type="bool">false</property>
+    <property key="x" type="double">0</property>
+    <property key="y" type="double">0</property>
+    <property key="width" type="double">300</property>
+    <property key="height" type="double">50</property>
+    <property key="state" type="string">floating</property>
+    <property key="showTitleBar" type="bool">false</property>
+    <property key="cardBackground" type="string">#666666</property>
+  </gz-gui>
+</plugin>
+
+
+<plugin filename="Lights" name="Lights">
+  <gz-gui>
+    <property key="resizable" type="bool">false</property>
+    <property key="x" type="double">300</property>
+    <property key="y" type="double">0</property>
+    <property key="width" type="double">150</property>
+    <property key="height" type="double">50</property>
+    <property key="state" type="string">floating</property>
+    <property key="showTitleBar" type="bool">false</property>
+    <property key="cardBackground" type="string">#666666</property>
+  </gz-gui>
+</plugin>
+
+
+<plugin filename="TransformControl" name="Transform control">
+  <gz-gui>
+    <property key="resizable" type="bool">false</property>
+    <property key="x" type="double">0</property>
+    <property key="y" type="double">50</property>
+    <property key="width" type="double">250</property>
+    <property key="height" type="double">50</property>
+    <property key="state" type="string">floating</property>
+    <property key="showTitleBar" type="bool">false</property>
+    <property key="cardBackground" type="string">#777777</property>
+  </gz-gui>
+</plugin>
+
+
+<plugin filename="Screenshot" name="Screenshot">
+  <gz-gui>
+    <property key="resizable" type="bool">false</property>
+    <property key="x" type="double">250</property>
+    <property key="y" type="double">50</property>
+    <property key="width" type="double">50</property>
+    <property key="height" type="double">50</property>
+    <property key="state" type="string">floating</property>
+    <property key="showTitleBar" type="bool">false</property>
+    <property key="cardBackground" type="string">#777777</property>
+  </gz-gui>
+</plugin>
+
+
+<plugin filename="CopyPaste" name="CopyPaste">
+  <gz-gui>
+    <property key="resizable" type="bool">false</property>
+    <property key="x" type="double">300</property>
+    <property key="y" type="double">50</property>
+    <property key="width" type="double">100</property>
+    <property key="height" type="double">50</property>
+    <property key="state" type="string">floating</property>
+    <property key="showTitleBar" type="bool">false</property>
+    <property key="cardBackground" type="string">#777777</property>
+  </gz-gui>
+</plugin>
+
+
+<plugin filename="ComponentInspector" name="Component inspector">
+  <gz-gui>
+    <property type="bool" key="showTitleBar">false</property>
+    <property type="string" key="state">docked</property>
+  </gz-gui>
+</plugin>
+
+
+<plugin filename="EntityTree" name="Entity tree">
+  <gz-gui>
+    <property type="bool" key="showTitleBar">false</property>
+    <property type="string" key="state">docked</property>
+  </gz-gui>
+</plugin>
+<plugin filename="HydrominingStatus" name="Hydromining status"><gz-gui><property key="state" type="string">floating</property><property key="width" type="double">340</property><property key="height" type="double">220</property><property key="y" type="double">90</property></gz-gui></plugin></gui></world>
+</sdf>

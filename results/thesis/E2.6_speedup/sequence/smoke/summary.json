@@ -1,0 +1,68 @@
+{
+  "experiment": "E2.6_speedup/sequence",
+  "mode": "smoke",
+  "criterion": {
+    "metric": "真值高度图逐格差 RMS",
+    "threshold_m": 0.0005,
+    "scope": "全部发次（预喷 + 贪心）"
+  },
+  "scenarios": [
+    {
+      "scenario": "sc_test_000",
+      "wall": 20,
+      "mesh": "coal_20.obj",
+      "preset_shots": 0,
+      "greedy_shots": 3,
+      "total_shots": 3,
+      "stop_reason": "max_shots",
+      "construction_s": 29.6,
+      "initial_phi_identical": true,
+      "criterion_pass": true,
+      "max_rms_m": 0.00019054424774367362,
+      "max_height_diff_m": 0.0026090145111083984,
+      "max_rms_greedy_m": 0.00019054424774367362,
+      "probe_k": 1,
+      "probe_arms": [
+        {
+          "arm": "f32_new",
+          "solver": "new",
+          "start_dtype": "float32",
+          "shots": 2,
+          "decision_matches": 1,
+          "matches_s100_style": false,
+          "final_phi_max_abs_diff_m": 0.05787844955921173,
+          "final_height_rms_m": 0.00014676546561531723,
+          "final_height_max_m": 0.0016980171203613281,
+          "start_quantization_m": 0.0
+        },
+        {
+          "arm": "f64_new",
+          "solver": "new",
+          "start_dtype": "float64",
+          "shots": 2,
+          "decision_matches": 1,
+          "matches_s100_style": false,
+          "final_phi_max_abs_diff_m": 0.05787844955921173,
+          "final_height_rms_m": 0.00014676546561531723,
+          "final_height_max_m": 0.0016980171203613281,
+          "start_quantization_m": 0.0
+        },
+        {
+          "arm": "f32_old",
+          "solver": "old",
+          "start_dtype": "float32",
+          "shots": 2,
+          "decision_matches": 2,
+          "matches_s100_style": true,
+          "final_phi_max_abs_diff_m": 0.0,
+          "final_height_rms_m": 0.0,
+          "final_height_max_m": 0.0,
+          "start_quantization_m": 0.0
+        }
+      ]
+    }
+  ],
+  "pass_all": true,
+  "probe_explanation": "S50 快照 float32 量化最大偏差 0.000e+00 m；同求解器 float32 续跑可复现（f32_old 匹配）、跨求解器不匹配（f32_new 不匹配）：差异主要来自求解器路径切换（活动子块 + 窄带重初始化），float32 量化单独不足以翻转决策；三臂共 2 处贪心决策与从头跑不一致（逐发记录见 probe_rows.jsonl）",
+  "wall_time_s": 405.6
+}

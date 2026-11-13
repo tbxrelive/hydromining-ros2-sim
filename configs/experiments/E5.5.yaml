@@ -1,0 +1,10 @@
+# E5.5 Gazebo 抽查调度配置（phase7_real_loop.py，无 GUI）
+output: results/thesis/E5.5
+episodes: 5           # 正式 ≥5 回合
+max_steps: 24
+seed: 0
+task: large
+gpu_policy: "CUDA_VISIBLE_DEVICES=1,2"   # 0 号卡不用
+smoke:
+  episodes: 2
+  max_steps: 10

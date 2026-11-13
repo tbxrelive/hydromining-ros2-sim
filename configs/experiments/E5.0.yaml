@@ -1,0 +1,10 @@
+# E5.0 奖励性质冒烟（⛔ 关卡）配置
+# 构造回合 + 规则策略运行，断言打穿回报 < 达标回报（严格）。
+output: results/thesis/E5.0
+episodes: 3          # rule / drill / achieved 各一
+max_steps: 30        # 三回合合计 ≤37 步（≤100 步约束）
+seed: 0
+penalty_mode: e5     # safe_failure_penalty（≈340.68），legacy=旧常量 5 仅对照
+smoke:
+  episodes: 3
+  max_steps: 30

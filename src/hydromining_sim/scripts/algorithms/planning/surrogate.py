@@ -39,19 +39,22 @@ class SurrogateWorld:
 
     def __init__(self, mesh_path, resolution=(96, 96, 64), dt=0.2,
                  mesh_pose=(1.5, 0., 1.5, 0., -1.9198621771937625, 0.), tcp_erosion_offset=0.,
-                 local_task=None, local_output='/tmp/hydromining_local_surrogate', kernel=None):
+                 local_task=None, local_output='/tmp/hydromining_local_surrogate', kernel=None,
+                 strength_field=None):
         # kernel 省略时用 DefaultErosionKernel，与重构前的数值逐位一致。
+        # strength_field 为可选空间强度乘子（阶段 5 非均质煤体）；默认 None 逐位不变。
         if local_task:
             from ..local_spray_simulation import LocalSpraySimulation
             self.simulation_ = LocalSpraySimulation(mesh_path, local_task['source_coal_pose'],
                 local_task['region_center_world'], local_task['wall_normal_world'], local_output,
                 dt=dt, wall_budget_s=180., spacing=local_task['geometry_spacing_m'],
                 patch_extent=local_task['patch_extent_m'], wall_thickness=local_task['wall_thickness_m'],
-                kernel=kernel)
+                kernel=kernel, strength_field=strength_field)
             self.rotation_ = self.simulation_.frame_.axes
             self.translation_ = self.simulation_.frame_.origin
         else:
-            self.simulation_ = SpraySimulation(mesh_path, tuple(resolution), dt, kernel=kernel)
+            self.simulation_ = SpraySimulation(mesh_path, tuple(resolution), dt, kernel=kernel,
+                                               strength_field=strength_field)
             pose = np.asarray(mesh_pose, float)
             if pose.shape != (6,) or not np.isfinite(pose).all():
                 raise ValueError('invalid mesh pose')

@@ -1,0 +1,38 @@
+{
+  "experiment": "E2.4",
+  "config": {
+    "smoke": true,
+    "strength_field": {
+      "seed": 100,
+      "sigma": 0.3,
+      "correlation_length_m": 0.15,
+      "modes": 24,
+      "inclusions": []
+    },
+    "cases": [
+      [
+        30.0,
+        [
+          [
+            0.0,
+            0.0,
+            2.0
+          ]
+        ]
+      ],
+      [
+        30.0,
+        [
+          [
+            0.0,
+            0.0,
+            8.0
+          ]
+        ]
+      ]
+    ]
+  },
+  "code_revision": "83980bd",
+  "started_at": "2026-11-04T16:19:13",
+  "wall_time_s": 137.62169249998988
+}

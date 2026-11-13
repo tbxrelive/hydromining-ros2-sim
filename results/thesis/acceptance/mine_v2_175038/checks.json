@@ -1,0 +1,107 @@
+{
+  "steps": 1,
+  "log": [
+    {
+      "step": 0,
+      "type": "spray",
+      "rationale": "\u7f3a\u53e3\u6700\u5927 23.0 mm\uff0c\u4f4d\u4e8e [ 0.065 -0.075]\uff0c\u55b7\u5c04 6.9 s",
+      "assessment": {
+        "status": "not_achieved",
+        "coverage": 1.0,
+        "fraction_lower": 0.30733356909203435,
+        "fraction_upper": 0.6590045088851562
+      },
+      "nbv_scores": {
+        "front_0p6": {
+          "gain": 0.0,
+          "cells": 0
+        },
+        "front_0p7": {
+          "gain": 0.0,
+          "cells": 0
+        },
+        "front_0p8": {
+          "gain": 0.0,
+          "cells": 0
+        },
+        "front_1p0": {
+          "gain": 0.0,
+          "cells": 0
+        },
+        "left_0p8": {
+          "gain": 0.0,
+          "cells": 0
+        },
+        "right_0p8": {
+          "gain": 0.0,
+          "cells": 0
+        },
+        "up_0p8": {
+          "gain": 0.0,
+          "cells": 0
+        },
+        "down_0p8": {
+          "gain": 0.0,
+          "cells": 0
+        }
+      },
+      "motion_wall_s": 6.3249497059732676,
+      "spray_service_wall_s": 15.580825604964048,
+      "spray_stats": {
+        "volume": 0.00018973378413068544,
+        "max_depth": 0.02855861186981201
+      },
+      "perception_wall_s": 52.16418945300393
+    }
+  ],
+  "verdict": "not_achieved",
+  "truth": {
+    "status": "not_achieved",
+    "fraction_ge_threshold": 0.5569974554707379,
+    "sampled_area_m2": 0.031439999999999996,
+    "removed_volume_m3": 0.0006577824096679687,
+    "maximum_retreat_m": 0.03641766309738159,
+    "resolution_m": 0.002
+  },
+  "scenario": {
+    "shots": [
+      [
+        [
+          0.05,
+          0.0
+        ],
+        12.0
+      ],
+      [
+        [
+          -0.02499999999999999,
+          0.04330127018922194
+        ],
+        12.0
+      ],
+      [
+        [
+          -0.025000000000000022,
+          -0.04330127018922192
+        ],
+        12.0
+      ]
+    ]
+  },
+  "last_report": "/home/star/SCI/hydromining_ws/results/thesis/acceptance/mine_v2_175038/perception/69b6e1f64138458fae9cabf5c966dc0f/report.json",
+  "episode_wall_s": 254.02811269898666,
+  "whole_wall_estimate": null,
+  "aggregate_peak_rss_mib": 4083.2890625,
+  "gui": {
+    "screenshot": "/home/star/SCI/hydromining_ws/results/thesis/acceptance/mine_v2_175038/gui/final/2026-11-05T17:55:21.410588594.png",
+    "actual_gui_render": true
+  },
+  "gui_spraying_frames": [
+    {
+      "screenshot": "/home/star/SCI/hydromining_ws/results/thesis/acceptance/mine_v2_175038/gui/spraying/2026-11-05T17:52:11.846729237.png",
+      "actual_gui_render": true
+    }
+  ],
+  "gui_capture_errors": [],
+  "passed": false
+}

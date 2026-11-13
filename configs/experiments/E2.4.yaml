@@ -1,0 +1,10 @@
+# E2.4 非均质场下的保真度：L0 vs Level Set（口径复用 phase7_fidelity_benchmark）
+experiment: E2.4
+# 非均质场（破煤速率乘子）：control 对照为 strength_field=None
+strength_field:
+  seed: 100
+  sigma: 0.3
+  correlation_length_m: 0.15
+  modes: 24
+  inclusions: []
+# 通过判据与基准一致：valid_fraction==1、MAE<=0.005 m、相对体积误差<=0.15

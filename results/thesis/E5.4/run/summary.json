@@ -1,0 +1,41 @@
+{
+  "experiment": "E5.4",
+  "episodes": 3,
+  "seed": 0,
+  "success_rates": {
+    "L0": {
+      "rule": 0.0,
+      "random": 0.0,
+      "drl": 0.0
+    },
+    "L1": {
+      "rule": 0.0,
+      "random": 0.0,
+      "drl": 0.0
+    },
+    "L2": {
+      "rule": 0.0,
+      "random": 0.0,
+      "drl": 0.0
+    }
+  },
+  "rankings": {
+    "L0": [
+      "rule",
+      "random",
+      "drl"
+    ],
+    "L1": [
+      "rule",
+      "random",
+      "drl"
+    ],
+    "L2": [
+      "rule",
+      "random",
+      "drl"
+    ]
+  },
+  "ranking_preserved": true,
+  "note": "排序保持性如实记录；不预设 L0 训练模型在 L1/L2 的表现"
+}

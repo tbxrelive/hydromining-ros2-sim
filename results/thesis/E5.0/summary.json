@@ -1,0 +1,24 @@
+{
+  "experiment": "E5.0",
+  "episodes": 3,
+  "return_mean": -52.35366273902597,
+  "return_std": 56.359684877046305,
+  "return_n": 3,
+  "steps_mean": 12.333333333333334,
+  "steps_std": 15.50268793897798,
+  "steps_n": 3,
+  "seed": 0,
+  "penalty": 97.64000000000001,
+  "reward_bounds": {
+    "achieved_lower": -72.32000000000001,
+    "through_cut_upper": -90.32000000000002
+  },
+  "ordering_strict": true,
+  "no_through_cut_in_rule": true,
+  "through_cut_returns": [
+    -110.67539754614758
+  ],
+  "achieved_returns": [
+    1.8141140348627953
+  ]
+}

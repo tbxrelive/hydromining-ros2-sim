@@ -1,0 +1,122 @@
+{
+  "passed": true,
+  "scope": "full case set",
+  "signature": "b26a7353131883e427164afb17747a85261f494bbdbc0c99cb04796d2c9bb0b4",
+  "setup_s": 6.420742560992949,
+  "grid_spacing_m": 0.01,
+  "grid_shape": [
+    106,
+    106,
+    126
+  ],
+  "training_performed": false,
+  "runs": [
+    {
+      "pressure_mpa": 20.0,
+      "actions": [
+        [
+          0.0,
+          0.0,
+          2.0
+        ]
+      ],
+      "valid_fraction": 1.0,
+      "mean_absolute_depth_error_m": 4.2364652472315356e-05,
+      "reference_volume_m3": 6.302287578582764e-05,
+      "fast_volume_m3": 5.913667678833008e-05,
+      "relative_volume_error": 0.06166330795034071,
+      "fast_s": 0.007565833977423608,
+      "reference_s": 2.0264693839708343
+    },
+    {
+      "pressure_mpa": 30.0,
+      "actions": [
+        [
+          0.0,
+          0.0,
+          2.0
+        ]
+      ],
+      "valid_fraction": 1.0,
+      "mean_absolute_depth_error_m": 4.800043097930029e-05,
+      "reference_volume_m3": 0.00010370459556579591,
+      "fast_volume_m3": 9.961849451065064e-05,
+      "relative_volume_error": 0.03940134989054383,
+      "fast_s": 0.00705503998324275,
+      "reference_s": 2.0161340420600027
+    },
+    {
+      "pressure_mpa": 40.0,
+      "actions": [
+        [
+          0.0,
+          0.0,
+          2.0
+        ]
+      ],
+      "valid_fraction": 1.0,
+      "mean_absolute_depth_error_m": 5.7722139899851754e-05,
+      "reference_volume_m3": 0.00014609744548797608,
+      "fast_volume_m3": 0.00014181952476501465,
+      "relative_volume_error": 0.029281283520549328,
+      "fast_s": 0.0073925870237872005,
+      "reference_s": 1.9846029080217704
+    },
+    {
+      "pressure_mpa": 30.0,
+      "actions": [
+        [
+          0.0,
+          0.0,
+          8.0
+        ]
+      ],
+      "valid_fraction": 1.0,
+      "mean_absolute_depth_error_m": 0.00038609179318882525,
+      "reference_volume_m3": 0.000485802173614502,
+      "fast_volume_m3": 0.0004901041984558106,
+      "relative_volume_error": 0.008855507601582692,
+      "fast_s": 0.028128174948506057,
+      "reference_s": 6.586984029971063
+    },
+    {
+      "pressure_mpa": 30.0,
+      "actions": [
+        [
+          0.18,
+          0.0,
+          2.0
+        ]
+      ],
+      "valid_fraction": 1.0,
+      "mean_absolute_depth_error_m": 5.102723662275821e-05,
+      "reference_volume_m3": 0.00010128858089447022,
+      "fast_volume_m3": 9.634624719619751e-05,
+      "relative_volume_error": 0.04879457935561349,
+      "fast_s": 0.0070163600612431765,
+      "reference_s": 1.9272896540351212
+    },
+    {
+      "pressure_mpa": 30.0,
+      "actions": [
+        [
+          0.0,
+          0.0,
+          2.0
+        ],
+        [
+          0.06,
+          -0.03,
+          2.0
+        ]
+      ],
+      "valid_fraction": 1.0,
+      "mean_absolute_depth_error_m": 9.204718662658706e-05,
+      "reference_volume_m3": 0.0002114536762237549,
+      "fast_volume_m3": 0.00020374147891998292,
+      "relative_volume_error": 0.036472278191139726,
+      "fast_s": 0.014006140059791505,
+      "reference_s": 3.75828641501721
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "experiment": "E6.1",
+  "rounds_per_method": 5,
+  "schedule": [
+    {
+      "method": "ours",
+      "round": 0,
+      "run_dir": "results/thesis/E6.1/run/ours_0",
+      "env": {
+        "__EGL_VENDOR_LIBRARY_FILENAMES": "/usr/share/glvnd/egl_vendor.d/10_nvidia.json",
+        "ROS_DOMAIN_ID": "20",
+        "GZ_PARTITION": "e61_0"
+      },
+      "command": "/home/star/SCI/hydromining_ws/.venv_stage4/bin/python3 test_scripts/phase7_real_loop.py --task legacy --scenario tri_r5 --nbv-mode full --max-steps 24 --output results/thesis/E6.1/run/ours_0"
+    },
+    {
+      "method": "ours",
+      "round": 1,
+      "run_dir": "results/thesis/E6.1/run/ours_1",
+      "env": {
+        "__EGL_VENDOR_LIBRARY_FILENAMES": "/usr/share/glvnd/egl_vendor.d/10_nvidia.json",
+        "ROS_DOMAIN_ID": "21",
+        "GZ_PARTITION": "e61_1"
+      },
+      "command": "/home/star/SCI/hydromining_ws/.venv_stage4/bin/python3 test_scripts/phase7_real_loop.py --task legacy --scenario ring_r6 --nbv-mode full --max-steps 24 --output results/thesis/E6.1/run/ours_1"
+    },
+    {
+      "method": "ours",
+      "round": 2,
+      "run_dir": "results/thesis/E6.1/run/ours_2",
+      "env": {
+        "__EGL_VENDOR_LIBRARY_FILENAMES": "/usr/share/glvnd/egl_vendor.d/10_nvidia.json",
+        "ROS_DOMAIN_ID": "22",
+        "GZ_PARTITION": "e61_2"
+      },
+      "command": "/home/star/SCI/hydromining_ws/.venv_stage4/bin/python3 test_scripts/phase7_real_loop.py --task legacy --scenario dense --nbv-mode full --max-steps 24 --output results/thesis/E6.1/run/ours_2"
+    },
+    {
+      "method": "ours",
+      "round": 3,
+      "run_dir": "results/thesis/E6.1/run/ours_3",
+      "env": {
+        "__EGL_VENDOR_LIBRARY_FILENAMES": "/usr/share/glvnd/egl_vendor.d/10_nvidia.json",
+        "ROS_DOMAIN_ID": "20",
+        "GZ_PARTITION": "e61_3"
+      },
+      "command": "/home/star/SCI/hydromining_ws/.venv_stage4/bin/python3 test_scripts/phase7_real_loop.py --task legacy --scenario pair --nbv-mode full --max-steps 24 --output results/thesis/E6.1/run/ours_3"
+    },
+    {
+      "method": "ours",
+      "round": 4,
+      "run_dir": "results/thesis/E6.1/run/ours_4",
+      "env": {
+        "__EGL_VENDOR_LIBRARY_FILENAMES": "/usr/share/glvnd/egl_vendor.d/10_nvidia.json",
+        "ROS_DOMAIN_ID": "21",
+        "GZ_PARTITION": "e61_4"
+      },
+      "command": "/home/star/SCI/hydromining_ws/.venv_stage4/bin/python3 test_scripts/phase7_real_loop.py --task legacy --scenario single --nbv-mode full --max-steps 24 --output results/thesis/E6.1/run/ours_4"
+    },
+    {
+      "method": "volume_rules",
+      "round": 0,
+      "run_dir": "results/thesis/E6.1/run/volume_rules_0",
+      "env": {
+        "__EGL_VENDOR_LIBRARY_FILENAMES": "/usr/share/glvnd/egl_vendor.d/10_nvidia.json",
+        "ROS_DOMAIN_ID": "20",
+        "GZ_PARTITION": "e61_0"
+      },
+      "command": "/home/star/SCI/hydromining_ws/.venv_stage4/bin/python3 test_scripts/phase7_real_loop.py --task legacy --scenario tri_r5 --nbv-mode volume --max-steps 24 --output results/thesis/E6.1/run/volume_rules_0"
+    },
+    {
+      "method": "volume_rules",
+      "round": 1,
+      "run_dir": "results/thesis/E6.1/run/volume_rules_1",
+      "env": {
+        "__EGL_VENDOR_LIBRARY_FILENAMES": "/usr/share/glvnd/egl_vendor.d/10_nvidia.json",
+        "ROS_DOMAIN_ID": "21",
+        "GZ_PARTITION": "e61_1"
+      },
+      "command": "/home/star/SCI/hydromining_ws/.venv_stage4/bin/python3 test_scripts/phase7_real_loop.py --task legacy --scenario ring_r6 --nbv-mode volume --max-steps 24 --output results/thesis/E6.1/run/volume_rules_1"
+    },
+    {
+      "method": "volume_rules",
+      "round": 2,
+      "run_dir": "results/thesis/E6.1/run/volume_rules_2",
+      "env": {
+        "__EGL_VENDOR_LIBRARY_FILENAMES": "/usr/share/glvnd/egl_vendor.d/10_nvidia.json",
+        "ROS_DOMAIN_ID": "22",
+        "GZ_PARTITION": "e61_2"
+      },
+      "command": "/home/star/SCI/hydromining_ws/.venv_stage4/bin/python3 test_scripts/phase7_real_loop.py --task legacy --scenario dense --nbv-mode volume --max-steps 24 --output results/thesis/E6.1/run/volume_rules_2"
+    },
+    {
+      "method": "volume_rules",
+      "round": 3,
+      "run_dir": "results/thesis/E6.1/run/volume_rules_3",
+      "env": {
+        "__EGL_VENDOR_LIBRARY_FILENAMES": "/usr/share/glvnd/egl_vendor.d/10_nvidia.json",
+        "ROS_DOMAIN_ID": "20",
+        "GZ_PARTITION": "e61_3"
+      },
+      "command": "/home/star/SCI/hydromining_ws/.venv_stage4/bin/python3 test_scripts/phase7_real_loop.py --task legacy --scenario pair --nbv-mode volume --max-steps 24 --output results/thesis/E6.1/run/volume_rules_3"
+    },
+    {
+      "method": "volume_rules",
+      "round": 4,
+      "run_dir": "results/thesis/E6.1/run/volume_rules_4",
+      "env": {
+        "__EGL_VENDOR_LIBRARY_FILENAMES": "/usr/share/glvnd/egl_vendor.d/10_nvidia.json",
+        "ROS_DOMAIN_ID": "21",
+        "GZ_PARTITION": "e61_4"
+      },
+      "command": "/home/star/SCI/hydromining_ws/.venv_stage4/bin/python3 test_scripts/phase7_real_loop.py --task legacy --scenario single --nbv-mode volume --max-steps 24 --output results/thesis/E6.1/run/volume_rules_4"
+    },
+    {
+      "method": "fixed_rules",
+      "round": 0,
+      "run_dir": "results/thesis/E6.1/run/fixed_rules_0",
+      "env": {
+        "__EGL_VENDOR_LIBRARY_FILENAMES": "/usr/share/glvnd/egl_vendor.d/10_nvidia.json",
+        "ROS_DOMAIN_ID": "20",
+        "GZ_PARTITION": "e61_0"
+      },
+      "command": "/home/star/SCI/hydromining_ws/.venv_stage4/bin/python3 test_scripts/phase7_real_loop.py --task legacy --scenario tri_r5 --nbv-mode fixed --max-steps 24 --output results/thesis/E6.1/run/fixed_rules_0"
+    },
+    {
+      "method": "fixed_rules",
+      "round": 1,
+      "run_dir": "results/thesis/E6.1/run/fixed_rules_1",
+      "env": {
+        "__EGL_VENDOR_LIBRARY_FILENAMES": "/usr/share/glvnd/egl_vendor.d/10_nvidia.json",
+        "ROS_DOMAIN_ID": "21",
+        "GZ_PARTITION": "e61_1"
+      },
+      "command": "/home/star/SCI/hydromining_ws/.venv_stage4/bin/python3 test_scripts/phase7_real_loop.py --task legacy --scenario ring_r6 --nbv-mode fixed --max-steps 24 --output results/thesis/E6.1/run/fixed_rules_1"
+    },
+    {
+      "method": "fixed_rules",
+      "round": 2,
+      "run_dir": "results/thesis/E6.1/run/fixed_rules_2",
+      "env": {
+        "__EGL_VENDOR_LIBRARY_FILENAMES": "/usr/share/glvnd/egl_vendor.d/10_nvidia.json",
+        "ROS_DOMAIN_ID": "22",
+        "GZ_PARTITION": "e61_2"
+      },
+      "command": "/home/star/SCI/hydromining_ws/.venv_stage4/bin/python3 test_scripts/phase7_real_loop.py --task legacy --scenario dense --nbv-mode fixed --max-steps 24 --output results/thesis/E6.1/run/fixed_rules_2"
+    },
+    {
+      "method": "fixed_rules",
+      "round": 3,
+      "run_dir": "results/thesis/E6.1/run/fixed_rules_3",
+      "env": {
+        "__EGL_VENDOR_LIBRARY_FILENAMES": "/usr/share/glvnd/egl_vendor.d/10_nvidia.json",
+        "ROS_DOMAIN_ID": "20",
+        "GZ_PARTITION": "e61_3"
+      },
+      "command": "/home/star/SCI/hydromining_ws/.venv_stage4/bin/python3 test_scripts/phase7_real_loop.py --task legacy --scenario pair --nbv-mode fixed --max-steps 24 --output results/thesis/E6.1/run/fixed_rules_3"
+    },
+    {
+      "method": "fixed_rules",
+      "round": 4,
+      "run_dir": "results/thesis/E6.1/run/fixed_rules_4",
+      "env": {
+        "__EGL_VENDOR_LIBRARY_FILENAMES": "/usr/share/glvnd/egl_vendor.d/10_nvidia.json",
+        "ROS_DOMAIN_ID": "21",
+        "GZ_PARTITION": "e61_4"
+      },
+      "command": "/home/star/SCI/hydromining_ws/.venv_stage4/bin/python3 test_scripts/phase7_real_loop.py --task legacy --scenario single --nbv-mode fixed --max-steps 24 --output results/thesis/E6.1/run/fixed_rules_4"
+    }
+  ],
+  "executed": true
+}

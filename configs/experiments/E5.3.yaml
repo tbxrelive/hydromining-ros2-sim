@@ -1,0 +1,11 @@
+# E5.3 残差 RL + 防贯穿护盾参数（planning/residual_policy.py）
+# 模块参数的记录口径；训练包装 ResidualGymEnv 默认即为这些值。
+duv_limit: 0.05          # Δu/Δv 物理限幅（m）
+dduration_limit: 2.0     # Δ时长限幅（s）
+shield: true             # 执行前预测贯穿则回滚并判 through_cut
+use_residual: true       # false = 逐位纯规则（回归对照）
+reward: e5               # safe_failure_penalty ≈340.68
+gamma: 0.99
+potential_scale: 8.0
+smoke:
+  use_residual: false

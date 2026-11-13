@@ -1,0 +1,2 @@
+CUDA_VISIBLE_DEVICES=1,2 /home/star/SCI/hydromining_ws/.venv_stage4/bin/python3 test_scripts/phase7_real_loop.py --scenario test_empty --task large --output results/thesis/E5.5/gazebo/test_empty_0 --max-steps 10
+CUDA_VISIBLE_DEVICES=1,2 /home/star/SCI/hydromining_ws/.venv_stage4/bin/python3 test_scripts/phase7_real_loop.py --scenario test_offset --task large --output results/thesis/E5.5/gazebo/test_offset_1 --max-steps 10

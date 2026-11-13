@@ -1,0 +1,16 @@
+# E5.1 训练入口配置（phase7_training_jobs.py 调度；正式训练由协调者启动）
+# 3 算法（ddpg/td3/sac）× 3 种子 × 50k 步，GPU 1–3 并行，0 号卡不用。
+output: results/phase7_training
+timesteps: 50000
+initial_steps: 15000   # 断点恢复的保留步数（retain_steps）
+seeds: 3
+num_envs: 2
+algorithms: ddpg,td3,sac
+reward: e5             # 安全失败惩罚；legacy=旧常量 5 仅对照
+eval_episodes: 12
+reference_episodes: 12 # L1/L2 复核回合数
+fidelity_report: results/thesis/E2.6_speedup/fidelity/fidelity.json
+smoke:
+  timesteps: 100
+  initial_steps: 100
+  eval_episodes: 2
