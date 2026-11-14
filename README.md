@@ -1,14 +1,15 @@
 # 水力采煤机器人自主作业仿真系统
 
-> **2026-10-30 本机环境已恢复**：当前工作目录为 `/home/star/SCI/hydromining_ws`。
-> 新终端运行 `source setup_env.sh`；只读检查运行 `./scripts/check_environment.sh`。
-> 依赖恢复与构建入口为 `./scripts/setup_new_machine.sh`（要求已安装 Jazzy/Harmonic）。
-> Python 直接依赖见 `requirements.txt`，本机 pip 包快照见 `requirements-local.lock.txt`。
-> 完整说明及验证边界见 [新机器环境搭建记录](docs/新机器环境搭建记录-2026-10-30.md)。
-
-> **2026-10-30 全阶段复现完成**：144项回归、六工况真实闭环与GUI截图检查通过。
-> 演示：`./scripts/run_gui_demo.sh`；用户长训：`./scripts/run_phase7_training.sh --output results/phase7_training`。
-> 本次未长训；DDPG优劣、物理/噪声校准仍待验证。详见 [本机交付报告](docs/全阶段复现与DDPG优化-2026-10-30.md)。
+> **2026-11-14 当前状态**：仿真基准为 **sim-v2.5**（237 项单元测试通过，冻结校验通过，
+> 宽任务保真度基准通过）。感知管线与规则决策基线可复现。
+> **残差强化学习尚未取得正结果**——均质条件下与规则持平或略好，非均质条件下不如规则，
+> 且 sim-v2.5 物理口径下没有有效训练结果。详见
+> [已知问题与现状](docs/已知问题-宽任务与残差RL-2026-11-13.md)，请先读它再引用任何 RL 数字。
+>
+> 仓库内只包含代码、配置、文档，以及实验的 **summary / manifest / 图表**。
+> 几何缓存、点云 npz、回放缓冲等大体积原始数据不入库（可由脚本复算，单次重算需数小时）。
+>
+> 本机环境：`source setup_env.sh`；依赖恢复见 `scripts/setup_new_machine.sh`。
 
 [![ROS 2 Version](https://img.shields.io/badge/ROS%202-Jazzy-blue)](https://docs.ros.org/en/jazzy/)
 [![Gazebo Version](https://img.shields.io/badge/Gazebo-Harmonic-orange)](https://gazebosim.org/docs/harmonic/)
@@ -274,6 +275,9 @@ hydromining_ws/
 - **判决准则**：置信下界 ≥ 0.9
 - **可解释性**：每步决策附清晰理由
 
+> sim-v2.5 起，任务可选用 `rule_duration_from_kernel`，把时长改成
+> `缺口 / (R_c·F(0.35))` 的物理口径；未开启的任务（大任务、细射流）逐位不变。
+
 **真实 Gazebo 验证**：
 
 | 工况 | 步数 | 判决 | 置信下界 |
@@ -291,14 +295,31 @@ hydromining_ws/
 - 峰值内存：2.1 GB
 - 平均耗时：~16 分钟/工况
 
-#### 7.3 强化学习（DDPG）
+#### 7.3 强化学习（SAC / TD3 / DDPG + 残差策略）
 
 - **框架**：Stable-Baselines3 + Gymnasium
 - **动作空间**：连续（u, v, duration）
-- **状态空间**：高度图 + 不确定性 + 缺口图 + 标量特征
-- **替身环境**：L1（快速训练）+ L2（高保真验证）
+- **状态空间**：25×25×6 高度图图层 + 6 个标量（训练时可选降采样到 13×13）
+- **训练环境**：L0 高度场（批量训练）；L1/L2 用于验证
+- **残差策略**：网络输出有界残差叠加到规则动作上（`ResidualGymEnv`），可带防贯穿护盾
 
-**当前状态**: ⚠️ 性能待优化（4/12 达成 vs 规则 12/12）
+**实测结果（如实记录，不要对外引用为"已解决"）**
+
+| 条件 | 规则 | 人工调校（时长×0.8） | 随机残差 | 残差 SAC |
+|---|---|---|---|---|
+| 均质（旧口径） | 0.90 | 1.00 | 0.20 | **1.00** |
+| 非均质（旧口径） | 0.10 | 0.80 | 0.00 | **0.20** |
+
+- 均质条件下残差 SAC 能 12/12 达标，与人工调校持平并优于规则；
+- **非均质条件下明显不如人工调校**，网络没有学到"按局部煤体强度调整时长"的映射；
+- 上表是 **sim-v2.4 物理口径**的数据。sim-v2.5 修正了逐点靶距、射流有效射程与壁厚后，
+  这批结果不再可比，已作废删除；**当前没有 sim-v2.5 口径下的 RL 结果**。
+
+**为什么难**：任务圆内只有 7.3 个射流斑（直径 0.6 m / 射流半宽 11.1 cm），
+蚀除剖面 `(1−ξ^1.5)^6` 又非常尖——中心挖 50 mm 时半径一半处只剩 3.8%。
+一个 200 步的回合里，策略要在"覆盖面积"和"不把某点挖穿"之间做连续权衡。
+
+**下一步**：见 [已知问题](docs/已知问题-宽任务与残差RL-2026-11-13.md) 第六节。
 
 ---
 
@@ -323,6 +344,23 @@ hydromining_ws/
 | **误达检查** | 已测场景不误报达标 | 已测场景零误达；不是普适准确率 |
 | **喷射体积一致性** | 偏差 ≤ 10% | **逐位一致** ✅ |
 | **NBV 覆盖率提升** | 按原始记录核查 | 历史文字 +10.1 个百分点；本轮真实增益另归档 |
+
+---
+
+## ⚠️ 已知问题（必读）
+
+完整版：[docs/已知问题-宽任务与残差RL-2026-11-13.md](docs/已知问题-宽任务与残差RL-2026-11-13.md)
+
+| 项 | 状态 | 说明 |
+|---|---|---|
+| 残差强化学习 | ❌ **未达成** | 非均质条件下不如"把规则时长缩短到 0.8 倍"的人工调校；新的物理口径下没有有效结果 |
+| 宽任务（0.6 m 作业区） | ⚠️ 仅 L0 验证 | 没有接进 Gazebo world，GUI 演示仍用旧的大任务口径 |
+| 蚀除模型的标量靶距 | ✅ 已修（sim-v2.5） | 旧口径整片凹坑共用一个靶距，深坑会被邻点反复挖深；现已逐点计算，默认关闭 |
+| 射流有效射程 | ✅ 新增（sim-v2.5） | `kernel.max_distance`，默认 `inf`（不截止） |
+| 大体积实验数据 | ⚠️ 不入库 | 几何缓存、点云 npz、回放缓冲已本地删除；重算需数小时 |
+
+**引用本仓库任何 RL 数字前，请先确认它是哪一版物理口径的结果。**
+sim-v2.5 之前的宽任务结果已作废。
 
 ---
 
@@ -379,19 +417,53 @@ python -m pytest src/hydromining_sim/test/test_planning_decision.py src/hydromin
 ### 策略对比
 
 ```bash
-# 三策略评估（random / rule / ddpg）
-python3 test_scripts/phase7_evaluate.py --policies random rule ddpg
+# 规则 / 人工调校 / 随机残差 / 学习残差 同场对比（宽任务，L0）
+.venv_stage4/bin/python experiments/ch6_decision/e5_3_residual_eval.py \
+  --checkpoint <训练输出目录>/latest \
+  --output results/thesis/<run> --episodes 12 --max-steps 200 \
+  --task-name wide --policies rule,tuned,random,drl
+
+# 单策略批量评估（按checkpoint的metadata自动复现训练口径）
+.venv_stage4/bin/python test_scripts/phase7_evaluate_large.py \
+  --checkpoint <训练输出目录> --assets results/phase7_training/assets \
+  --output results/thesis/<run>/eval.json
 ```
+
+> `test_scripts/phase7_evaluate.py`（旧入口）已不存在，请用上面两个脚本。
 
 ---
 
 ## 当前复现与训练入口
 
+```bash
+source setup_env.sh
+
+# 冻结校验 + 单元测试（237 项）
+.venv_stage4/bin/python scripts/freeze_sim_v2.py --check
+python3 -m pytest src/hydromining_sim/test -q
+
+# 宽任务保真度（L0 vs Level Set），改动物理后必须重跑
+.venv_stage4/bin/python test_scripts/phase7_fidelity_benchmark.py \
+  --task-name wide --output results/thesis/E5.0_wide/fidelity
+
+# 训练（约 35-80 分钟，需 GPU；CUDA_VISIBLE_DEVICES 按本机情况设）
+OMP_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=1 .venv_rl/bin/python \
+  test_scripts/phase7_train_large.py --algorithm sac \
+  --assets results/phase7_training/assets \
+  --output results/thesis/<run_id> --timesteps 150000 --num-envs 6 \
+  --device cuda:0 --task-name wide --residual --duv-limit .03 \
+  --dduration-limit 4.0 --residual-penalty 1.0 --obs-grid 13 \
+  --strength-seed 7 --reward e5-v2 --no-shield
+```
+
 - 全阶段顺序复现（不长训）：`./scripts/run_full_reproduction.sh`
-- Gazebo GUI规则闭环：`./scripts/run_gui_demo.sh`
-- CUDA训练环境：`./scripts/setup_cuda_training.sh`
-- 仅用户执行长训：`./scripts/run_phase7_training.sh --output results/phase7_training`
-- 方法、证据与限制：[全阶段复现与DDPG优化](docs/全阶段复现与DDPG优化-2026-10-30.md)。
+- Gazebo GUI 规则闭环：`./scripts/run_gui_demo.sh`
+- CUDA 训练环境：`./scripts/setup_cuda_training.sh`
+- 煤壁网格资产需先重建（`results/` 里的大文件不入库）：
+  `.venv_stage4/bin/python -c "from experiments.common.large_env import prepare_meshes; prepare_meshes('results/phase7_training/assets')"`
+
+方法与限制：[全阶段复现与DDPG优化](docs/全阶段复现与DDPG优化-2026-10-30.md)、
+[已知问题与现状](docs/已知问题-宽任务与残差RL-2026-11-13.md)。
 
 ## 🛠️ 开发
 
@@ -462,10 +534,16 @@ you may not use this file except in compliance with the License.
 - [x] 阶段 5：观测干扰（水雾/粉尘）
 - [x] 阶段 6：感知算法（融合 + 评估）
 - [x] 阶段 7：规划决策（NBV + 规则基线）
+- [x] sim-v2.5：逐点靶距、射流有效射程、规则时长按蚀除核推导
 
-### 进行中 🚧
+### 未解决 ❌
 
-- [ ] DDPG 性能优化（超参数调优）
+- [ ] **残差强化学习在非均质煤体下超过规则基线**（当前 0.20 vs 人工调校 0.80）
+- [ ] sim-v2.5 口径下的完整训练与评估（上一轮训练中途停止，无结果）
+- [ ] 宽任务接入 Gazebo 闭环与 GUI 演示
+
+### 待办 🚧
+
 - [ ] GUI 演示视频录制
 - [ ] 英文文档翻译
 
@@ -479,5 +557,5 @@ you may not use this file except in compliance with the License.
 
 ---
 
-**最后更新**: 2026-10-29  
-**版本**: v0.7.0（阶段 7 验收版）
+**最后更新**：2026-11-14
+**仿真版本**：sim-v2.5（`configs/sim_v2.lock.json`，14 个锁文件）
