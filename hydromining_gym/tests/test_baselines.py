@@ -19,7 +19,7 @@ def test_load_baseline_config_and_candidates():
 def test_fixed_and_adaptive_scan_actions():
     cfg = load_baseline_config()
     env = FastMiningEnv()
-    obs, _ = env.reset(seed=7)
+    obs, _ = env.reset(seed=7, options={"wall_seed": 99999})
 
     pts = scan_grid(env, cfg["horizontal_pitch_m"], cfg["adaptive"]["row_pitch_m"], cfg["guard_standoff_m"])
     assert pts.ndim == 2 and pts.shape[1] == 2 and len(pts) > 0
