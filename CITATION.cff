@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software in your research, please cite it as below."
+title: "Hydromining ROS 2 Simulation System"
+type: software
+authors:
+  - alias: "tbxrelive"
+    name-particle: ""
+    family-names: "Star"
+repository-code: "https://github.com/tbxrelive/hydromining-ros2-sim"
+url: "https://github.com/tbxrelive/hydromining-ros2-sim"
+license: Apache-2.0
+keywords:
+  - ros2
+  - gazebo
+  - robotics
+  - simulation
+  - hydromining
+  - reinforcement-learning
