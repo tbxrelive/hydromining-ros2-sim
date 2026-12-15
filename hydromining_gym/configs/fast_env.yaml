@@ -1,0 +1,45 @@
+standoff_m: 0.18                     # 设计：第 1 步的标称靶距，基准为初始墙面
+pressure_mpa: 20.0                   # 设计：第一阶段固定水压
+move_limit_m: 0.02                   # 计划：单步 u、v 各 ±2 cm
+max_spray_s: 0.25                    # M2：单步喷水时长上限
+progress_min_delta_m: 1.0e-5        # 假设：0.01 mm，过滤水垫微弱冲蚀
+spray_deadzone_s: 0.02               # 计划：请求喷水时长不超过 0.02 s 时关水
+tracking_tau_s: 0.02484                 # 第 4 步：MuJoCo 定时阶跃响应拟合
+landing_sigma_m: 0.000771            # 数据：旧 AFTER 日志绝对误差中位数，按 Rayleigh 换算
+depth_sigma_m: 0.0005                # 计划：测深高斯标准差
+window_cells: 15                     # 计划：局部观测边长
+reward:                             # M1：势函数与时间代价
+  fill_target_m: 0.05
+  fill_w: 1.0
+  mined_w: 1.0
+  over_w: 5.0
+  excess_w: 2.0
+  excess_scale_m: 0.02
+  time_w: 0.3
+  scale: 100
+observation:                        # M3：采深、余量、喷次和全局格网归一化
+  depth_scale_m: 0.08
+  depth_clip: 1.5
+  headroom_scale_m: 0.02
+  shot_cap: 10
+  global_shape: [10, 30]
+max_episode_steps: 10000             # 假设：连续空动作等情况下的回合步数兜底
+edge_protection_m: 0.01              # 假设：顶、底各留一行；可由任务坐标阈值覆盖
+wall_pool_dir: data/wall_pool         # 第 4 步：按配置指纹隔离的本地磁盘池
+areas:
+  small: {width_m: 0.30, height_m: 0.10, center_uv_m: [0.0, -0.10], bands: 1, budget_s: 30.0}
+  long: {width_m: 1.20, height_m: 0.10, center_uv_m: [0.0, -0.10], bands: 1, budget_s: 90.0}
+  whole: {width_m: 1.20, height_m: 1.0, center_uv_m: [0.0, 0.0], bands: 10, budget_s: 450.0}
+# 面积、带数来自计划，中心沿用旧长带附近位置。这里保留第 4 步临时预算供基线评测，
+# 环境默认使用 configs/task.yaml 的第 5 步正式预算。
+validation:
+  wall_seeds: [211, 307, 409]         # 计划：MuJoCo 长带对照
+  move_speed_probe_s: 0.12            # 协议：每次阶跃拟合窗口
+  settle_s: 1.0                      # 协议：对照起点预对准
+  sweep_length_steps: 16               # 协议：中心附近的固定动作序列长度
+  sweep_rows: 5                       # 协议：固定动作序列行数
+  sweep_passes: 2                     # 协议：同一局部区域重复探查
+  comparison_spray_s: 0.20            # 协议：每次对照喷水时长
+  benchmark_batch_steps: 500          # 协议：测速最多每 500 步从磁盘载入另一面墙，单列其耗时
+  benchmark_steps: 2000               # 协议：各作业区的测速动作数
+  benchmark_spray_s: 0.20             # 协议：固定 0.20 s 喷水吞吐量测量

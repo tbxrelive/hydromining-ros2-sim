@@ -1,0 +1,147 @@
+# 复杂实验室煤壁：80° 倾斜、1.2 m × 1.0 m、0.5 m 厚。
+wall:
+  seed: 0
+
+  frame:
+    origin: [0.0, 0.0, 0.5]
+    dip_deg: 80.0
+    azimuth_deg: 0.0
+
+  field:
+    width: 1.2
+    height: 1.0
+    spacing: 0.01
+    thickness: 0.5
+
+  nozzle:
+    d_mm: 3.0
+    cv: 0.95
+    cd: 0.9
+
+  kernel:
+    rate_m_per_s: 69.4924335352           # 数据：联合拟合，无水垫、靶距趋零时的基准速率
+    pressure_exponent: 2.99999937797     # 数据：联合拟合；A4 只作趋势核对
+    hardness_exponent: 2.44303304236     # 数据：联合拟合
+    range_core_m: 0.0197133452777        # 数据：联合拟合，F_L = 1/2 的靶距 L0
+    range_exponent: 2.58107119275       # 数据：联合拟合，远场射程幂指数 p
+    critical_k_mpa: 2.94       # 假设：采用附录 A4 脆煤范围下沿，未单独拟合
+    ref_d_mm: 3.0              # 设计：参考工况喷嘴
+    ref_p_mpa: 20.0            # 设计：参考供水压力
+    ref_f: 1.1                 # 设计：参考煤质
+    ref_range_m: 0.18          # 设计：机械臂参考靶距
+    crater_diameter_ratio: 6.0 # 假设：继承旧配置，以足迹半径解释 crater_gain
+    jet_spread_slope: 0.034    # 假设：继承旧模型引用的书 p46 射流扩散系数，附录未提供
+    cushion_opt_mm: 20.0       # 假设：附录 A3，开始可积水的坑深
+    cushion_kappa: 0.13        # 假设：附录 A3 区间内，按原 0.40 s 水垫试验选择
+    cushion_critical_mm: 0.694799022987   # 数据：拟合 A3
+    cushion_scale_mm: 0.303656892378      # 数据：拟合 A3
+    cushion_exponent: 0.676497220349      # 数据：拟合 A3
+    obliquity_exponent: 1.0    # 假设：继承斜入射修正
+    scatter_std: 0.05          # 假设：继承逐格对数速率扰动
+    max_step_s: 0.002          # 协议：附录 A 标定积分步长上限
+
+  detach_accounting: mined  # 设计：默认计入采出，overcut 保留旧口径
+  detach:
+    area_fraction: 0.25       # 块体内 25% 面积被掏到阈值以上，就整块脱落
+    depth_threshold: 0.010    # 1:1 实验台，沿用暂定 1 cm 触发阈值
+    thickness_range_m: [0.02, 0.06] # 假设：附录 A7，块内统一厚度，块间均匀抽样
+    min_block_cells: 80
+    fresh_rim_cells: 2        # 新暴露面从空洞向外扩的格数
+
+  jet:
+    occlusion: true           # 逐格射线检查遮挡
+    occlusion_margin: 0.02    # 命中距离比目标近 2 cm 就算被挡 [假设]
+    k_core: 50.0              # 核心段长度 L_core = k_core * d [假设]
+
+  lab:
+    roughness:
+      std: 0.006          # 6 mm
+      corr_u: 0.04        # 40 mm
+      corr_v: 0.08        # 80 mm，沿层理方向更连续
+      hurst: 0.75
+      macro_std: 0.008    # 8 mm 大尺度起伏
+      macro_corr: 0.30
+      macro_hurst: 0.90
+    cavity:
+      depth: 0.02         # 2 cm 旧坑
+      sigma: 0.08
+    layers:
+      count: 6
+      fc_min: 8.0
+      fc_max: 15.0
+      noise_std: 0.8
+    interlayers:
+      - {v_center: -0.15, thickness: 0.05, dip_deg: 10.0, fc: 25.0, reflectance: 0.55, specular: 0.25}
+    moisture:
+      center_u: 0.25
+      center_v: 0.20
+      sigma: 0.08
+      specular: 0.60
+      reflectance: 0.05
+    volume:
+      enabled: true
+      nw: 50
+      layer_dip_deg: 30.0
+      moisture_min: 0.02     # 分层固有湿度下限 [假设]
+      moisture_max: 0.08     # 分层固有湿度上限 [假设]
+      moisture_noise: 0.005  # 层内低分辨率起伏 [假设]
+      moisture_strength_drop: 0.10
+      moisture_reflectance_drop: 0.30
+    cleats:
+      - {name: face, angle_deg: 25.0, dip_deg: 55.0, spacing: 0.40, aperture: 0.003, count: 20, length_mean: 1.80, length_std: 0.36, angle_std: 8.0, dip_std: 8.0, n_vertices: 6, shape_std: 0.35}
+      - {name: butt, angle_deg: 115.0, dip_deg: 60.0, spacing: 0.50, aperture: 0.003, count: 20, length_mean: 1.80, length_std: 0.36, angle_std: 8.0, dip_std: 8.0, n_vertices: 5, shape_std: 0.40}
+      - {name: bedding, angle_deg: 0.0, dip_deg: 10.0, spacing: 0.30, aperture: 0.002, count: 8, length_mean: 1.80, length_std: 0.36, angle_std: 5.0, dip_std: 5.0, n_vertices: 7, shape_std: 0.25}
+
+# 第 1 步的拟合与验证协议
+calibration:
+  a1_standoff_mm: 21.2937539865   # 数据：由 A1 的 20–100 mm 区间约束拟合
+  a1_standoff_bounds_mm: [20.0, 100.0] # 数据：附录 A1，缺失靶距的允许范围
+  a2_nozzle_mm: 2.2      # 假设：附录 A2 无喷嘴记录，借用 A1
+  a2_f: 1.0              # 假设：附录 A2 无强度记录，借用 A1
+  a5_speed_m_s: 0.4      # 假设：借用矿大报告 6.4.4.3，A5 原测量方式未知
+  a1_conditions: [2.2, 14.71, 0.3] # 数据：A1 喷嘴 mm、压力 MPa、横移速度 m/s
+  a2_conditions: [[19.6, 0.3], [17.7, 0.3], [19.6, 0.75], [17.7, 0.75], [17.7, 2.0]] # 数据：A2 各曲线的 MPa、m/s
+  a5_nozzle_mm: 3.0      # 数据：附录 A5
+  a5_f: 0.8              # 数据：附录 A5，8 MPa / 10 MPa
+  reference_speed_m_s: 0.3 # 协议：第 1 步验收横移速度
+  fit_weights: {a2_primary: 1.0, a2_primary_target_band: 1.5, a2_curve1_target_band: 4.0, a1: 0.65, a2_secondary: 0.2, a5_20mpa: 0.0} # 协议：逐点加权，优先 A2 曲线 1–2 的 100–250 mm
+  a5_trial_weight: 0.3  # 协议：20 MPa 所有点的试拟合权重，A5 最终仅作参考
+  fit_bounds: # 协议：数值搜索范围，压力指数按第 1 步预期区间约束
+    rate_m_per_s: [0.001, 100.0]
+    pressure_exponent: [1.5, 3.0]
+    hardness_exponent: [0.01, 5.0]
+    range_core_m: [0.001, 1.0]
+    range_exponent: [0.1, 16.0]
+    cushion_critical_mm: [0.0, 1.49]
+    cushion_scale_mm: [0.001, 10.0]
+    cushion_exponent: [0.1, 10.0]
+  relative_depth_floor_d: 2.0 # 协议：A2 相对残差分母下限，处理近零和零深度
+  sweep_half_width_m: 0.20 # 协议：加速段放在模型外，扫描路径覆盖轴心足迹
+  point_duration_s: 0.40 # 协议：等时定点、交叉与敏感性单点试验；覆盖两次切换及回到 A 后的稳定比较
+  point_duration_checks_s: [0.20, 0.30, 0.60] # 协议：探查 A–B–A 增益对等喷时窗口的依赖
+  spot_spacing_m: 0.12   # 协议：两个落点间隔，初始足迹不重叠
+  sample_spacing_m: 0.005 # 协议：均质验证试板网格
+  extra_depth_mm: [10.0, 40.0] # 假设范围：附录 A3
+  extra_kappa: [0.05, 0.2]     # 假设范围：附录 A3
+  comparison_density_t_m3: 1.35 # 数据：附录 A6 的对照煤密度
+  raster:
+    width_m: 0.30           # 协议：第 1 步 30 × 10 cm 试板
+    height_m: 0.10          # 协议：第 1 步 30 × 10 cm 试板
+    pitch_m: 0.02          # 协议：程序栅格行距
+    passes: 3              # 协议：三轮固定蛇形扫描，使基准深度跨过 4 cm 阈值
+    min_depth_m: 0.04      # 设计：计划的采到深度下限，分母为全作业区
+    incidence_deg: 15.0    # 协议：工况未给出，固定斜入射以检查角度指数
+    seed: 0                # 协议：固定同一随机场供逐项对照
+
+# 第 2 步的统计与对照协议
+detach_validation:
+  sample_count: 1000         # 协议：验收抽样块数，同一分位值用于三档对照
+  sample_seed: 2000          # 协议：验证组内的固定种子
+  sensitivity_ranges_m: [[0.02, 0.04], [0.04, 0.08]] # 假设：附录 A7
+  legacy_jump_m: 0.04        # 数据：旧代码的固定退缩量，用于同条件对照
+  legacy_pre_p90_m: 0.017   # 数据：附录 A7，旧回放 90% 脱落格的脱落前深度上界
+  depth_band_m: [0.04, 0.06] # 设计：对照附录 A7 的旧回放统计区间
+  histogram_bin_mm: 2        # 协议：三档直方图使用同一箱宽
+  wall_seeds: [2000, 2001, 2002] # 协议：对照真实生成的割理图，验证组种子
+  trigger_depth_m: 0.015     # 协议：受控冲蚀预置深度，略高于配置的触发阈值
+  trigger_step_s: 0.002      # 协议：受控脱落试验的喷射步长

@@ -1,0 +1,38 @@
+# 第 3 步统一指标，深度单位为 m，压力单位为 MPa。
+legacy:
+  min_depth_m: 0.04                   # 数据：旧验收 4 cm 下限，含边界
+  max_depth_m: 0.06                   # 数据：旧验收 6 cm 上限，含边界
+metrics:
+  d_min_m: 0.04                       # 规则 d：采到深度下限
+  jet_max_depth_m: 0.06               # 规则 d：射流采深上限
+  detached_target_depth_m: 0.05        # 规则 d：脱落上限的基准深度
+  detached_tolerance_m: 0.01          # 规则 d：脱落上限另加 1 cm
+  overcut_penalty: 5.0                 # 规则 d：综合得分的超挖系数
+protection:
+  roof_min_v_m: null                   # 设计：可按墙面坐标设置顶板边界，包含边界；无默认距离
+  floor_max_v_m: null                  # 设计：可按墙面坐标设置底板边界，包含边界；无默认距离
+hydraulics:
+  coal_density_t_m3: 1.35              # 数据：附录 A6 对照密度
+  water_density_kg_m3: 1000.0          # 计算假设：清水近似
+  discharge_coefficient: 0.95         # 第 3 步规定的理论流量系数
+  nozzle_diameter_m: 0.003             # 设计：第一阶段 3 mm 喷嘴
+seeds:
+  train: [1000, 1999]                   # 含首尾，训练
+  validation: [2000, 2019]              # 含首尾，验证
+  test: [3000, 3019]                    # 含首尾，第 10 步使用
+legacy_rescore:
+  pressure_mpa: 20.0                   # 数据：历史喷水入口 work/actions.py 的 P_MPA
+  grid_spacing_m: 0.01                 # 数据：历史 wall_lab.yaml 的格距
+  replay_retreat_unit_m: 0.0001        # 数据：历史快照 h 以 0.1 mm 整数保存
+  acceptance_tolerance_pp: 0.1        # 验收：与旧验收表的百分点差上限
+
+motion:
+  end_effector_speed_m_s: 0.20         # 假设：第 4 步移动计时的等效末端速度
+
+episode_budget:
+  baseline: B2                        # 第 5 步返工：三个作业区等权综合分最高
+  multiplier: 1.5                    # 用无正式时间预算测评的平均总工时（喷水加移动）计算
+  by_area_s:
+    small: 509.6363056201018  # 验证均值 339.757537 s × 1.5
+    long: 399.45174405709884  # 验证均值 266.301163 s × 1.5
+    whole: 1582.1274848833862  # 验证均值 1054.751657 s × 1.5
