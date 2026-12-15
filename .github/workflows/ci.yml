@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  push:
+    branches: [main, v2-restructure]
+  pull_request:
+    branches: [main, v2-restructure]
+
+permissions:
+  contents: read
+
+jobs:
+  repo-hygiene:
+    name: Repository Hygiene & Python Syntax
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check no virtual environments are committed
+        run: |
+          if find . -maxdepth 2 -type d \( -name "venv*" -o -name ".venv*" \) | grep -q .; then
+            echo "Error: Virtual environment directory found in repository!"
+            exit 1
+          fi
+
+      - name: Check Python syntax (py_compile)
+        run: |
+          python - <<'EOF'
+          import pathlib, py_compile, sys
+          errors = []
+          for path in pathlib.Path(".").rglob("*.py"):
+              if any(part.startswith(".") or part == "__pycache__" for part in path.parts):
+                  continue
+              try:
+                  py_compile.compile(str(path), doraise=True)
+              except py_compile.PyCompileError as exc:
+                  errors.append(str(exc))
+          if errors:
+              print("\n".join(errors))
+              sys.exit(1)
+          print("All Python files compiled cleanly.")
+          EOF
+
+  gym-unit-tests:
+    name: Headless Gym Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run hydromining_gym pytest suite (when present)
+        run: |
+          if [ -d "hydromining_gym" ]; then
+            python -m pip install --upgrade pip
+            pip install -r hydromining_gym/requirements.txt
+            cd hydromining_gym && pytest -q
+          else
+            echo "hydromining_gym/ not present on this branch yet; skipping."
+          fi
