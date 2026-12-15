@@ -1,0 +1,31 @@
+# 第 5 步固定候选与自适应控制参数。用时单位为 s，空间单位为 m。
+horizontal_pitch_m: 0.02
+guard_standoff_m: 0.04             # 工程余量：离该区域顶底板保护格中心的最小喷射中心间距
+similar_depth_m: 0.0004            # 计入步骤 4 的测深噪声后用于避免无止境补喷
+calibration_seeds: [1000, 1001, 1002] # 已预生成的训练墙，调参不访问验证墙
+fixed:
+  row_pitches_m: [0.02, 0.03, 0.04]
+  passes: [1, 2, 3, 4, 5]
+  spray_s: [0.1, 0.2, 0.3, 0.4, 0.5]
+adaptive:
+  row_pitch_m: 0.02
+  layers_m: [0.012, 0.04, 0.04]  # 旧程序的薄层优先思想，最后一轮复测补喷
+  prior_rate_m_s: [0.14, 0.08, 0.08]
+  forgetting_factor: 0.97
+  initial_information_s2: 0.10
+  min_rate_m_s: 0.025
+  max_rate_m_s: 0.35
+  min_pulse_s: 0.028
+  max_pulse_s: 0.28
+  max_repeat_pulses: 2
+  rate_safety: 0.85
+baseline_limits:
+  mined_rate: 0.85
+  overcut_rate: 0.05
+  legacy_gap_pp: 5.0
+  budget_multiplier: 1.5
+
+budget_measurement:
+  safety_time_s: 2000.0             # 安全上限，替代评测时旧正式预算
+  safety_steps: 150000              # 安全上限，原环境的一万步对整壁五遍偏紧
+  no_progress_steps: 256            # 连续 256 步没有非保护目标格深度增长则停机
